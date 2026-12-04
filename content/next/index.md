@@ -1,5 +1,5 @@
 ---
-title: Tessera 0.2.0 manual (unreleased)
+title: "Manual 0.2.0 (unreleased)"
 ---
 
 In progress.

@@ -1,3 +1,258 @@
 @use "./base.scss";
 
-// put your custom CSS here!
+:root {
+  --bodyFont:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --headerFont:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --codeFont: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+html {
+  scroll-padding-top: 2rem;
+}
+body {
+  line-height: 1.7;
+}
+p,
+li {
+  line-height: 1.75;
+}
+body > #quartz-root .center {
+  min-width: 0;
+}
+.center > article {
+  max-width: 72ch;
+}
+.page {
+  max-width: 1560px;
+}
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+h1.article-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-top: 1.5rem;
+}
+article h2 {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+}
+article h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--secondary);
+  margin-right: 0.75rem;
+  vertical-align: 0.15em;
+}
+article ul {
+  list-style-type: square;
+}
+article a {
+  text-underline-offset: 0.18em;
+}
+article a.internal {
+  background: transparent;
+}
+article a:hover {
+  text-decoration: underline;
+}
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+kbd {
+  font-family: var(--codeFont);
+  font-size: 0.82em;
+  color: var(--dark);
+  background: var(--highlight);
+  border: 1px solid var(--gray);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  white-space: nowrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  letter-spacing: -0.04em;
+}
+.brand-link img {
+  border-radius: 8px;
+  margin: 0;
+}
+.sidebar.left {
+  gap: 1.8rem;
+}
+.explorer-content ul li > a {
+  color: var(--darkgray);
+}
+.explorer-content .folder-container div > a {
+  color: var(--secondary);
+}
+.graph > .graph-outer {
+  border-radius: 4px;
+  background: var(--highlight);
+}
+.graph h3,
+.backlinks h3,
+.toc h3 {
+  font-size: 0.9rem;
+  letter-spacing: 0.015em;
+}
+.breadcrumb-container {
+  font-size: 0.85rem;
+}
+footer {
+  border-top: 1px solid var(--lightgray);
+  padding-top: 1.5rem;
+  margin-top: 4rem;
+}
+footer p {
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+footer ul {
+  flex-wrap: wrap;
+}
+footer a {
+  color: var(--secondary);
+}
+.table-container {
+  margin: 1.5rem 0;
+}
+th {
+  text-align: left;
+  background: var(--highlight);
+}
+th,
+td {
+  padding: 0.8rem;
+}
+.manual-version {
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+.manual-version nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.manual-version nav > span {
+  color: var(--gray);
+  margin-right: 0.25rem;
+}
+.manual-version nav a {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+}
+.manual-version nav a[aria-current] {
+  background: var(--highlight);
+  border-color: var(--secondary);
+}
+.version-banner {
+  border-left: 3px solid var(--secondary);
+  background: var(--highlight);
+  padding: 0.7rem 1rem;
+}
+.tessera-hero {
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  width: 124px;
+  transform: rotate(-3deg);
+}
+.tile {
+  aspect-ratio: 1;
+  background: var(--secondary);
+  border-radius: 2px;
+}
+.tile-1 {
+  opacity: 0.4;
+}
+.tile-2 {
+  background: var(--tertiary);
+  opacity: 0.65;
+}
+.tile-3 {
+  opacity: 0.16;
+}
+.tile-4 {
+  opacity: 0.78;
+}
+.tile-5 {
+  background: var(--tertiary);
+  opacity: 0.3;
+}
+body[data-slug="index"] {
+  .article-title {
+    font-size: clamp(3.2rem, 8vw, 5rem);
+    letter-spacing: -0.065em;
+    margin-top: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  article > p:first-child {
+    font-size: 1.45rem;
+    line-height: 1.5;
+    color: var(--dark);
+    max-width: 38ch;
+  }
+  article > p:nth-child(2) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0;
+    margin: 1.8rem 0 3rem;
+  }
+  article > p:nth-child(2) > a {
+    font-size: 0.95rem;
+    display: inline-block;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--secondary);
+    border-radius: 4px;
+  }
+  article > p:nth-child(2) > a:first-child {
+    background: var(--secondary);
+    color: var(--light);
+  }
+}
+@media (max-width: 800px) {
+  .center > article {
+    max-width: 100%;
+  }
+  .tessera-hero {
+    padding-top: 0.5rem;
+  }
+  .tile-grid {
+    width: 94px;
+    gap: 5px;
+  }
+  th,
+  td {
+    padding: 0.55rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

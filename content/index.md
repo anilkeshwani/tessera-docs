@@ -1,8 +1,46 @@
 ---
-title: Tessera
+title: "Tessera"
+description: "A notes app for folders of Markdown files, with links, a graph, databases and Git."
 ---
 
-The documentation is being written. Check back soon.
+Tessera is a notes app for folders of Markdown files you own.
 
-- [[0.1/index|Manual for 0.1.0]]
-- [[next/index|Manual for 0.2.0 (unreleased)]]
+[[download|Download for macOS]] · [[0.1/index|Read the manual]] · [[tour/index|Take the tour]]
+
+## Keep your files
+
+Open a folder of Markdown notes and attachments. Tessera reads wikilinks, tags and YAML properties, with its own settings in `.tessera/`. You can reach your notes through Finder or another text editor.
+
+## See the connections
+
+The global graph connects notes across your vault. A local graph follows links around the active note, with filters, color groups and a depth control. Dragged nodes stay pinned across sessions.
+
+[[tour/the-graph|Explore a small graph]]
+
+## Work with properties
+
+Databases show table, board, gallery and list views over note properties. Editing a cell writes to the note's YAML frontmatter. A `.base` file stores the view configuration.
+
+[[tour/databases|Build a recipe tracker]]
+
+## Review your history
+
+The macOS app uses system Git for Source control, diffs and commit history. Stage a file, a hunk or selected lines before committing. The separate Sync feature connects a vault to a Git remote and keeps conflict copies when edits overlap.
+
+[[tour/history-and-sync|Record a checkpoint]]
+
+## Choose your workspace
+
+Light and dark modes, built-in themes, bundled fonts and CSS snippets shape your workspace. Warm paper and High contrast are among the 0.1.0 themes. Layout skins belong to the unreleased 0.2.0 version.
+
+[[tour/making-it-yours|Adjust appearance and keys]]
+
+## Move by keyboard
+
+Press <kbd>Cmd</kbd>+<kbd>P</kbd> to open the quick switcher or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> for commands. The shortcut editor records keys and warns about conflicts.
+
+The release's benchmark report measured a first note rendered in **378 ms median** from process spawn on a synthetic 10,000-note vault. Conditions: four cold runs with a visible window, Apple M5 (10 cores, 24 GB), macOS 26.6 and Electron 45.6, using the 2026-12-03 23:33 source build. This measures that benchmark build, not every Mac or vault.
+
+[[how-its-built/performance|Read the measurements and limits]]
+
+[0.1.0 feature source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/FEATURE_LIST.md) · [Benchmark report](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/PERFORMANCE_FINDINGS.md)

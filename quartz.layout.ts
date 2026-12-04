@@ -1,68 +1,91 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import ManualVersion from "./quartz/components/ManualVersion"
+import TesseraHero from "./quartz/components/TesseraHero"
 
-// components shared across all pages
+const explorer = () =>
+  Component.Explorer({
+    title: "Explore Tessera",
+    folderClickBehavior: "link",
+    folderDefaultState: "collapsed",
+    order: ["filter", "map", "sort"],
+    filterFn: (node) => !["tags", "index", "404"].includes(node.slugSegment),
+    mapFn: (node) => {
+      if (node.isFolder && node.data?.title) node.displayName = node.data.title
+    },
+    sortFn: (a, b) => {
+      const order = [
+        "tour",
+        "0.1",
+        "next",
+        "download",
+        "changelog",
+        "how-its-built",
+      ]
+      let aRank = order.indexOf(a.slugSegment)
+      let bRank = order.indexOf(b.slugSegment)
+      if (aRank < 0) aRank = order.length
+      if (bRank < 0) bRank = order.length
+      return (
+        aRank - bRank ||
+        a.displayName.localeCompare(b.displayName, undefined, { numeric: true })
+      )
+    },
+  })
+
+const left = () => [
+  Component.PageTitle(),
+  Component.MobileOnly(Component.Spacer()),
+  Component.Flex({
+    components: [
+      { Component: Component.Search(), grow: true },
+      { Component: Component.Darkmode() },
+      { Component: Component.ReaderMode() },
+    ],
+  }),
+  explorer(),
+]
+
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
   afterBody: [],
   footer: Component.Footer({
     links: {
-      GitHub: "https://github.com/jackyzha0/quartz",
-      "Discord Community": "https://discord.gg/cRFFHYye7t",
+      Source: "https://github.com/anilkeshwani/tessera",
+      License: "https://github.com/anilkeshwani/tessera/blob/main/LICENSE",
     },
   }),
 }
 
-// components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
+    ManualVersion(),
     Component.ConditionalRender({
       component: Component.Breadcrumbs(),
       condition: (page) => page.fileData.slug !== "index",
     }),
+    TesseraHero(),
     Component.ArticleTitle(),
-    Component.ContentMeta(),
     Component.TagList(),
   ],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
-      ],
-    }),
-    Component.Explorer(),
-  ],
+  left: left(),
   right: [
-    Component.Graph(),
+    Component.Graph({
+      localGraph: { showTags: false, focusOnHover: true },
+      globalGraph: { showTags: false },
+    }),
     Component.DesktopOnly(Component.TableOfContents()),
     Component.Backlinks(),
   ],
 }
 
-// components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-      ],
-    }),
-    Component.Explorer(),
+  beforeBody: [
+    ManualVersion(),
+    Component.Breadcrumbs(),
+    Component.ArticleTitle(),
   ],
+  left: left(),
   right: [],
 }

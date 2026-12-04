@@ -89,6 +89,8 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     enableRadial,
   } = JSON.parse(graph.dataset["cfg"]!) as D3Config
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
   const data: Map<SimpleSlug, ContentDetails> = new Map(
     Object.entries<ContentDetails>(await fetchData).map(([k, v]) => [
       simplifySlug(k as FullSlug),
@@ -173,6 +175,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
 
   const radius = (Math.min(width, height) / 2) * 0.8
   if (enableRadial) simulation.force("radial", forceRadial(radius).strength(0.2))
+  if (reduceMotion) simulation.stop().tick(100)
 
   // precompute style prop strings as pixi doesn't support css variables
   const cssVars = [
@@ -263,7 +266,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
       }
 
       l.color = l.active ? computedStyleMap["--gray"] : computedStyleMap["--lightgray"]
-      tweenGroup.add(new Tweened<LinkRenderData>(l).to({ alpha }, 200))
+      tweenGroup.add(new Tweened<LinkRenderData>(l).to({ alpha }, reduceMotion ? 0 : 200))
     }
 
     tweenGroup.getAll().forEach((tw) => tw.start())
@@ -291,7 +294,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
               alpha: 1,
               scale: { x: activeScale, y: activeScale },
             },
-            100,
+            reduceMotion ? 0 : 100,
           ),
         )
       } else {
@@ -301,7 +304,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
               alpha: n.label.alpha,
               scale: { x: defaultScale, y: defaultScale },
             },
-            100,
+            reduceMotion ? 0 : 100,
           ),
         )
       }
@@ -328,7 +331,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
         alpha = n.active ? 1 : 0.2
       }
 
-      tweenGroup.add(new Tweened<Graphics>(n.gfx, tweenGroup).to({ alpha }, 200))
+      tweenGroup.add(new Tweened<Graphics>(n.gfx, tweenGroup).to({ alpha }, reduceMotion ? 0 : 200))
     }
 
     tweenGroup.getAll().forEach((tw) => tw.start())
