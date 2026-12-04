@@ -1,31 +1,25 @@
 # Tessera documentation
 
-Source for the Tessera documentation site at [keshwani.io/projects/tessera](https://keshwani.io/projects/tessera/), built with [Docusaurus](https://docusaurus.io). The app itself lives in the `tessera` repository, which includes this one as a submodule.
+Source for the Tessera documentation site at [keshwani.io/projects/tessera](https://keshwani.io/projects/tessera/), built with [Quartz 4](https://quartz.jzhao.xyz). The pages are a folder of linked Markdown notes under `content/`, which Tessera itself can open as a vault. The app lives in the [tessera](https://github.com/anilkeshwani/tessera) repository, which includes this one as a submodule at `website/`.
 
 ## Local preview
 
 ```bash
-npm install
-npm start        # dev server for the unreleased docs
-npm run build    # production build into build/
-npm run serve    # serve build/, including search
+npm ci
+npx quartz build --serve   # http://localhost:8080, rebuilds on change
 ```
 
 ## Versions
 
-`docs/` holds the documentation for the unreleased version. `versioned_docs/version-<x.y.z>/` holds a frozen copy for each release. Cut a copy when a release ships:
-
-```bash
-npx docusaurus docs:version 0.2.0
-```
-
-Then set `lastVersion` and the labels in `docusaurus.config.ts`.
+Each release has its own manual in a folder named for the version: `content/0.1/` for 0.1.0. `content/next/` holds the manual for the unreleased version. When a release ships, copy `content/next/` to a folder for that version.
 
 ## Deployment
 
-The site is a Cloudflare Worker named `tessera-docs` that serves the static files in `build/` (see `wrangler.jsonc`). The `labs-router` worker serves it at `keshwani.io/projects/tessera/` and strips that prefix before the request reaches this worker, so `baseUrl` is `/projects/tessera/` while the built files sit at the root of `build/`.
+The site is a Cloudflare Worker named `tessera-docs` that serves the static files in `public/` (see `wrangler.jsonc`). The `labs-router` worker serves it at `keshwani.io/projects/tessera/` and strips that prefix before the request reaches this worker.
 
 ```bash
-npm run build
+npx quartz build
 npx wrangler deploy
 ```
+
+The `quartz/` folder is the Quartz engine, under the MIT license in `QUARTZ_LICENSE.txt`.
