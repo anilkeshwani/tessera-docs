@@ -23,9 +23,9 @@ Then set `lastVersion` and the labels in `docusaurus.config.ts`.
 
 ## Deployment
 
-The site is a Cloudflare Pages project named `tessera-docs`. The `labs-router` worker serves it at `keshwani.io/projects/tessera/` and strips that prefix before it reaches Pages, so `baseUrl` is `/projects/tessera/` while the built files sit at the root of `build/`.
+The site is a Cloudflare Worker named `tessera-docs` that serves the static files in `build/` (see `wrangler.jsonc`). The `labs-router` worker serves it at `keshwani.io/projects/tessera/` and strips that prefix before the request reaches this worker, so `baseUrl` is `/projects/tessera/` while the built files sit at the root of `build/`.
 
 ```bash
 npm run build
-npx wrangler pages deploy build --project-name tessera-docs --branch main
+npx wrangler deploy
 ```
