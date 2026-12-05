@@ -6,6 +6,8 @@ order: 5
 
 A database gives Northlight a saved view over its notes. Each row represents a note, and editable cells write to that note's properties. The database file stores the view configuration.
 
+<video controls muted playsinline preload="metadata" width="1280" height="800" style="width:100%;height:auto"><source src="media/databases.webm" type="video/webm"><source src="media/databases.mp4" type="video/mp4"></video>
+
 1. Open `recipes/Brew recipe.md`. Press <kbd>Cmd</kbd>+<kbd>K</kbd>, then <kbd>M</kbd> to switch from live preview to source mode. Add the following frontmatter at the very start of the note, above its heading:
 
    ```yaml

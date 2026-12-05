@@ -6,6 +6,8 @@ order: 3
 
 The quick switcher opens a known note by name. Vault search finds text across Northlight's notes and accepts operators that narrow the results. Use the recipe and supplier notes from the previous stop.
 
+<video controls muted playsinline preload="metadata" width="1280" height="800" style="width:100%;height:auto"><source src="media/finding-things.webm" type="video/webm"><source src="media/finding-things.mp4" type="video/mp4"></video>
+
 1. Press <kbd>Cmd</kbd>+<kbd>P</kbd>, type `Brew` and choose the recipe. The switcher matches file names and aliases, with recent files listed when the query is empty. You do not need to expand the recipe's folder first.
 2. Press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> to open vault search. Search for `Northlight` to find the tasting sentence in the recipe. Select a result to open its note at the match.
 3. Search for `tag:#recipe`. The tag you added to the recipe makes it a match even if its file name changes. Search for `path:recipes` to limit the results by their folder path.

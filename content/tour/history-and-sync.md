@@ -6,6 +6,8 @@ order: 6
 
 Native Git records deliberate checkpoints in Northlight's vault on macOS. The separate Sync feature commits and merges through a remote repository. Start with local history so you can inspect a change before configuring a remote.
 
+<video controls muted playsinline preload="metadata" width="1280" height="800" style="width:100%;height:auto"><source src="media/history-and-sync.webm" type="video/webm"><source src="media/history-and-sync.mp4" type="video/mp4"></video>
+
 1. Make sure system Git is installed and your Git author identity is configured. Tessera uses your system Git binary for the native Source control pane.
 2. Open the command palette with <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and run **Git: Open source control**. For an empty Northlight vault outside an existing repository, choose **Initialize repository**.
 3. Review the files under **Changes**. Stage the files you want to record with their row buttons. Enter `Record Northlight recipes` as the commit message, then press <kbd>Cmd</kbd>+<kbd>Enter</kbd>.
