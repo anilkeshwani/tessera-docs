@@ -17,7 +17,8 @@ for(const name of names) {
     const video=info.streams.find(s=>s.codec_type==='video');
     const duration=Number(info.format.duration);
     if(video.codec_name!==codec || video.width!==1280 || video.height!==800 || video.r_frame_rate!=='30/1' || video.pix_fmt!=='yuv420p') throw new Error(`Invalid encoding: ${file}`);
-    if(duration<20 || duration>35) throw new Error(`Outside duration limits: ${file}, ${duration}`);
+    const extended=['the-graph','databases','history-and-sync'].includes(name);
+    if(duration<(extended?40:20) || duration>(extended?70:35)) throw new Error(`Outside duration limits: ${file}, ${duration}`);
     if(ext==='mp4') {
       const bytes=readFileSync(file);const atoms=[];
       for(let offset=0;offset+8<=bytes.length;) {
@@ -27,7 +28,7 @@ for(const name of names) {
       if(atoms.indexOf('moov')<0 || atoms.indexOf('moov')>atoms.indexOf('mdat')) throw new Error('MP4 is missing faststart: '+file);
     }
     const composites=[];
-    for(const [i,time] of [0,duration*.25,duration*.5,duration*.75,duration-.1].entries()) {
+    for(const [i,time] of Array.from({length:8},(_,i)=>i*(duration-.1)/7).entries()) {
       const frame=join(audit,`${name}-${ext}-${i}.png`);
       execFileSync(ffmpeg,['-hide_banner','-loglevel','error','-y','-ss',String(time),'-i',file,'-frames:v','1',frame]);
       const metadata=await sharp(frame).metadata();
@@ -36,7 +37,7 @@ for(const name of names) {
       const label=Buffer.from(`<svg width="768" height="28"><rect width="768" height="28" fill="white"/><text x="12" y="19" font-size="16">${name}.${ext}: ${time.toFixed(1)} s</text></svg>`);
       composites.push({input:label,left:(i%2)*768,top:Math.floor(i/2)*508});
     }
-    await sharp({create:{width:1536,height:1524,channels:3,background:'#ddd'}}).composite(composites).png().toFile(join(audit,`${name}-${ext}-contact.png`));
+    await sharp({create:{width:1536,height:2032,channels:3,background:'#ddd'}}).composite(composites).png().toFile(join(audit,`${name}-${ext}-contact.png`));
     report.push({name,ext,duration,bytes:statSync(file).size,codec,width:1280,height:800,fps:30});
     console.log(`${name}.${ext}: ${duration.toFixed(2)} s, ${(statSync(file).size/1e6).toFixed(3)} MB`);
   }

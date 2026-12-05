@@ -7,25 +7,114 @@ description: Inventory of Tessera screenshots and tour videos recorded in Mosaic
 
 All 46 screenshots and seven tour videos show the Mosaic skin in the full fictional Northlight vault. The packaged documentation build includes Mosaic, which arrives in version 0.2.0. These visuals do not represent the appearance of the 0.1.0 release.
 
-Every capture uses a temporary vault copy with the 22 commits produced by `build_history.sh`. Northlight contains recipes, suppliers, meetings, daily notes, tasks, tags, two images, two databases and a planning canvas. All people and businesses are fictional. Commit email fields are empty.
+Every capture starts with a temporary vault copy and the 22 commits produced by `build_history.sh`. The extended Git tour adds a divergent branch before capture and creates a commit during capture. Northlight contains recipes, suppliers, meetings, daily notes, tasks, tags, two images, two databases and a planning canvas. All people and businesses are fictional. Commit email fields are empty.
 
 ## Tour videos
 
-Each video starts inside Northlight and runs at 1280x800 and 30 fps with a visible pointer. Every stop has VP9 WebM and H.264 MP4 encodings, plus a JPEG poster from its middle frame. MP4 uses `yuv420p` and `+faststart`. Sizes below use decimal MB.
+Each video starts inside Northlight and runs at 1280x800 and 30 fps with a visible pointer. Every stop has VP9 WebM and H.264 MP4 encodings, plus a JPEG poster from a feature scene. MP4 uses `yuv420p` and `+faststart`. Sizes below use decimal MB.
 
 | Base name | Duration | WebM | MP4 | Poster | Shows |
 | --- | --- | --- | --- | --- | --- |
 | `first-vault` | 26.10 s | 1.817 MB | 1.607 MB | 99.9 KB | Open Northlight as a folder, then explore House blend, the daily note and the planning canvas. |
 | `writing-and-linking` | 26.10 s | 1.422 MB | 1.064 MB | 71.2 KB | Add a Harbor coffee link and Terms embed to the daily note, then open the supplier. |
 | `finding-things` | 26.10 s | 1.302 MB | 0.837 MB | 105.9 KB | Open Espresso dial-in, search text, tag and folder, then find grind inside the note. |
-| `the-graph` | 26.13 s | 1.953 MB | 1.513 MB | 109.0 KB | Hover and drag Harbor coffee in the full graph, then open House blend’s local graph and adjust depth. |
-| `databases` | 26.10 s | 1.502 MB | 1.118 MB | 84.8 KB | Change Harbor coffee’s bags from 42 to 44, inspect its Markdown and open the recipe board. |
-| `history-and-sync` | 26.10 s | 1.397 MB | 1.060 MB | 58.7 KB | Review and stage the House blend hunk, commit it, inspect history and open Sync settings. |
+| `the-graph` | 52.53 s | 4.227 MB | 3.531 MB | 94.0 KB | Web pan, zoom, hover, node opening and dragging; folder group and filter; typed links; local graph; Mosaic tile hover and opening, ending on Mosaic. |
+| `databases` | 47.57 s | 2.438 MB | 1.753 MB | 105.0 KB | Recipe and supplier tables, sort, filter, grouping and summaries; table and peek edits with undo; gallery, board drag, list creation, new row and embedded database. |
+| `history-and-sync` | 66.90 s | 4.661 MB | 4.776 MB | 117.4 KB | File and line staging, hunk unstaging, commit, both diff layouts, commit tiles, history graph, file history, blame, branch and tag creation, stash, restore and Sync settings. |
 | `making-it-yours` | 26.10 s | 1.545 MB | 1.028 MB | 114.2 KB | Preview Mosaic dark, return to light, choose Verdigris and a text font, then look up a shortcut. |
 
 The first stop starts with Northlight open, switches to the vault picker and opens the prepared folder through **Open folder as vault**. The app's test hook supplies the folder without showing a native chooser. The recording keeps the full vault intact.
 
-The history stop uses the temporary repository and leaves the meeting note untracked while committing the recipe hunk. Sync is enabled before recording; its scene ends at connection settings without a remote. The appearance stop keeps Mosaic selected.
+The extended history stop stages the meeting note and recipe hunk, then commits both. A separate water recipe edit supplies its stash and restore scenes. Sync is enabled before recording; its scene ends on the Sync settings screen without a remote. The appearance stop keeps Mosaic selected.
+
+## Extended tour coverage
+
+The timestamps below identify settled scenes in the final WebM files. Actions begin before these timestamps. Both encodings show the same sequence.
+
+### Graph tour
+
+| Second | Visible feature |
+| --- | --- |
+| 1.04 | Global Web graph and folder colors |
+| 5.18 | Pan and zoom |
+| 7.81 | Hover highlights Harbor coffee neighbors |
+| 9.96 | Drag and pin a node |
+| 12.29 | Click a node to open House blend |
+| 17.38 | Groups color notes by folder |
+| 21.52 | Filter the graph to Recipes |
+| 26.39 | Hide supplier typed links |
+| 29.04 | Link types legend and colored typed edges |
+| 32.65 | House blend local graph |
+| 40.61 | Mosaic folder patches |
+| 43.61 | Hover Mosaic tile |
+| 45.62 | Click Mosaic tile to open supplier |
+| 51.63 | End on Mosaic |
+
+Poster frame: 40.61 seconds.
+
+### Database tour
+
+| Second | Visible feature |
+| --- | --- |
+| 1.03 | Recipe library table and column summaries |
+| 5.01 | Sort recipes ascending |
+| 8.58 | Filter recipes by status |
+| 13.79 | Group recipes by status with calculations |
+| 15.67 | Supplier register |
+| 19.78 | Database peek shows saved bags property and adaptive toolbar |
+| 22.65 | Edit bags in right side peek |
+| 27.62 | Undo saved edits restores bags to 42 |
+| 30.51 | Supplier gallery |
+| 35.38 | Drag a recipe from Draft to Approved |
+| 38.36 | Create a List view |
+| 40.72 | Create a database row and open its page |
+| 44.70 | Database embedded inside Northlight |
+
+Poster frame: 22.65 seconds.
+
+### History and sync tour
+
+| Second | Visible feature |
+| --- | --- |
+| 0.97 | Changed files and folder-colored recent commits |
+| 2.60 | Stage a file |
+| 4.35 | Unified working tree diff |
+| 6.22 | Side by side diff |
+| 8.67 | Stage selected diff lines |
+| 10.54 | Unstage a hunk |
+| 14.23 | Commit staged file and hunk |
+| 16.21 | Hover a recent commit caption |
+| 18.19 | Hover another commit caption |
+| 20.12 | Commit tile opens historical diff |
+| 23.49 | History commit graph and changed files |
+| 25.44 | Commit actions: cherry-pick, revert, checkout, branch and tag |
+| 28.93 | House blend file history |
+| 32.81 | Blame author and commit on cursor line |
+| 34.87 | Branch and tag checkout picker |
+| 37.50 | Create and check out tasting branch |
+| 40.46 | Create annotated tag |
+| 44.57 | Stash actions: view, apply, pop and drop |
+| 50.19 | Restore an uncommitted hunk |
+| 52.43 | Source control network and repository actions |
+| 54.66 | Commit, amend and combined commit actions |
+| 56.75 | Local tags |
+| 58.86 | Remote management without a configured remote |
+| 60.95 | Linked worktrees and Add worktree |
+| 62.12 | Branch commands: create, rename, delete, merge and rebase |
+| 63.20 | Worktree commands: add, remove, prune and repair |
+| 66.24 | Sync settings without a remote |
+
+Poster frame: 23.49 seconds.
+
+### Coverage limits
+
+The database layout registry contains table, board, gallery and list. Calendar and timeline layouts are absent, so the database tour includes all four available layouts. The side peek edits properties; its note body is rendered. The recording edits the bags property there.
+
+The Git tour executes file staging, selected-line staging, hunk unstaging, hunk staging, committing, branch creation, annotated tag creation, stashing, popping and hunk discard. It opens commit diffs, repository history, file history and blame. Branch maintenance, worktree maintenance, additional commit actions and network operations appear as commands or menu items. The tour does not execute those operations. Commit cherry-pick, revert and detached checkout appear in the history action menu. Restore uses hunk discard.
+
+Repository initialization, conflict resolution, history filters and editor gutter popovers are absent from the recording. These features exist in the checked Git source. No remote is configured, so ahead and behind counts and remote branches have no populated example. The recording makes no claim that those workflows were tested.
+
+No requested interaction failed in the accepted captures. Temporary copies contain the extra branch, tags and changes; the checked-in Northlight vault already supplies typed links and an embedded database.
 
 ## Manual screenshots
 
@@ -84,4 +173,6 @@ The editor frame includes the recipe heading, table and callout. The hero frame 
 
 ## Verification
 
-The screenshot audit checks every PNG's dimensions and records its size. The video audit checks both encodings and decodes five frames from each file for visual review. Posters use 1280x800 frames from the corresponding WebM files. Recording and audit commands are documented in `scripts/README.md`.
+The screenshot audit checks every PNG's dimensions and records its size. The extended video audit checks VP9 WebM and H.264 MP4, dimensions, frame rate, pixel format, duration and MP4 faststart. It decodes eight evenly spaced frames from each encoding for visual review. The scene audit also decodes one frame at each of the 54 recorded scene timestamps. All 102 decoded frames were visually inspected. Posters use 1280x800 frames from the corresponding WebM files. The graph ends on Mosaic. The database capture checks saved values of 44, 46 and 42 in Markdown. Recording and audit commands are documented in `scripts/README.md`.
+
+`npx quartz build` and `scripts/build-site.sh` pass with 93 Markdown inputs. The generated href check passes for both outputs. The links and media check reports 1,919 valid references in `public/` and 2,006 in the combined site, with no missing targets or root-absolute URLs. The site resource check reports no broken links or external resources. The writing guard passes for all six Markdown files added or edited in this pass. Temporary vault copies and `dist/` are deleted after validation.
