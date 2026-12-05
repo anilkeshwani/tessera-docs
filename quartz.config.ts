@@ -14,7 +14,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "en-US",
-    baseUrl: "keshwani.io/projects/tessera",
+    baseUrl: "keshwani.io/projects/tessera/docs",
     ignorePatterns: ["private", "templates", ".obsidian", "giscus"],
     defaultDateType: "modified",
     theme: {

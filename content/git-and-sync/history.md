@@ -6,6 +6,8 @@ order: 4
 
 Git history lists commits and their relationships. Use note history to follow changes to one file, including its renames.
 
+![The history view with 22 commits and the details of the latest one.](../media/git-history.png)
+
 1. Open `Recipes/House blend.md`.
 2. Run Git: Show history of current note.
 3. Select a commit to inspect its metadata and changed files.
@@ -24,6 +26,8 @@ Commit actions can create a branch or tag at the commit, check it out in detache
 ## Choose another recovery source
 
 Sync: Show history of the current note uses the separate Sync engine. File recovery: Open snapshots uses snapshots kept in the app's storage on this device. These histories have different storage and retention rules.
+
+![The commit history of one note.](../media/git-file-history.png)
 
 ## Related
 

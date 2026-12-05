@@ -6,6 +6,8 @@ order: 2
 
 The quick switcher finds files by name or alias and can create a missing note. The Tessera keymap opens it with <kbd>Cmd+P</kbd>.
 
+![The quick switcher listing notes that match a typed query.](../media/quick-switcher.png)
+
 1. Run Open quick switcher.
 2. Type `House` to find `Recipes/House blend.md`.
 3. Use the arrow keys to choose a result and press <kbd>Enter</kbd>.

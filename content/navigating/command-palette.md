@@ -6,6 +6,8 @@ order: 3
 
 The command palette runs any command that is available in the current context. The Tessera keymap opens it with <kbd>Cmd+Shift+P</kbd> or <kbd>F1</kbd>.
 
+![The command palette filtered to matching commands.](../media/command-palette.png)
+
 1. Open `Recipes/House blend.md`.
 2. Run Open command palette.
 3. Type `reading`.

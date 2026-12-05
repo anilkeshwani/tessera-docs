@@ -6,6 +6,8 @@ order: 9
 
 Tags collects inline tags and the frontmatter `tags` property across the vault. Nested tags use `/`, such as `#roasting/review`.
 
+![The tags pane with nested tags and counts.](../media/tags-pane.png)
+
 1. Add `#roasting/review` to `Recipes/House blend.md`.
 2. Run Tags view: show tags.
 3. Select the tag to search for notes that use it.

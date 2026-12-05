@@ -6,6 +6,8 @@ order: 3
 
 Each database view has a layout, displayed properties and its own options. Views appear as tabs below the database title.
 
+![A database in table view with typed columns and summaries.](../media/database-table-view.png)
+
 1. Open `Supplier register.base`.
 2. Click the plus after the view tabs and choose Board.
 3. Choose Group in the toolbar and select `status`.
@@ -26,9 +28,13 @@ Click the active view tab for its menu. Rename, change layout, duplicate or dele
 
 Dragging a card to another lane changes the grouped property in that note. Grouping by `file.folder` moves the file. Cards grouped by a formula, a list, tags or a file property other than `file.folder` cannot move. Each lane shows 50 cards and loads more on request.
 
+![A database grouped into board columns.](../media/database-board-view.png)
+
 ## Set gallery covers
 
 Open Properties and choose Card cover. Without a cover property, a card can use the first vault image embedded in the note. Properties also controls card size and image fit. Remote covers depend on allowed HTTPS requests.
+
+![A database shown as a gallery of cards.](../media/database-gallery-view.png)
 
 ## Arrange table columns
 

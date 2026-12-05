@@ -6,6 +6,8 @@ order: 9
 
 Properties store structured information at the start of a Markdown note. Databases, search and link suggestions read these values.
 
+![The properties panel of a note with typed fields.](../media/properties-editing.png)
+
 1. Open `Suppliers/Harbor coffee.md`.
 2. Run Add file property to add a property through the editor, or switch to Source mode and enter the example.
 3. Run Properties view: show file properties to edit the active note in the sidebar.
@@ -37,6 +39,8 @@ Mappings and lists of mappings appear as collapsible groups. The editor supports
 Run Properties view: show all properties to inspect names and counts across the vault. Its menu can rename or delete a property across notes, with a preview and undo.
 
 Property edits patch the changed part of frontmatter when possible. If a patch cannot be applied, Tessera writes the whole frontmatter block again.
+
+![The file properties pane in the right sidebar.](../media/file-properties-pane.png)
 
 ## Related
 

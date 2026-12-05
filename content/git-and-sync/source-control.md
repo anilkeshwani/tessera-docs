@@ -6,6 +6,8 @@ order: 1
 
 Source control uses the system `git` program in the macOS app. It reviews changes, stages files and commits them to a repository.
 
+![The source control pane with a commit message box and changed files.](../media/source-control-pane.png)
+
 1. Install Git if the Mac does not have it, for example with `xcode-select --install` or `brew install git` in Terminal, then reopen the vault.
 2. Open the Northlight vault.
 3. Run Git: Open source control.

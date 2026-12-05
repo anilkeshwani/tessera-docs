@@ -6,6 +6,8 @@ order: 2
 
 Databases: Create new database creates `Untitled database.base` beside the active file and opens it. With no active file, it uses the configured folder for new notes.
 
+![A database view embedded inside a note.](../media/database-embedded-in-note.png)
+
 1. Create supplier notes with `status` and `bags` properties.
 2. Run Databases: Create new database.
 3. Rename the file to `Supplier register.base`.

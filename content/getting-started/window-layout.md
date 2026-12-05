@@ -6,6 +6,8 @@ order: 3
 
 The workspace puts open notes in tabs between two sidebars. Select a tab to make its note active; commands that refer to the current note act on that tab.
 
+![The Tessera window with the file explorer on the left, a recipe note in the middle and linked panes on the right.](../media/window-overview.png)
+
 | Part | Purpose |
 | --- | --- |
 | Ribbon | Column of action icons at the far left, including Create new note, Open quick switcher and Open command palette |

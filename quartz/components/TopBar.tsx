@@ -31,7 +31,11 @@ export default (() => {
         ].map(([slug, label]) => (
           <a
             class="internal"
-            href={resolveRelative(props.fileData.slug!, slug as FullSlug)}
+            href={
+              label === "Download"
+                ? "https://keshwani.io/projects/tessera/#download"
+                : resolveRelative(props.fileData.slug!, slug as FullSlug)
+            }
             aria-current={
               props.fileData.slug === slug ||
               (label === "Tour" && props.fileData.slug!.startsWith("tour/")) ||

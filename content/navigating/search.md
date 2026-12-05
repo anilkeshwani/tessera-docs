@@ -6,6 +6,8 @@ order: 6
 
 Search finds vault notes by their text and metadata. Run Search: search in all files or press <kbd>Cmd+Shift+F</kbd> in the Tessera keymap.
 
+![Search results grouped by note with the query highlighted.](../media/search-results.png)
+
 1. Open Search.
 2. Enter `path:Recipes roast` to combine a folder condition with a text term.
 3. Select a matching line to open its note.

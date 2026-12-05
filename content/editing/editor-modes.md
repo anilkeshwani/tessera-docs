@@ -6,6 +6,8 @@ order: 1
 
 Tessera offers two editing modes and a reading view. Each mode uses the same Markdown file.
 
+![A recipe note in live preview showing properties, a heading and a table.](../media/live-preview-rich-note.png)
+
 | Mode | Use |
 | --- | --- |
 | Live Preview | Edit text with rendered formatting; syntax appears around the cursor |

@@ -6,6 +6,8 @@ order: 7
 
 Backlinks lists notes that point to the active note. Outgoing links lists targets linked from the active note.
 
+![The backlinks pane listing 16 notes that link to House blend, with the matches highlighted.](../media/backlinks-pane.png)
+
 1. Put `[[House blend]]` in `Meetings/Tasting review.md`.
 2. Open `Recipes/House blend.md`.
 3. Run Backlinks: show backlinks pane.
@@ -20,6 +22,8 @@ Backlinks offers a Filter backlinks box, Sort order, Collapse results and Show m
 ## Show links below a note
 
 Turn on Settings, Editor, Backlinks in document to show backlinks at the bottom of Live Preview and Reading view. This setting is off by default. The status bar shows how many notes link to the active note (for example 3 linked notes), and selecting it opens the Backlinks pane.
+
+![The outgoing links pane for a note.](../media/outgoing-links-pane.png)
 
 ## Related
 

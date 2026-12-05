@@ -6,6 +6,8 @@ order: 11
 
 Graph view draws notes as nodes and links as connections. A local graph focuses on one note and its neighbors.
 
+![The global graph of the vault with notes colored by folder.](../media/graph-global.png)
+
 1. Link `Recipes/House blend.md` to `Suppliers/Harbor coffee.md`.
 2. Run Graph view: Open graph view.
 3. Hover over a node to highlight its neighbors and select a node to open its note.
@@ -26,6 +28,8 @@ The graph tab has Graph settings and Fit graph buttons in its corner. The app st
 ## Open a local graph
 
 With the recipe active, run Graph view: Open local graph. Its tab fixes that note as its center. The Local graph sidebar pane follows the active note. Depth ranges from 1 to 5; Incoming links, Outgoing links and Neighbor links control which connections participate.
+
+![The local graph centered on one note and its neighbors.](../media/graph-local.png)
 
 ## Related
 

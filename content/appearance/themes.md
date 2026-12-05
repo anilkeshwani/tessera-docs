@@ -26,6 +26,8 @@ Themes change Tessera's colors and styling. The base color scheme chooses Light,
 | Catppuccin Frappé, Catppuccin Macchiato | Dark |
 | Border | Light and dark |
 
+![The appearance tab of the settings window.](../media/settings-appearance.png)
+
 A dark-only theme sets the scheme and disables the base scheme control while selected. Settings, Themes shows the same picker, grouped by family, with Reload themes and Open themes folder buttons.
 
 ## Set an accent
@@ -33,6 +35,8 @@ A dark-only theme sets the scheme and disables the base scheme control while sel
 Accent color affects links, selection, focus rings and primary buttons. The Theme default swatch uses the selected theme's accent. Choosing a preset swatch or a custom color overrides that accent. Select Theme default to follow the theme again.
 
 The commands Toggle light and dark theme and Use system theme change the base color scheme from the command palette.
+
+![The same window in the dark theme.](../media/window-overview-dark.png)
 
 ## Related
 

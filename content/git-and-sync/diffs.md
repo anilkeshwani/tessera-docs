@@ -6,6 +6,8 @@ order: 3
 
 A diff shows the changes between two file versions. Native Git diffs can show the working tree, the staged index or a commit.
 
+![A diff of an edited note beside the list of changes.](../media/source-control-diff.png)
+
 1. Edit the batch instructions in `Recipes/House blend.md`.
 2. Open Source control and click the file under Changes.
 3. Choose Unified or Side by side.

@@ -6,6 +6,8 @@ order: 8
 
 Outline lists the active note's headings as a tree. Use it to move through a long recipe or meeting note.
 
+![The outline pane showing a note's headings.](../media/outline-pane.png)
+
 1. Give `Meetings/Tasting review.md` headings such as Preparation, Aroma and Follow-up.
 2. Run Outline: show outline.
 3. Select Aroma in the pane to jump to that heading.

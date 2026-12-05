@@ -6,6 +6,8 @@ order: 7
 
 A callout adds a type and title to a blockquote. Its contents remain Markdown text.
 
+![A note with a callout, an embedded roast curve image and a code block.](../media/live-preview-embeds-and-callouts.png)
+
 1. Open `Recipes/House blend.md`.
 2. Enter the callout below, or select text and run Insert callout.
 3. In Reading view, click the title to expand the folded callout.
