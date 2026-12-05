@@ -6,7 +6,7 @@ order: 2
 
 A wikilink connects a daily note to the supplier behind an order. An embed displays the supplier's Terms section inside the daily note.
 
-<video controls muted playsinline preload="metadata" poster="media/writing-and-linking-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/writing-and-linking.webm" type="video/webm"><source src="media/writing-and-linking.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/writing-and-linking-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/writing-and-linking.mp4" type="video/mp4"></video>
 
 1. Open `Daily/2026-12-04.md`. Press <kbd>Cmd</kbd>+<kbd>K</kbd>, then <kbd>M</kbd> to switch to source mode.
 2. Go to the end of the note. Add a heading, `## Sample request`, followed by a blank line.

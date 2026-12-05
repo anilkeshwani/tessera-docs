@@ -6,7 +6,7 @@ order: 1
 
 Northlight keeps its recipes, suppliers and working notes in one folder. Open the prepared folder as a vault to explore a coffee roastery's connected notes.
 
-<video controls muted playsinline preload="metadata" poster="media/first-vault-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/first-vault.webm" type="video/webm"><source src="media/first-vault.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/first-vault-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/first-vault.mp4" type="video/mp4"></video>
 
 1. If another vault is open, press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and run **Switch vault**.
 2. Choose **Open folder as vault** and select the prepared Northlight folder. The video uses a temporary copy with its own Git history.

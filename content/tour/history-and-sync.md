@@ -8,7 +8,7 @@ Source control records Northlight's changes in Git. The commit tiles open past c
 
 The video uses the unreleased 0.2.0 documentation build with the Mosaic skin. Its temporary repository has fictional history and no remote.
 
-<video controls muted playsinline preload="metadata" poster="media/history-and-sync-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/history-and-sync.webm" type="video/webm"><source src="media/history-and-sync.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/history-and-sync-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/history-and-sync.mp4" type="video/mp4"></video>
 
 1. Press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and run **Git: Open source control**. Stage **Cupping evening.md** with its **Stage changes** button.
 2. Select **House blend.md** under **Changes**. Review the recipe edit in **Unified**, then **Side by side**. Return to **Unified**, select an added line in its gutter and choose **Stage selected lines**. Select the staged recipe and choose **Unstage hunk**. Return to its working change and choose **Stage hunk**.

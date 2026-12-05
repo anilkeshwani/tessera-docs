@@ -8,7 +8,7 @@ Databases display properties from Northlight's Markdown notes. Table, board, gal
 
 The video uses the unreleased 0.2.0 documentation build with the Mosaic skin.
 
-<video controls muted playsinline preload="metadata" poster="media/databases-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/databases.webm" type="video/webm"><source src="media/databases.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/databases-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/databases.mp4" type="video/mp4"></video>
 
 1. Press <kbd>Cmd</kbd>+<kbd>P</kbd> and open **Recipe library**. The table's footer shows **Sum** for **Batch (kg)** and **Average** for **rating**.
 2. Open **Sort** and change the rating direction to **Ascending**. Open **Filter**, choose **status** and enter `Approved`.

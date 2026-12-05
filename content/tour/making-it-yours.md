@@ -6,7 +6,7 @@ order: 7
 
 Appearance settings change the way Northlight reads on screen. The recording keeps Mosaic selected while changing its color scheme, accent and text font.
 
-<video controls muted playsinline preload="metadata" poster="media/making-it-yours-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/making-it-yours.webm" type="video/webm"><source src="media/making-it-yours.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/making-it-yours-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/making-it-yours.mp4" type="video/mp4"></video>
 
 1. Open **Roastery reading list**. Press <kbd>Cmd</kbd>+<kbd>,</kbd> and select **Appearance**.
 2. Under **Base color scheme**, choose **Dark**, then return to **Light**. Both views use Mosaic.

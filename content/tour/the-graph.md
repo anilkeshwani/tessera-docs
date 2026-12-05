@@ -8,7 +8,7 @@ The graph connects Northlight's recipes, suppliers and working notes. Web spread
 
 The video uses the unreleased 0.2.0 documentation build with the Mosaic skin.
 
-<video controls muted playsinline preload="metadata" poster="media/the-graph-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/the-graph.webm" type="video/webm"><source src="media/the-graph.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/the-graph-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/the-graph.mp4" type="video/mp4"></video>
 
 1. Press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and run **Graph view: Open graph view**. The graph opens in **Web**.
 2. Drag the background to pan and scroll to zoom. Hover over **Harbor coffee** to highlight its neighbors.

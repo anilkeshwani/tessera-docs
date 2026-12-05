@@ -116,10 +116,21 @@ const previews = [...document.querySelectorAll(".motion-preview")].map(
     video.addEventListener("play", updateButton);
     video.addEventListener("pause", updateButton);
     const failedSources = new Set();
+    let retries = 0;
     function showFallback() {
+      // One decode or network failure should not cost the visitor the video.
+      if (retries < 2) {
+        retries += 1;
+        failedSources.clear();
+        video.load();
+        state.sync();
+        return;
+      }
       state.failed = true;
       video.pause();
-      video.hidden = true;
+      // Drop the sources so the poster stays on screen instead of an empty frame.
+      for (const source of video.querySelectorAll("source")) source.remove();
+      video.load();
       button.disabled = true;
       action.textContent = "Unavailable";
       button.setAttribute("aria-label", `Video unavailable: ${label}`);
