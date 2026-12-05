@@ -1,6 +1,7 @@
 ---
 title: "How it's built"
 description: "Read about the architecture, performance, tests and development process behind Tessera."
+order: 0
 ---
 
 Tessera uses a shared TypeScript core with Solid and CodeMirror 6. Electron provides the macOS shell; Capacitor shells and a web build use the same core. These pages describe the 0.1.0 source unless they name another version.

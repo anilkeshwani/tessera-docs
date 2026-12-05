@@ -25,6 +25,34 @@ export function removeAllChildren(node: HTMLElement) {
   }
 }
 
+export function registerFocusTrap(container: HTMLElement) {
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== "Tab" || !container.classList.contains("active")) return
+    const controls = Array.from(
+      container.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex="0"]',
+      ),
+    ).filter((element) => element.checkVisibility())
+    const first = controls[0]
+    const last = controls.at(-1)
+    if (
+      event.shiftKey &&
+      (document.activeElement === first || !container.contains(document.activeElement))
+    ) {
+      event.preventDefault()
+      last?.focus()
+    } else if (
+      !event.shiftKey &&
+      (document.activeElement === last || !container.contains(document.activeElement))
+    ) {
+      event.preventDefault()
+      first?.focus()
+    }
+  }
+  document.addEventListener("keydown", onKeyDown)
+  window.addCleanup(() => document.removeEventListener("keydown", onKeyDown))
+}
+
 // AliasRedirect emits HTML redirects which also have the link[rel="canonical"]
 // containing the URL it's redirecting to.
 // Extracting it here with regex is _probably_ faster than parsing the entire HTML

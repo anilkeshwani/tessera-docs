@@ -29,7 +29,15 @@ export default ((userOpts?: Partial<SearchOptions>) => {
           </svg>
           <p>{i18n(cfg.locale).components.search.title}</p>
         </button>
-        <div class="search-container">
+        <div
+          class="search-container"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search documentation"
+        >
+          <button type="button" class="search-close" aria-label="Close search">
+            Close
+          </button>
           <div class="search-space">
             <input
               autocomplete="off"

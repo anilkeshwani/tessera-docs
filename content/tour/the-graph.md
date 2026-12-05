@@ -1,6 +1,7 @@
 ---
 title: The graph
 description: Explore the link between Northlight recipe and supplier notes in Tessera 0.1.0.
+order: 4
 ---
 
 The graph draws notes as nodes and links as connections between them. Northlight's recipe and supplier form a small connected pair, which makes a useful starting point before a vault grows.
@@ -15,6 +16,6 @@ The default graph shows existing notes and hides notes without connections. Nort
 
 Continue with [[tour/databases|Databases]].
 
-See [[0.1/navigating/index|Navigating]] in the 0.1.0 manual.
+See [[navigating/index|Navigating]] in the 0.1.0 manual.
 
 [Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/features/graph/index.tsx)

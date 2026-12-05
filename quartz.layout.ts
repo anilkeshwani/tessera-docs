@@ -1,55 +1,41 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
-import ManualVersion from "./quartz/components/ManualVersion"
 import TesseraHero from "./quartz/components/TesseraHero"
+import PageNavigation from "./quartz/components/PageNavigation"
+import PageIntro from "./quartz/components/PageIntro"
+import TopBar from "./quartz/components/TopBar"
+import RelatedPages from "./quartz/components/RelatedPages"
+import { compareNavigation } from "./quartz/util/navigation"
 
-const explorer = () =>
+const left = () => [
   Component.Explorer({
-    title: "Explore Tessera",
+    title: "Documentation",
     folderClickBehavior: "link",
     folderDefaultState: "collapsed",
+    useSavedState: false,
     order: ["filter", "map", "sort"],
-    filterFn: (node) => !["tags", "index", "404"].includes(node.slugSegment),
+    filterFn: (node) => !["tags", "tags/index", "index", "404"].includes(node.slug),
     mapFn: (node) => {
       if (node.isFolder && node.data?.title) node.displayName = node.data.title
     },
-    sortFn: (a, b) => {
-      const order = [
-        "tour",
-        "0.1",
-        "next",
-        "download",
-        "changelog",
-        "how-its-built",
-      ]
-      let aRank = order.indexOf(a.slugSegment)
-      let bRank = order.indexOf(b.slugSegment)
-      if (aRank < 0) aRank = order.length
-      if (bRank < 0) bRank = order.length
-      return (
-        aRank - bRank ||
-        a.displayName.localeCompare(b.displayName, undefined, { numeric: true })
-      )
-    },
-  })
-
-const left = () => [
-  Component.PageTitle(),
-  Component.MobileOnly(Component.Spacer()),
-  Component.Flex({
-    components: [
-      { Component: Component.Search(), grow: true },
-      { Component: Component.Darkmode() },
-      { Component: Component.ReaderMode() },
-    ],
+    sortFn: compareNavigation,
   }),
-  explorer(),
 ]
-
+const mobileToc = () => Component.MobileOnly(Component.TableOfContents())
+const right = () => [
+  Component.ConditionalRender({
+    component: Component.TableOfContents(),
+    condition: (page) => page.fileData.slug !== "index",
+  }),
+  Component.ConditionalRender({
+    component: RelatedPages(),
+    condition: (page) => page.fileData.slug !== "index",
+  }),
+]
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [],
-  afterBody: [],
+  header: [TopBar()],
+  afterBody: [PageNavigation()],
   footer: Component.Footer({
     links: {
       Source: "https://github.com/anilkeshwani/tessera",
@@ -57,35 +43,13 @@ export const sharedPageComponents: SharedLayout = {
     },
   }),
 }
-
 export const defaultContentPageLayout: PageLayout = {
-  beforeBody: [
-    ManualVersion(),
-    Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
-    }),
-    TesseraHero(),
-    Component.ArticleTitle(),
-    Component.TagList(),
-  ],
+  beforeBody: [TesseraHero(), PageIntro(), mobileToc()],
   left: left(),
-  right: [
-    Component.Graph({
-      localGraph: { showTags: false, focusOnHover: true },
-      globalGraph: { showTags: false },
-    }),
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
-  ],
+  right: right(),
 }
-
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [
-    ManualVersion(),
-    Component.Breadcrumbs(),
-    Component.ArticleTitle(),
-  ],
+  beforeBody: [PageIntro(), mobileToc()],
   left: left(),
-  right: [],
+  right: right(),
 }

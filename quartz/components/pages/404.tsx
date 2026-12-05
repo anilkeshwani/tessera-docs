@@ -1,20 +1,18 @@
-import { i18n } from "../../i18n"
-import {
-  QuartzComponent,
-  QuartzComponentConstructor,
-  QuartzComponentProps,
-} from "../types"
+import { QuartzComponent, QuartzComponentConstructor } from "../types"
 
-const NotFound: QuartzComponent = ({ cfg }: QuartzComponentProps) => {
-  const baseDir = "./"
-
-  return (
-    <article class="popover-hint">
-      <h1>Page not found</h1>
-      <p>{i18n(cfg.locale).pages.error.notFound}</p>
-      <a href={baseDir}>{i18n(cfg.locale).pages.error.home}</a>
-    </article>
-  )
-}
-
+const NotFound: QuartzComponent = () => (
+  <article class="popover-hint">
+    <h1 class="article-title">Page not found</h1>
+    <p>The requested page is unavailable. Use the navigation to find a topic.</p>
+    <p>
+      <a class="internal" href="./getting-started/">
+        Browse the documentation
+      </a>{" "}
+      ·{" "}
+      <a class="internal" href="./">
+        Return to Tessera
+      </a>
+    </p>
+  </article>
+)
 export default (() => NotFound) satisfies QuartzComponentConstructor

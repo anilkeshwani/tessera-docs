@@ -1,6 +1,7 @@
 ---
 title: Performance
 description: Read Tessera 0.1.0 startup and typing budgets alongside benchmark measurements and their limits.
+order: 2
 ---
 
 

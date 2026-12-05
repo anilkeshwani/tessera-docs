@@ -1,6 +1,7 @@
 ---
 title: Architecture
 description: Learn how Tessera 0.1.0 connects Electron processes, a Markdown vault, metadata workers and CodeMirror 6.
+order: 1
 ---
 
 

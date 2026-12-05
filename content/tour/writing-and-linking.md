@@ -1,6 +1,7 @@
 ---
 title: Writing and linking
 description: Connect Northlight recipe and supplier notes with wikilinks and an editable embed in Tessera 0.1.0.
+order: 2
 ---
 
 Links connect Northlight's recipes to the notes that explain them. Create a recipe and a supplier note, then show the supplier's text inside the recipe with an embed.
@@ -15,6 +16,6 @@ An embed edits the source note, so changes also appear wherever that note is use
 
 Continue with [[tour/finding-things|Finding things]].
 
-See [[0.1/editing/index|Editing]] in the 0.1.0 manual.
+See [[editing/index|Editing]] in the 0.1.0 manual.
 
 [Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/FEATURE_LIST.md)

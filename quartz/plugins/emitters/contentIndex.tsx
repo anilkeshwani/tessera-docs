@@ -13,6 +13,7 @@ export type ContentDetails = {
   slug: FullSlug
   filePath: FilePath
   title: string
+  order?: number
   links: SimpleSlug[]
   tags: string[]
   content: string
@@ -107,6 +108,9 @@ export const ContentIndex: QuartzEmitterPlugin<Partial<Options>> = (opts) => {
             slug,
             filePath: file.data.relativePath!,
             title: file.data.frontmatter?.title!,
+            order: Number.isInteger(file.data.frontmatter?.order)
+              ? (file.data.frontmatter!.order as number)
+              : undefined,
             links: file.data.links ?? [],
             tags: file.data.frontmatter?.tags ?? [],
             content: file.data.text ?? "",

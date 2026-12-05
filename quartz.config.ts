@@ -70,7 +70,7 @@ const config: QuartzConfig = {
         enableYouTubeEmbed: false,
       }),
       Plugin.GitHubFlavoredMarkdown(),
-      Plugin.TableOfContents(),
+      Plugin.TableOfContents({ minEntries: 0 }),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
     ],

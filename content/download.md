@@ -5,10 +5,10 @@ description: "Download Tessera 0.1.0 for macOS on Apple Silicon or Intel and fol
 
 Tessera 0.1.0 is available for macOS. Choose the disk image for your Mac's processor.
 
-| Mac | Download | Size |
-| --- | --- | --- |
-| Apple Silicon | [Tessera 0.1.0 for Apple Silicon](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-arm64.dmg) | 121 MB |
-| Intel | [Tessera 0.1.0 for Intel](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-x64.dmg) | 129 MB |
+| Mac | Download |
+| --- | --- |
+| Apple Silicon | [Tessera 0.1.0 for Apple Silicon](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-arm64.dmg) |
+| Intel | [Tessera 0.1.0 for Intel](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-x64.dmg) |
 
 ## Install on macOS
 
@@ -28,13 +28,9 @@ xattr -cr /Applications/Tessera.app
 
 Updates are manual: download the next release's disk image and replace the app in Applications. Keep a backup of your vault before updating.
 
-## All releases
+## Release history
 
-Each released version has its own manual and changelog entry.
-
-| Version | Date | Apple Silicon | Intel | Documentation |
-| --- | --- | --- | --- | --- |
-| 0.1.0 | 2026-12-04 | [121 MB](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-arm64.dmg) | [129 MB](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-x64.dmg) | [[changelog#0.1.0 (2026-12-04)|Changelog]] · [[0.1/index|Manual]] |
+Read the [[changelog|changelog]] for release changes. The site documents the latest release.
 
 The [releases page](https://github.com/anilkeshwani/tessera/releases) lists other files. Android and iOS shells are partial in the 0.1.0 feature list; this page documents the macOS download.
 

@@ -1,6 +1,7 @@
 ---
 title: "Tour"
 description: "Walk through a fictional Northlight coffee roastery vault in Tessera 0.1.0."
+order: 0
 ---
 
 Build a small vault for Northlight, a fictional coffee roastery, to try Tessera 0.1.0. The stops share recipe, supplier and reading-list notes. Follow them in order on macOS with the default keyboard shortcuts.
@@ -15,4 +16,4 @@ Build a small vault for Northlight, a fictional coffee roastery, to try Tessera 
 | [[tour/history-and-sync|History and sync]] | Review and record a change with Git. |
 | [[tour/making-it-yours|Making it yours]] | Set appearance and inspect shortcuts. |
 
-[[download|Install Tessera]] before starting. The [[0.1/index|0.1.0 manual]] provides the full reference.
+[[download|Install Tessera]] before starting. The [[getting-started/index|0.1.0 manual]] provides the full reference.

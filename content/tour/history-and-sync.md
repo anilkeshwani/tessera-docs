@@ -1,6 +1,7 @@
 ---
 title: History and sync
 description: Record a Northlight recipe change with native Git and learn where remote sync is configured in Tessera 0.1.0.
+order: 6
 ---
 
 Native Git records deliberate checkpoints in Northlight's vault on macOS. The separate Sync feature commits and merges through a remote repository. Start with local history so you can inspect a change before configuring a remote.
@@ -18,6 +19,6 @@ To configure remote sync, enable **Sync** under **Settings**, **Features**, then
 
 Continue with [[tour/making-it-yours|Making it yours]].
 
-See [[0.1/git-and-sync/index|Git and sync]] in the 0.1.0 manual.
+See [[git-and-sync/index|Git and sync]] in the 0.1.0 manual.
 
 [Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/GIT.md)

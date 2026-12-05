@@ -1,6 +1,7 @@
 ---
 title: Databases
 description: Build a recipe table from Northlight note properties in Tessera 0.1.0.
+order: 5
 ---
 
 A database gives Northlight a saved view over its notes. Each row represents a note, and editable cells write to that note's properties. The database file stores the view configuration.
@@ -23,6 +24,6 @@ The view toolbar also offers **Sort** and **Group**. A database can hold table, 
 
 Continue with [[tour/history-and-sync|History and sync]].
 
-See [[0.1/databases/index|Databases]] in the 0.1.0 manual.
+See [[databases/index|Databases]] in the 0.1.0 manual.
 
 [Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/DATABASES.md)

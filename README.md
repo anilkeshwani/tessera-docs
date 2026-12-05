@@ -15,24 +15,19 @@ Use a writable npm cache if the default cache is unavailable, for example `npm_c
 
 ## Content and sources
 
-The landing page, download page and tour describe 0.1.0. The changelog separates released features from main-branch work. Pages under `how-its-built/` link to the source files behind their claims. Tour examples use Northlight, a fictional coffee roastery; no examples come from a personal vault.
+The site describes the latest public release. The changelog records public releases. Pages under `how-its-built/` link to the source files behind their claims. Tour examples use Northlight, a fictional coffee roastery; no examples come from a personal vault.
 
 Internal links use wikilinks. Keep every generated internal URL relative: the deployment proxy strips the site's URL prefix before serving files. Do not add a root-absolute link or encode the deployment prefix in page content or components.
 
 The theme takes its violet hue and neutral colors from the release's `src/styles/tokens.css`. `quartz/styles/custom.scss` sets the system font stacks, tile motif, focus rings and reduced-motion styles. The app logo comes from the release's `build/icon.svg` and `build/icon.png`. Quartz search, graph, backlinks and popover previews remain enabled.
 
-## Release a manual
+## Update the documentation
 
-The version list lives in `quartz/versions.ts`. Its order runs from oldest release to the unreleased version. The last entry marked `released: true` supplies the latest-release link. `ManualVersion` checks the build's file list for a matching path before falling back to the other manual's index.
+The site documents the latest release. The changelog records differences between versions. `quartz/release.ts` sets the documented version; the footer and Getting started page read that value.
 
-1. Copy `content/next/` to `content/0.2/` when 0.2.0 ships. Keep page paths consistent across versions.
-2. Add `{ folder: "0.2", label: "0.2.0", released: true },` before the `next` entry in `quartz/versions.ts`. This one row registers the release.
-3. Update the `next` label for the following development version. Set each manual index title to its Explorer display name, such as `Manual 0.2.0` and `Manual 0.3.0 (unreleased)`.
-4. Add `0.2` to the Explorer ordering in `quartz.layout.ts` after `0.1`. Add one row to the All releases table in `content/download.md` using confirmed dates, file sizes and asset URLs.
-5. Move the unreleased changelog entries into a dated release section, then check the differences table and landing-page claims.
-6. Build and run the checks below.
+Manual sections live directly under `content/`. Keep their front matter `order` values in reading order. `quartz/util/navigation.ts` sets the section order for Explorer and previous/next links. Each section index lists its pages with descriptions.
 
-Manual pages under `next/` receive the unreleased banner from the same version list. The two manual folders belong to a separate documentation task; the site task changes only their index titles for navigation.
+When a release ships, update the documented version, verify feature changes against that release's source and update the changelog and download links. Build the site and run both checks below.
 
 ## Tour videos
 
@@ -53,13 +48,16 @@ Build the site and scan generated HTML for missing link targets, missing anchors
 ```sh
 npx quartz build
 uv run --script scripts/check-site-links.py
+uv run --script scripts/check-site-navigation.py
 ```
 
-The link checker includes links into manuals. If another process has not finished a manual section, retain the intended wikilink and report the missing path. Scan Markdown prose with the writing guard before publishing:
+The link checker rejects missing manual pages and retired version paths. Scan Markdown prose with the writing guard before publishing:
 
 ```sh
 uv run --script ~/.agents/skills/deslop/scripts/deslop_guard.py README.md
 ```
+
+Run `node scripts/check-site-browser.mjs` against the local preview to capture the desktop, tablet and phone layouts in both themes. The check covers navigation order, search, scrolling tables and drawer focus. Set `DOCS_BASE_URL` for a preview served under a prefix. Set `PLAYWRIGHT_MODULE` to a Playwright module path if the package is outside this checkout; `PLAYWRIGHT_BROWSERS_PATH` selects its browser cache. `DOCS_SCREENSHOT_DIR` sets the screenshot folder, which defaults to the system temporary directory.
 
 Inspect `https://` hosts in `public/` after a build. The Quartz footer credit is an external link, which does not fetch a resource. Library license comments and XML namespace identifiers also contain URLs without causing requests. The HTML checker rejects external script, stylesheet, image and preconnect resources.
 

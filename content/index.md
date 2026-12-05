@@ -5,7 +5,24 @@ description: "A notes app for folders of Markdown files, with links, a graph, da
 
 Tessera is a notes app for folders of Markdown files you own.
 
-[[download|Download for macOS]] · [[0.1/index|Read the manual]] · [[tour/index|Take the tour]]
+[[download|Download for macOS]] · [[getting-started/index|Read the manual]] · [[tour/index|Take the tour]]
+
+## Browse the documentation
+
+- [[getting-started/index|Getting started]]
+  Install Tessera, open a vault and write your first Markdown note.
+- [[editing/index|Editing]]
+  Write Markdown notes with links, properties, embeds and reusable templates.
+- [[navigating/index|Navigating]]
+  Find notes with search, follow links and organize your workspace.
+- [[databases/index|Databases]]
+  Organize note properties in database views and edit the notes behind each row.
+- [[git-and-sync/index|Git and sync]]
+  Review changes, record commits and connect your vault to a Git remote.
+- [[appearance/index|Appearance]]
+  Choose themes, fonts and CSS snippets for your workspace.
+- [[reference/index|Reference]]
+  Look up keyboard shortcuts, commands, settings and file formats.
 
 ## Keep your files
 
@@ -31,7 +48,7 @@ The macOS app uses system Git for Source control, diffs and commit history. Stag
 
 ## Choose your workspace
 
-Light and dark modes, built-in themes, bundled fonts and CSS snippets shape your workspace. Warm paper and High contrast are among the 0.1.0 themes. Layout skins belong to the unreleased 0.2.0 version.
+Light and dark modes, built-in themes, bundled fonts and CSS snippets shape your workspace. Warm paper and High contrast are among the 0.1.0 themes.
 
 [[tour/making-it-yours|Adjust appearance and keys]]
 

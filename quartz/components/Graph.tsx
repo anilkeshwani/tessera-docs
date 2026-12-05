@@ -95,8 +95,11 @@ export default ((opts?: Partial<GraphOptions>) => {
             </svg>
           </button>
         </div>
-        <div class="global-graph-outer">
+        <div class="global-graph-outer" role="dialog" aria-modal="true" aria-label="Graph view">
           <div class="global-graph-container" data-cfg={JSON.stringify(globalGraph)}></div>
+          <button type="button" class="global-graph-close" aria-label="Close graph">
+            Close
+          </button>
         </div>
       </div>
     )

@@ -1,6 +1,6 @@
 import FlexSearch, { DefaultDocumentSearchResults } from "flexsearch"
 import { ContentDetails } from "../../plugins/emitters/contentIndex"
-import { registerEscapeHandler, removeAllChildren } from "./util"
+import { registerEscapeHandler, registerFocusTrap, removeAllChildren } from "./util"
 import { FullSlug, normalizeRelativeURLs, resolveRelative } from "../../util/path"
 
 interface Item {
@@ -501,6 +501,10 @@ async function setupSearch(searchElement: Element, currentSlug: FullSlug, data: 
   window.addCleanup(() => searchBar.removeEventListener("input", onType))
 
   registerEscapeHandler(container, hideSearch)
+  registerFocusTrap(container)
+  const closeButton = container.querySelector(".search-close")
+  closeButton?.addEventListener("click", hideSearch)
+  window.addCleanup(() => closeButton?.removeEventListener("click", hideSearch))
   await fillDocument(data)
 }
 

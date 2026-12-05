@@ -1,0 +1,45 @@
+---
+title: "Properties"
+description: "Edit YAML frontmatter and nested values through the properties editor."
+order: 9
+---
+
+Properties store structured information at the start of a Markdown note. Databases, search and link suggestions read these values.
+
+1. Open `Suppliers/Harbor coffee.md`.
+2. Run Add file property to add a property through the editor, or switch to Source mode and enter the example.
+3. Run Properties view: show file properties to edit the active note in the sidebar.
+
+```yaml
+---
+status: Reviewing
+bags: 8
+approved: false
+tags:
+  - suppliers
+aliases:
+  - Harbor
+contact:
+  role: Dispatch
+---
+```
+
+## Choose a value type
+
+Property types include Text, List, Number, Checkbox, Date, Date and time and Tags. The Tags type belongs to `tags`. Property types are shared by name across the vault. Changing a type in a database affects the same property in notes.
+
+Settings, Editor, Properties in document chooses Visible, Hidden or Source. Source mode always lets you inspect the underlying text.
+
+## Edit nested values
+
+Mappings and lists of mappings appear as collapsible groups. The editor supports adding, renaming, removing and reordering values, plus converting a value to a group and back. A path such as `contact.role` identifies a nested value.
+
+Run Properties view: show all properties to inspect names and counts across the vault. Its menu can rename or delete a property across notes, with a preview and undo.
+
+Property edits patch the changed part of frontmatter when possible. If a patch cannot be applied, Tessera serializes the frontmatter block again.
+
+## Related
+
+- [[databases/editing-cells|Editing cells]]
+- [[navigating/search|Search]]
+- [[editing/typed-links|Typed links]]

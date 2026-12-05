@@ -1,6 +1,7 @@
 ---
 title: First vault
 description: Create a Northlight vault and organize its first Markdown notes in Tessera 0.1.0.
+order: 1
 ---
 
 A vault gives Northlight one folder for its Markdown notes and attachments. Tessera opens that folder directly on macOS, so you can also reach the files in Finder. Use an empty vault for this walkthrough.
@@ -15,6 +16,6 @@ Tessera keeps its own vault configuration in `.tessera/`. Your note text stays i
 
 Continue with [[tour/writing-and-linking|Writing and linking]] to add a recipe and connect it to a supplier.
 
-See [[0.1/getting-started/index|Getting started]] in the 0.1.0 manual.
+See [[getting-started/index|Getting started]] in the 0.1.0 manual.
 
 [Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/ui/StartScreen.tsx)

@@ -1,6 +1,7 @@
 ---
 title: Making it yours
 description: Set a theme, adjust text and inspect keyboard shortcuts for Northlight in Tessera 0.1.0.
+order: 7
 ---
 
 Appearance settings change how Northlight looks while its notes stay Markdown files. Tessera 0.1.0 includes light and dark modes, built-in themes and editable keyboard shortcuts. Choose the text settings you want before adding more notes.
@@ -11,8 +12,8 @@ Appearance settings change how Northlight looks while its notes stay Markdown fi
 4. Press <kbd>Cmd</kbd>+<kbd>K</kbd>, then <kbd>Cmd</kbd>+<kbd>S</kbd> to open the shortcut editor. Search for `Open quick switcher` and inspect its binding.
 5. Use key recording to inspect a key sequence. Read any conflict warning before assigning a shortcut you already use for another command. Custom rules are saved in `.tessera/keybindings.json` inside the vault.
 
-You can also add user themes and CSS snippets. Tessera sanitizes their CSS and blocks remote resource loads. Start with the built-in choices while learning the app, then use the [[0.1/appearance/index|appearance manual]] for the settings you want to change.
+You can also add user themes and CSS snippets. Tessera sanitizes their CSS and blocks remote resource loads. Start with the built-in choices while learning the app, then use the [[appearance/index|appearance manual]] for the settings you want to change.
 
-See [[0.1/appearance/index|Appearance]] in the 0.1.0 manual.
+See [[appearance/index|Appearance]] in the 0.1.0 manual.
 
 [Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/features/core/settings/appearanceTab.tsx)

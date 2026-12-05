@@ -16,7 +16,7 @@ import {
 } from "d3"
 import { Text, Graphics, Application, Container, Circle } from "pixi.js"
 import { Group as TweenGroup, Tween as Tweened } from "@tweenjs/tween.js"
-import { registerEscapeHandler, removeAllChildren } from "./util"
+import { registerEscapeHandler, registerFocusTrap, removeAllChildren } from "./util"
 import { FullSlug, SimpleSlug, getFullSlug, resolveRelative, simplifySlug } from "../../util/path"
 import { D3Config } from "../Graph"
 
@@ -164,7 +164,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   }
 
   const width = graph.offsetWidth
-  const height = Math.max(graph.offsetHeight, 250)
+  const height = graph.offsetHeight || 250
 
   // we virtualize the simulation and use pixi to actually render it
   const simulation: Simulation<NodeData, LinkData> = forceSimulation<NodeData>(graphData.nodes)
@@ -369,9 +369,18 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   const stage = app.stage
   stage.interactive = false
 
-  const labelsContainer = new Container<Text>({ zIndex: 3, isRenderGroup: true })
-  const nodesContainer = new Container<Graphics>({ zIndex: 2, isRenderGroup: true })
-  const linkContainer = new Container<Graphics>({ zIndex: 1, isRenderGroup: true })
+  const labelsContainer = new Container<Text>({
+    zIndex: 3,
+    isRenderGroup: true,
+  })
+  const nodesContainer = new Container<Graphics>({
+    zIndex: 2,
+    isRenderGroup: true,
+  })
+  const linkContainer = new Container<Graphics>({
+    zIndex: 1,
+    isRenderGroup: true,
+  })
   stage.addChild(nodesContainer, labelsContainer, linkContainer)
 
   for (const n of graphData.nodes) {
@@ -584,10 +593,17 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
     cleanupLocalGraphs()
     const localGraphContainers = document.getElementsByClassName("graph-container")
     for (const container of localGraphContainers) {
+      if (!(container as HTMLElement).offsetWidth) continue
       localGraphCleanups.push(await renderGraph(container as HTMLElement, slug))
     }
   }
 
+  const graphDetails = document.querySelector<HTMLDetailsElement>(".related-graph")
+  const handleToggle = () => {
+    void renderLocalGraph()
+  }
+  graphDetails?.addEventListener("toggle", handleToggle)
+  window.addCleanup(() => graphDetails?.removeEventListener("toggle", handleToggle))
   await renderLocalGraph()
   const handleThemeChange = () => {
     void renderLocalGraph()
@@ -600,12 +616,16 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
 
   const containers = [...document.getElementsByClassName("global-graph-outer")] as HTMLElement[]
   async function renderGlobalGraph() {
+    if (graphDetails) graphDetails.open = true
     const slug = getFullSlug(window)
     for (const container of containers) {
       container.classList.add("active")
+      ;(container.querySelector(".global-graph-close") as HTMLButtonElement)?.focus({
+        preventScroll: true,
+      })
       const sidebar = container.closest(".sidebar") as HTMLElement
       if (sidebar) {
-        sidebar.style.zIndex = "1"
+        sidebar.style.zIndex = "60"
       }
 
       const graphContainer = container.querySelector(".global-graph-container") as HTMLElement
@@ -625,6 +645,16 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
         sidebar.style.zIndex = ""
       }
     }
+    ;(document.querySelector(".global-graph-icon") as HTMLButtonElement)?.focus({
+      preventScroll: true,
+    })
+  }
+
+  for (const container of containers) {
+    registerFocusTrap(container)
+    const closeButton = container.querySelector(".global-graph-close")
+    closeButton?.addEventListener("click", hideGlobalGraph)
+    window.addCleanup(() => closeButton?.removeEventListener("click", hideGlobalGraph))
   }
 
   async function shortcutHandler(e: HTMLElementEventMap["keydown"]) {

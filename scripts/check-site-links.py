@@ -39,6 +39,8 @@ for file, page in pages.items():
             if parsed.hostname:
                 external_hosts.add(parsed.hostname)
             continue
+        if any(segment in {"0.1", "next"} for segment in parsed.path.split("/")):
+            errors.append(f"{file.relative_to(root)}: retired version path {href}")
         if not parsed.path:
             target = file
         else:
@@ -55,6 +57,8 @@ for file, page in pages.items():
                     target /= "index.html"
         if not target.exists():
             errors.append(f"{file.relative_to(root)}: missing {href}")
+        elif not target.is_relative_to(root):
+            errors.append(f"{file.relative_to(root)}: target outside output folder {href}")
         elif parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
             errors.append(f"{file.relative_to(root)}: missing anchor {href}")
     for resource in page.resources:

@@ -1,6 +1,7 @@
 ---
 title: Finding things
 description: Find Northlight notes by file name, content, tag and folder in Tessera 0.1.0.
+order: 3
 ---
 
 The quick switcher opens a known note by name. Vault search finds text across Northlight's notes and accepts operators that narrow the results. Use the recipe and supplier notes from the previous stop.
@@ -15,6 +16,6 @@ Vault search ranks results by relevance and ignores accents in ordinary words. Q
 
 Continue with [[tour/the-graph|The graph]].
 
-See [[0.1/navigating/index|Navigating]] in the 0.1.0 manual.
+See [[navigating/index|Navigating]] in the 0.1.0 manual.
 
 [Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/core/keybindings/defaults.ts)

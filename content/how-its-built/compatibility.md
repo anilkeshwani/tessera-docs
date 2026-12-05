@@ -1,6 +1,7 @@
 ---
 title: Vault compatibility
 description: Understand Tessera's clean-room support for Markdown vault formats and the limits of compatibility.
+order: 4
 ---
 
 

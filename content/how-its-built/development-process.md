@@ -1,6 +1,7 @@
 ---
 title: Development process
 description: Learn how the author directs AI coding agents and reviews Tessera changes with checks and tests.
+order: 5
 ---
 
 
