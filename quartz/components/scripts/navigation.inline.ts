@@ -1,4 +1,6 @@
 document.addEventListener("nav", () => {
+  // In-page navigation patches <source> in place, which does not change what a video plays.
+  document.querySelectorAll("video").forEach((video) => video.load())
   const button = document.querySelector<HTMLButtonElement>(".menu-button")
   const drawer = document.querySelector<HTMLElement>("#site-navigation")
   if (!button || !drawer) return
