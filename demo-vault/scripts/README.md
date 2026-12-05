@@ -1,86 +1,76 @@
+---
+title: Media recording scripts
+description: Record Tessera screenshots and tour videos in Mosaic from temporary copies of the Northlight vault.
+---
+
 # Media recording scripts
 
-The scripts launch a packaged Tessera app through Playwright and capture its own window on a scratch copy of the fictional Northlight vault. The tour recorder uses CDP screencast frames and the VP9 encoder in Playwright's bundled ffmpeg.
+The recorders launch a packaged Tessera build with Mosaic and capture its own window through Playwright. Every scene uses the full fictional Northlight vault, including the first tutorial.
 
 ## Requirements
 
-- A packaged `Tessera.app` for the release being documented.
-- Node and an existing Playwright package.
-- Git and permission to launch Electron outside the command sandbox.
-- `sips` for the screenshot scripts.
-- Playwright's ffmpeg with MJPEG decoding, `image2pipe` input and `libvpx-vp9` WebM output.
+| Tool | Purpose |
+| --- | --- |
+| Packaged Tessera with Mosaic | App window and local assets |
+| Playwright | Launch Electron and drive its window |
+| Git | Build Northlight's fictional history |
+| `/opt/homebrew/bin/ffmpeg` | Encode VP9 WebM, H.264 MP4 and JPEG posters |
+| `/opt/homebrew/bin/ffprobe` | Verify both video encodings |
+| Site dependencies | Compress PNGs and create contact sheets with `sharp` |
 
-## Run screenshots
+`TESSERA_APP_BINARY` selects the app. Its default is the `release-docs-media/mac-arm64/Tessera.app/Contents/MacOS/Tessera` build inside the sibling Tessera checkout. `PLAYWRIGHT_DIR` defaults to that checkout's `node_modules/playwright`. `FFMPEG_BINARY` and `FFPROBE_BINARY` override the encoder and probe paths.
+
+## Record media
+
+Use a temporary work directory and remove it after the recording commands finish. The commands below preserve the full Northlight vault and rebuild its 22 commits for each capture session.
 
 ```sh
-export TESSERA_APP_BINARY=/path/to/Tessera.app/Contents/MacOS/Tessera
-export PLAYWRIGHT_DIR=/path/to/tessera/node_modules/playwright
-export MEDIA_WORK=/tmp/tessera-media
-
+export MEDIA_WORK="$(mktemp -d "$PWD/.northlight-media.XXXXXX")"
+trap 'rm -rf "$MEDIA_WORK"' EXIT
 node demo-vault/scripts/record_screenshots.mjs
 node demo-vault/scripts/record_landing_shots.mjs
-```
-
-`record_screenshots.mjs` writes to `content/0.1/media/`. `record_landing_shots.mjs` writes to `landing/assets/shots/`; set `LANDING_OUT` to change its destination. `ONLY=quick-switcher,graph-global` limits the screenshot run. `SCHEMES=light` selects the light pass.
-
-`lib.mjs` runs `demo-vault/build_history.sh` with a fictional Git identity and disables global and system Git configuration. Each app launch receives a scratch vault through `TESSERA_TEST_VAULT` and a fresh `--user-data-dir`. The screenshot helper waits for the workspace and attachment index, then selects the color scheme.
-
-Screenshots use `page.screenshot()` on the launched app window at 1440x900 CSS pixels. The scripts wait for rendering and use `sips` to shrink large PNGs.
-
-## Record the tour
-
-Run Electron commands outside the command sandbox. The binary stays a parameter so the recordings can be repeated against another release.
-
-```sh
-export TESSERA_APP_BINARY=/path/to/released/Tessera.app/Contents/MacOS/Tessera
-export PLAYWRIGHT_DIR=/path/to/tessera/node_modules/playwright
-export MEDIA_WORK=/tmp/tessera-tour-media
-export FFMPEG_BINARY=/path/to/tessera/.cache/ms-playwright/ffmpeg-1013/ffmpeg-mac
-
 node demo-vault/scripts/record_tour.mjs
 ```
 
-The recorder writes seven WebM files to `content/tour/media/`. `ONLY=writing-and-linking` selects one stop. A failed stop reports its error and the recorder continues with the other selected stops. Any failure makes the final exit status nonzero.
+| Recorder | Output |
+| --- | --- |
+| `record_screenshots.mjs` | 32 PNGs in `content/media/` |
+| `record_landing_shots.mjs` | 14 PNGs in `landing/assets/shots/` |
+| `record_tour.mjs` | Seven WebM files, seven MP4 files and seven JPEG posters in `content/tour/media/` |
 
-Each stop starts from a scratch copy made by `build_history.sh`. The recorder removes the sample notes from that copy and prepares the smaller Northlight vault described in the walkthroughs. These changes affect the temporary copy. The source vault stays unchanged.
+`ONLY=quick-switcher,graph-global` limits manual screenshots by base name. `ONLY=editor,git` limits landing shots. `ONLY=writing-and-linking` limits tour stops. `SCHEMES=light` or `SCHEMES=dark` limits screenshot schemes. `LANDING_OUT` changes the landing destination.
 
-The first stop starts on the settled vault picker. The app's `TESSERA_TEST_PICK_FOLDER` hook directs vault creation to the scratch folder without opening a native folder dialog. Other stops start after their workspace and note have settled. The app uses its default theme and light color scheme at 1280x800. The appearance stop previews Warm paper, returns to Default and changes the accent and text font. Typing uses a per-key delay of 40 to 80 ms; the pointer moves to each click target.
+The screenshot scripts use a 1440x900 app viewport at device scale factor 2. PNG compression preserves all 2880x1800 pixels. A screenshot with different dimensions or a file above its size limit fails the capture. Every selected skin is Mosaic; files ending in `-dark.png` use its dark scheme.
 
-`tour-screencast.mjs` opens a CDP session on the app page and calls `Page.startScreencast` with JPEG quality 80 and `everyNthFrame: 1`. It acknowledges each frame and writes JPEGs with their CDP timestamps under `MEDIA_WORK/video-raw/<stop>/`. A timestamp-based sampler repeats frames at 30 fps through ffmpeg's `image2pipe` input so pauses retain their duration. Encoding uses VP9 at CRF 33 with a 1400 kbit/s target, a keyframe interval of 60 frames and row multithreading.
+The tour recorder uses a 1280x800 app viewport. CDP screencast frames omit the native pointer, so `tour-actions.mjs` draws a visible pointer inside the captured page and moves it between actions. Timestamp sampling preserves pauses at 30 fps. Each stop runs for 20 to 35 seconds; a shorter action sequence ends with a reading pause.
 
-The recorder closes each app through Playwright before encoding. It also closes the app when a stop fails. It captures no desktop, external window or developer tools. Playwright's `recordVideo` option hangs this packaged app's launch, so the tour recorder leaves it unset.
-
-The recorder rejects videos outside 20 to 45 seconds or at least 12 MB. It checks page errors and verifies that the database edit reaches the recipe file, the embed edit reaches the supplier file and the Git commit succeeds. It saves screenshots at action checkpoints and extracts five frames from each encoded video. Temporary frames and reports stay outside the documentation site.
-
-## Verify videos
-
-```sh
-export FFMPEG_BINARY=/path/to/tessera/.cache/ms-playwright/ffmpeg-1013/ffmpeg-mac
-node demo-vault/scripts/verify_tour.mjs
-```
-
-The verifier uses the site's installed `sharp` package for contact sheets. It checks the encoded duration, file size, codec, dimensions and frame rate. It decodes five frames across each video and creates contact sheets plus `tour-audit.json` under `/private/tmp/tessera-tour-audit`. Set `TOUR_AUDIT` to change that folder or `TOUR_OUT` to inspect another video folder. `ONLY` selects stops. Inspect the contact sheets and the recorder's checkpoint screenshots before accepting a recording.
-
-`check_public_links.mjs` scans generated HTML for internal `href` targets that do not exist. Run it after building the site:
-
-```sh
-npx quartz build
-node demo-vault/scripts/check_public_links.mjs
-```
+`tour-screencast.mjs` encodes VP9 WebM with `libvpx-vp9`. The tour recorder also produces H.264 MP4 with `yuv420p` and `+faststart`. Each poster is a JPEG decoded from the middle of its WebM.
 
 ## Capture boundaries
 
-The first stop shows the **Reveal in Finder** menu item and dismisses the menu because Finder is outside the app window. The native folder chooser is bypassed with the app's test hook. The history stop uses the scratch vault's existing repository and repository-local fictional Git identity with empty email fields. Sync setup stops before entering a repository or credentials. The keyboard recorder inspects a sequence without assigning a replacement binding.
+`build_history.sh` copies the vault into `MEDIA_WORK` and builds its history with a fictional author and empty email fields. The scripts pass a fresh app profile through `--user-data-dir`. Edits, table changes and commits affect the temporary vault copies.
 
-## Bundled ffmpeg
+The first video starts inside Northlight, switches to the vault picker and chooses **Open folder as vault**. `TESSERA_TEST_PICK_FOLDER` supplies the prepared folder without displaying a native chooser. Other scenes start with a Northlight note already open.
 
-The binary used for these recordings reports version `n7.0.1-playwright-build-1013` with the following capabilities.
+The history scene enables Sync before recording and stops at its connection settings. It configures no remote. The appearance scene keeps Mosaic selected while changing its base color scheme, accent and text font. Key recording looks up a sequence without assigning a replacement binding.
 
-| Capability | Reported support |
-| --- | --- |
-| Encoders | `png`, `libvpx-vp9` |
-| Decoders | `mjpeg`, `libvpx-vp9` |
-| Input formats | `image2pipe`, `matroska,webm` |
-| Output formats | `image2`, `webm` |
+The scripts block HTTP and HTTPS requests from the captured app context. They capture no desktop or external window and close only apps they launch.
 
-The binary has no VP8 encoder or concat demuxer. VP9 in WebM is approved for this tour. The recording scripts install no software.
+## Verify media
+
+Decode five frames from each WebM and each MP4, then inspect the contact sheets. The verifier checks codec, pixel format, dimensions, frame rate and the 20 to 35 second duration limit. It also checks every poster's dimensions.
+
+```sh
+node demo-vault/scripts/verify_tour.mjs
+node demo-vault/scripts/audit_screenshots.mjs
+```
+
+Video frames and contact sheets go under `.media-audit/tour/`. `TOUR_AUDIT` changes that folder and `TOUR_OUT` selects another video folder. Screenshot contact sheets and file sizes go under `.media-audit/screenshots/`. Inspect every screenshot and all five decoded frames for each encoding before accepting a run.
+
+Build the site into a temporary workspace folder and check its local links and media:
+
+```sh
+npx quartz build -o .quartz-media-check
+node demo-vault/scripts/check_public_links.mjs .quartz-media-check
+rm -rf .quartz-media-check
+```

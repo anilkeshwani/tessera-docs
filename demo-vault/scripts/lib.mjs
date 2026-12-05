@@ -1,10 +1,7 @@
-// Shared helpers for the Northlight media scripts. Configuration comes from environment variables:
-//   TESSERA_APP_BINARY  path to Tessera.app/Contents/MacOS/Tessera (required)
-//   PLAYWRIGHT_DIR      path to a node_modules/playwright package (required)
-//   MEDIA_WORK          scratch folder for vault copies, profiles and raw recordings (default: $TMPDIR/tessera-media)
-//   DOCS_ROOT           docs repository root (default: two levels above this folder)
+// Shared capture helpers use isolated Northlight copies and fresh app profiles.
+import sharp from "sharp";
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync, renameSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,24 +9,23 @@ import { fileURLToPath } from 'node:url';
 export const HERE = dirname(fileURLToPath(import.meta.url));
 export const DOCS_ROOT = resolve(process.env.DOCS_ROOT ?? join(HERE, '..', '..'));
 export const WORK = resolve(process.env.MEDIA_WORK ?? join(tmpdir(), 'tessera-media'));
-export const BINARY = process.env.TESSERA_APP_BINARY;
-const PW = process.env.PLAYWRIGHT_DIR;
-if (!BINARY || !PW) throw new Error('Set TESSERA_APP_BINARY and PLAYWRIGHT_DIR (see demo-vault/scripts/README.md)');
+export const BINARY = process.env.TESSERA_APP_BINARY ?? resolve(DOCS_ROOT, '../tessera/release-docs-media/mac-arm64/Tessera.app/Contents/MacOS/Tessera');
+const PW = process.env.PLAYWRIGHT_DIR ?? resolve(DOCS_ROOT, '../tessera/node_modules/playwright');
 const pwModule = await import(join(PW, "index.js"));
 const _electron = pwModule._electron ?? pwModule.default._electron;
 
-export const SHOT_DIR = join(DOCS_ROOT, 'content/0.1/media');
+export const SHOT_DIR = join(DOCS_ROOT, 'content/media');
 export const TOUR_DIR = join(DOCS_ROOT, 'content/tour/media');
 
 const GIT_ENV = {
   GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1',
-  GIT_AUTHOR_NAME: 'Northlight Demo', GIT_AUTHOR_EMAIL: 'demo@example.com',
-  GIT_COMMITTER_NAME: 'Northlight Demo', GIT_COMMITTER_EMAIL: 'demo@example.com',
+  GIT_AUTHOR_NAME: 'Northlight Demo', GIT_AUTHOR_EMAIL: '',
+  GIT_COMMITTER_NAME: 'Northlight Demo', GIT_COMMITTER_EMAIL: '',
 };
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const git = (cwd, ...args) => execFileSync('git', args, { cwd, env: { ...process.env, ...GIT_ENV }, encoding: 'utf8' });
 
-/** Builds a fresh vault with Git history under WORK and returns its path. `dirty` adds uncommitted edits for the Git pane. */
+/** Builds a fresh vault with Git history under WORK and returns its path. */
 export function freshVault(name) {
   const parent = join(WORK, 'vaults', name);
   const dir = join(parent, 'Northlight');
@@ -55,19 +51,19 @@ export function freshProfile(name) {
   return dir;
 }
 
-/** Launches the packaged app on `vault`. `video` records the window at 1280x800; otherwise the content size is 1440x900. */
-export async function launch(vault, { video = null, scheme = 'light', width = 1440, height = 900, startScreen = false, waitForAttachment = true } = {}) {
+/** Profiles isolate recordings from the installed app's settings and recent vaults. */
+export async function launch(vault, { scheme = 'light', width = 1440, height = 900, startScreen = false, waitForAttachment = true } = {}) {
   const userData = freshProfile(`ud-${Date.now()}`);
-  const env = { ...process.env, ...GIT_ENV, TESSERA_TEST_VAULT: vault };
+  const env = { ...process.env, ...GIT_ENV, TESSERA_TEST_VAULT: vault, TESSERA_TEST_PICK_FOLDER: vault };
   if (startScreen) {
     delete env.TESSERA_TEST_VAULT;
-    env.TESSERA_TEST_PICK_FOLDER = dirname(vault);
+    env.TESSERA_TEST_PICK_FOLDER = vault;
   }
   const opts = { executablePath: BINARY, args: [`--user-data-dir=${userData}`], env, timeout: 90_000 };
-  if (video) { mkdirSync(video, { recursive: true }); opts.recordVideo = { dir: video, size: { width, height } }; }
   const app = await _electron.launch(opts);
   try {
     const page = await app.firstWindow();
+    await page.context().route(/^https?:/, route => route.abort());
     await page.waitForSelector(startScreen ? '.start' : '.ws-root', { timeout: 60_000 });
     if (!startScreen) await page.waitForFunction(() => !!window.__tessera);
     await app.evaluate(({ BrowserWindow }, [w, h]) => { const win = BrowserWindow.getAllWindows()[0]; win.setPosition(0, 40); win.setContentSize(w, h); }, [width, height]);
@@ -76,7 +72,10 @@ export async function launch(vault, { video = null, scheme = 'light', width = 14
     if (!startScreen && waitForAttachment) await page.waitForFunction(() => window.__tessera.metadata.resolve('roast-curve.png', 'x.md') !== null, null, { timeout: 60_000 });
     await sleep(1500);
     await page.emulateMedia({ colorScheme: scheme });
-    if (!startScreen) await setScheme(page, scheme);
+    if (!startScreen) {
+      await setSkin(page);
+      await setScheme(page, scheme);
+    }
     page.setDefaultTimeout(15_000);
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -85,6 +84,12 @@ export async function launch(vault, { video = null, scheme = 'light', width = 14
     await app.close();
     throw error;
   }
+}
+
+export async function setSkin(page) {
+  await page.evaluate(() => window.__tessera.settings.set("appearance", "themeName", "builtin:mosaic"));
+  await sleep(2000);
+  await page.waitForFunction(() => document.documentElement.dataset.layoutStartScreen === "mosaic");
 }
 
 export async function setScheme(page, scheme) {
@@ -109,34 +114,24 @@ export async function settle(page, ms = 700) {
 
 export function pngSizeKB(p) { return Math.round(statSync(p).size / 1024); }
 
-/** Saves a screenshot and downscales it with sips until it is under the size limit (600 KB). */
+/** Capture stays inside the app page. */
 export async function shot(page, name, { clip, hideCaret = true, dir = SHOT_DIR } = {}) {
   mkdirSync(dir, { recursive: true });
   if (hideCaret) await page.addStyleTag({ content: '.cm-cursor, .cm-dropCursor { visibility: hidden !important; } .cm-cursorLayer { visibility: hidden !important; }' }).catch(() => {});
   await sleep(500);
+  await page.waitForFunction(() => window.__tessera.settings.store.appearance.themeName === 'builtin:mosaic' && document.documentElement.dataset.layoutStartScreen === 'mosaic');
   const out = join(dir, `${name}.png`);
   await page.screenshot({ path: out, ...(clip ? { clip } : {}) });
   return out;
 }
 
-export function shrinkToLimit(file, limitKB = 600) {
-  let kb = pngSizeKB(file);
-  let w = Number(execFileSync('sips', ['-g', 'pixelWidth', file], { encoding: 'utf8' }).match(/pixelWidth: (\d+)/)[1]);
-  while (kb > limitKB && w > 1000) {
-    w = Math.round(w * 0.88);
-    execFileSync('sips', ['--resampleWidth', String(w), file], { stdio: 'ignore' });
-    kb = pngSizeKB(file);
-  }
-  return { kb, w };
+export async function shrinkToLimit(file, limitKB = 600) {
+  const input = readFileSync(file);
+  const metadata = await sharp(input).metadata();
+  if (metadata.width !== 2880 || metadata.height !== 1800) throw new Error(`Wrong screenshot dimensions: ${metadata.width}x${metadata.height}`);
+  await sharp(input).png({ compressionLevel: 9, palette: true, quality: 95, colours: 256, dither: 0 }).toFile(file);
+  if (statSync(file).size > limitKB * 1024) throw new Error(`Screenshot exceeds ${limitKB} KB: ${file}`);
+  return { kb: pngSizeKB(file), w: metadata.width };
 }
 
-/** Closes the app and moves the single recorded video to `dest`. */
-export async function finishVideo(app, page, videoDir, dest) {
-  const v = page.video();
-  await app.close();
-  const path = await v.path();
-  mkdirSync(dirname(dest), { recursive: true });
-  renameSync(path, dest);
-  return dest;
-}
 export { mkdirSync, existsSync, readdirSync, cpSync, join };

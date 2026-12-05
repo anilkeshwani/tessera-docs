@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "id": "planning",
+      "type": "group",
+      "label": "Winter counter plan",
+      "x": -60,
+      "y": -80,
+      "width": 1100,
+      "height": 810,
+      "color": "4"
+    },
+    {
+      "id": "blend",
+      "type": "file",
+      "file": "Recipes/House blend.md",
+      "subpath": "#Recipe",
+      "x": 0,
+      "y": 0,
+      "width": 460,
+      "height": 370
+    },
+    {
+      "id": "supplier",
+      "type": "file",
+      "file": "Suppliers/Harbor coffee.md",
+      "x": 580,
+      "y": 0,
+      "width": 380,
+      "height": 330
+    },
+    {
+      "id": "packaging",
+      "type": "file",
+      "file": "Meetings/Packaging kickoff.md",
+      "x": 0,
+      "y": 470,
+      "width": 460,
+      "height": 220
+    },
+    {
+      "id": "decisions",
+      "type": "text",
+      "text": "# Before the next roast\n\n- [ ] Confirm the green coffee order\n- [ ] Approve the compostable bag proof\n- [ ] Reserve samples for the counter tasting\n\nRecord decisions in [[Roastery review]].",
+      "x": 580,
+      "y": 450,
+      "width": 380,
+      "height": 240
+    }
+  ],
+  "edges": [
+    {
+      "id": "supply",
+      "fromNode": "supplier",
+      "fromSide": "left",
+      "toNode": "blend",
+      "toSide": "right",
+      "label": "Base coffee"
+    },
+    {
+      "id": "pack",
+      "fromNode": "blend",
+      "fromSide": "bottom",
+      "toNode": "packaging",
+      "toSide": "top",
+      "label": "Bag copy"
+    },
+    {
+      "id": "review",
+      "fromNode": "packaging",
+      "fromSide": "right",
+      "toNode": "decisions",
+      "toSide": "left",
+      "label": "Confirm proof"
+    }
+  ]
+}

@@ -1,8 +1,9 @@
-// Captures the 0.1.0 manual screenshots (1440x900 at device scale factor 2) from the Northlight vault.
+// Captures the manual screenshots in Mosaic from the Northlight vault.
 // Each scheme (light, dark) launches the app once; only shots listed in DARK_SET are also kept for dark.
 import { freshVault, makeDirty, launch, openFile, reveal, run, settle, shot, shrinkToLimit, sleep, setScheme } from './lib.mjs';
 
 const DARK_SET = new Set(['window-overview', 'live-preview-rich-note', 'quick-switcher', 'command-palette', 'search-results', 'graph-global', 'database-table-view', 'source-control-diff', 'settings-appearance']);
+let failures = 0;
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
 const schemes = (process.env.SCHEMES ?? 'light,dark').split(',');
 
@@ -29,9 +30,9 @@ for (const scheme of schemes) {
       await fn();
       await settle(page);
       const f = await shot(page, name + suffix);
-      const r = shrinkToLimit(f);
+      const r = await shrinkToLimit(f);
       console.log(`${name + suffix}: ${r.kb} KB, ${r.w}px`);
-    } catch (e) { console.log(`FAILED ${name}: ${e.message.split('\n')[0]}`); }
+    } catch (e) { failures++; console.log(`FAILED ${name}: ${e.message.split('\n')[0]}`); }
     await esc();
   };
   const sidebars = (l, r) => page.evaluate(([a, b]) => { window.__tessera.workspace.toggleSidebar('left', a); window.__tessera.workspace.toggleSidebar('right', b); }, [l, r]);
@@ -60,9 +61,9 @@ for (const scheme of schemes) {
     await sleep(1500);
   });
   await step('live-preview-embeds-and-callouts', async () => {
-    await openFile(page, 'Meetings/Tasting review.md', { mode: 'live' });
+    await openFile(page, 'Recipes/House blend.md', { mode: 'live' });
     await sleep(1800);
-    await page.evaluate(() => { const s = document.querySelector('.cm-scroller'); s.scrollTop = 250; });
+    await page.evaluate(() => { document.querySelector('.cm-scroller').scrollTop = 1020; });
     await sleep(1200);
   });
   await step('quick-switcher', async () => {
@@ -76,6 +77,8 @@ for (const scheme of schemes) {
     await sleep(800);
   });
   await step('command-palette', async () => {
+    await openFile(page, 'Recipes/House blend.md', { mode: 'live' });
+    await sleep(500);
     await run(page, 'command-palette:open');
     await sleep(600);
     await page.keyboard.type('graph', { delay: 60 });
@@ -83,6 +86,8 @@ for (const scheme of schemes) {
     await sleep(800);
   });
   await step('search-results', async () => {
+    await openFile(page, 'Recipes/Espresso dial-in.md', { mode: 'live' });
+    await sleep(500);
     await run(page, 'global-search:open');
     await sleep(900);
     await page.keyboard.type('espresso', { delay: 60 });
@@ -100,7 +105,7 @@ for (const scheme of schemes) {
     await reveal(page, 'outline');
     await sleep(1200);
   });
-  await step('tags-pane', async () => { await reveal(page, 'tags'); await sleep(1000); });
+  await step('tags-pane', async () => { await openFile(page, 'Recipes/House blend.md', { mode: 'live' }); await reveal(page, 'tags'); await sleep(1000); });
   await step('outgoing-links-pane', async () => {
     await openFile(page, 'Recipes/House blend.md', { mode: 'live' });
     await reveal(page, 'outgoing-links'); await sleep(1000);
@@ -189,5 +194,8 @@ for (const scheme of schemes) {
     await sleep(1200);
   });
   console.log('page errors:', errors.length ? errors.join(' | ') : 'none');
+  if (errors.length) failures++;
   await app.close();
 }
+
+if (failures) process.exitCode = 1;

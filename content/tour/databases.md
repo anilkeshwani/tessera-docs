@@ -1,31 +1,22 @@
 ---
 title: Databases
-description: Build a recipe table from Northlight note properties in Tessera 0.1.0.
+description: Update Harbor coffee through Northlight's supplier database and view recipes on a status board.
 order: 5
 ---
 
-A database gives Northlight a saved view over its notes. Each row represents a note, and editable cells write to that note's properties. The database file stores the view configuration.
+Northlight's supplier database reads properties from supplier notes. Editing a table cell writes the value back to the note.
 
-<video controls muted playsinline preload="metadata" width="1280" height="800" style="width:100%;height:auto"><source src="media/databases.webm" type="video/webm"><source src="media/databases.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/databases-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/databases.webm" type="video/webm"><source src="media/databases.mp4" type="video/mp4"></video>
 
-1. Open `recipes/Brew recipe.md`. Press <kbd>Cmd</kbd>+<kbd>K</kbd>, then <kbd>M</kbd> to switch from live preview to source mode. Add the following frontmatter at the very start of the note, above its heading:
+1. Press <kbd>Cmd</kbd>+<kbd>P</kbd> and open **Supplier register**. The table lists the vault's suppliers and their purchasing properties.
+2. Find **Harbor coffee**. Double-click its **bags** cell, replace `42` with `44` and press <kbd>Enter</kbd>.
+3. Open **Harbor coffee** through the switcher. Press <kbd>Cmd</kbd>+<kbd>K</kbd>, then <kbd>M</kbd> to inspect its source. The frontmatter contains `bags: 44`.
+4. Open **Recipe library** through the switcher and select **By status**. The board groups Northlight's recipes by their status property.
 
-   ```yaml
-   ---
-   status: Testing
-   dose: 18
-   ---
-   ```
-
-2. Press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and run **Databases: Create new database**. Rename the resulting file to `Recipe tracker.base` using its explorer context menu.
-3. Open **Filter** in the database toolbar. Use the raw expression control labeled **&lt;&gt;** and enter `file.inFolder("recipes")`. The view shows notes in Northlight's recipe folder.
-4. Open **Properties** and show `status` and `dose` alongside the file name. In the table, double-click the recipe's dose cell, enter `19` and press <kbd>Enter</kbd> to save the edit.
-5. Open the recipe again in source mode. Its `dose` value is `19` because the cell edit changed the Markdown file's frontmatter. The database did not create a separate copy of the recipe data.
-
-The view toolbar also offers **Sort** and **Group**. A database can hold table, board, gallery or list views, so the same notes can have several saved presentations. A board groups cards by a property and writes that property's value when you move a card between editable lanes.
+The `.base` files store the saved views. The supplier and recipe Markdown files hold the values shown in those views.
 
 Continue with [[tour/history-and-sync|History and sync]].
 
-See [[databases/index|Databases]] in the 0.1.0 manual.
+See [[databases/index|Databases]] for the manual.
 
-[Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/DATABASES.md)
+[Table editing source](https://github.com/anilkeshwani/tessera/blob/main/src/features/bases/TableLayout.tsx).

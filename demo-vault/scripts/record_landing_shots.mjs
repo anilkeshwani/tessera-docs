@@ -1,8 +1,9 @@
-// Records the product-page screenshots in the Mosaic and Editorial skins (1440x900 at DSF 2, light and dark).
+// Records the product-page screenshots in the Mosaic skin (1440x900 at DSF 2, light and dark).
 // Needs a build that ships those skins; set TESSERA_APP_BINARY to it (see README.md). Output: landing/assets/shots/<name>-<scheme>.png
 import { freshVault, makeDirty, launch, openFile, reveal, run, settle, shot, shrinkToLimit, sleep, DOCS_ROOT, join } from './lib.mjs';
 
 const OUT = process.env.LANDING_OUT ?? join(DOCS_ROOT, 'landing/assets/shots');
+let failures = 0;
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
 const schemes = (process.env.SCHEMES ?? 'light,dark').split(',');
 
@@ -31,9 +32,9 @@ for (const scheme of schemes) {
       await fn();
       await settle(page, 900);
       const f = await shot(page, `${name}-${scheme}`, { dir: OUT });
-      const r = shrinkToLimit(f, 690);
+      const r = await shrinkToLimit(f, 690);
       console.log(`${name}-${scheme}: ${r.kb} KB, ${r.w}px`);
-    } catch (e) { console.log(`FAILED ${name}-${scheme}: ${e.message.split('\n')[0]}`); }
+    } catch (e) { failures++; console.log(`FAILED ${name}-${scheme}: ${e.message.split('\n')[0]}`); }
     for (let i = 0; i < 3; i++) await page.keyboard.press('Escape');
     await sleep(300);
   };
@@ -48,7 +49,7 @@ for (const scheme of schemes) {
     await reveal(page, 'outline');
     await sleep(2500);
   });
-  await step('editor', 'editorial', async () => {
+  await step('editor', 'mosaic', async () => {
     await sidebars(true, false);
     await openFile(page, 'Recipes/House blend.md', { mode: 'live' });
     await sleep(1800);
@@ -62,7 +63,7 @@ for (const scheme of schemes) {
     await toggle.click();
     await sleep(5000);
   });
-  await step('search', 'editorial', async () => {
+  await step('search', 'mosaic', async () => {
     await sidebars(true, false);
     await run(page, 'global-search:open');
     await sleep(900);
@@ -77,7 +78,7 @@ for (const scheme of schemes) {
   });
   makeDirty(vault);
   await run(page, 'git:refresh');
-  await step('git', 'editorial', async () => {
+  await step('git', 'mosaic', async () => {
     await sidebars(true, false);
     await run(page, 'git:open');
     await page.waitForSelector('.gs-file');
@@ -93,5 +94,8 @@ for (const scheme of schemes) {
     await sleep(1500);
   });
   console.log('page errors:', errors.length ? errors.join(' | ') : 'none');
+  if (errors.length) failures++;
   await app.close();
 }
+
+if (failures) process.exitCode = 1;

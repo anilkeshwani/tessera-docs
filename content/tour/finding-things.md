@@ -1,23 +1,21 @@
 ---
 title: Finding things
-description: Find Northlight notes by file name, content, tag and folder in Tessera 0.1.0.
+description: Find Northlight recipes by name, content, tag and folder, then search inside the active note.
 order: 3
 ---
 
-The quick switcher opens a known note by name. Vault search finds text across Northlight's notes and accepts operators that narrow the results. Use the recipe and supplier notes from the previous stop.
+The quick switcher finds notes by name. Vault search finds text across Northlight and accepts tag and path filters.
 
-<video controls muted playsinline preload="metadata" width="1280" height="800" style="width:100%;height:auto"><source src="media/finding-things.webm" type="video/webm"><source src="media/finding-things.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/finding-things-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/finding-things.webm" type="video/webm"><source src="media/finding-things.mp4" type="video/mp4"></video>
 
-1. Press <kbd>Cmd</kbd>+<kbd>P</kbd>, type `Brew` and choose the recipe. The switcher matches file names and aliases, with recent files listed when the query is empty. You do not need to expand the recipe's folder first.
-2. Press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> to open vault search. Search for `Northlight` to find the tasting sentence in the recipe. Select a result to open its note at the match.
-3. Search for `tag:#recipe`. The tag you added to the recipe makes it a match even if its file name changes. Search for `path:recipes` to limit the results by their folder path.
-4. Open the recipe and press <kbd>Cmd</kbd>+<kbd>F</kbd>. Search for `grind` to find text inside that note. This find panel searches the active file.
-5. Press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> to open the command palette. Search for `Graph view: Open graph view`, then run it for the next stop.
-
-Vault search ranks results by relevance and ignores accents in ordinary words. Quoted phrases and regular expressions have their own matching rules, so use a plain word first when exploring an unfamiliar vault.
+1. Press <kbd>Cmd</kbd>+<kbd>P</kbd>, type `Espresso` and open **Espresso dial-in**. Collapse **Properties** to read the recipe.
+2. Press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>. Search for `espresso` to see matches across the vault.
+3. Replace the query with `tag:#espresso`. Northlight's espresso note carries that tag in its properties.
+4. Search for `path:Recipes` to find notes in the recipe folder.
+5. Click inside **Espresso dial-in** and press <kbd>Cmd</kbd>+<kbd>F</kbd>. Search for `grind` and press <kbd>Enter</kbd> to highlight the adjustment instructions inside that note.
 
 Continue with [[tour/the-graph|The graph]].
 
-See [[navigating/index|Navigating]] in the 0.1.0 manual.
+See [[navigating/index|Navigating]] for the manual.
 
-[Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/core/keybindings/defaults.ts)
+[Search shortcut source](https://github.com/anilkeshwani/tessera/blob/main/src/core/keybindings/defaults.ts).

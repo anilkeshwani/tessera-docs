@@ -6,7 +6,7 @@ tags:
 
 # Northlight Roastery
 
-Northlight is a small, fictional coffee roastery used as the sample vault for the Tessera manual. Every person, supplier and number here is invented.
+Our working notebook for roast development, purchasing and the tasting counter.
 
 ## Start here
 
@@ -14,6 +14,7 @@ Northlight is a small, fictional coffee roastery used as the sample vault for th
 - Green coffee suppliers are tracked in [[Supplier register.base|the supplier register]].
 - Meeting notes start from [[Tasting review]] and [[Roastery review]].
 - The reading list begins with the [[Roasting handbook]].
+- The [[roastery-planning.canvas|roastery planning canvas]] connects the blend, supplier and packaging decisions.
 - Day-to-day notes go in the Daily folder; today's is [[2026-12-04]].
 
 ## Open tasks

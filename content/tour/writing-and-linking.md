@@ -1,23 +1,23 @@
 ---
 title: Writing and linking
-description: Connect Northlight recipe and supplier notes with wikilinks and an editable embed in Tessera 0.1.0.
+description: Connect a Northlight daily note to Harbor coffee with a wikilink and an embedded Terms section.
 order: 2
 ---
 
-Links connect Northlight's recipes to the notes that explain them. Create a recipe and a supplier note, then show the supplier's text inside the recipe with an embed.
+A wikilink connects a daily note to the supplier behind an order. An embed displays the supplier's Terms section inside the daily note.
 
-<video controls muted playsinline preload="metadata" width="1280" height="800" style="width:100%;height:auto"><source src="media/writing-and-linking.webm" type="video/webm"><source src="media/writing-and-linking.mp4" type="video/mp4"></video>
+<video controls muted playsinline preload="metadata" poster="media/writing-and-linking-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/writing-and-linking.webm" type="video/webm"><source src="media/writing-and-linking.mp4" type="video/mp4"></video>
 
-1. Right-click `suppliers` in the explorer and choose **New note**. Choose **Rename** from the note's context menu, enter `Cedar supplier` and press <kbd>Enter</kbd>. Tessera adds `.md`. Write `# Cedar supplier`, a blank line and `Ask for the next harvest sample.` Cedar is a fictional supplier for this walkthrough.
-2. Right-click `recipes`, choose **New note** and rename the note by entering `Brew recipe`. Write `# Brew recipe`, a blank line and `Use a medium grind for the Northlight tasting.` Add `#recipe` on a separate line so the next stop has a tag to find.
-3. Add `Supplier: [[Cedar supplier]]` to the recipe. When you type the opening brackets and part of the name, autocomplete offers matching notes. Choose the supplier note to complete the link.
-4. On a separate line, add `![[Cedar supplier]]`. In live preview, the embed displays the supplier note's content inside the recipe.
-5. Click the embed's **Edit** button, change the sample request and choose **Done**. Open `Cedar supplier.md` to see the same change in its source note.
+1. Open `Daily/2026-12-04.md`. Press <kbd>Cmd</kbd>+<kbd>K</kbd>, then <kbd>M</kbd> to switch to source mode.
+2. Go to the end of the note. Add a heading, `## Sample request`, followed by a blank line.
+3. Type `Supplier: [[Harbor` and pause at the matching suggestion. Press <kbd>Enter</kbd> to complete the link to Harbor coffee.
+4. Add `![[Harbor coffee#Terms]]` on a separate line. Press <kbd>Cmd</kbd>+<kbd>K</kbd>, then <kbd>M</kbd> to return to live preview. Scroll to the end of the note to read the embedded terms.
+5. Press <kbd>Cmd</kbd>+<kbd>P</kbd> and open `Harbor coffee`. Collapse **Properties** to read the same Terms section in the supplier note.
 
-An embed edits the source note, so changes also appear wherever that note is used. A normal link gives the reader a route to the note without displaying its full contents.
+The link and embed point to the existing supplier note. Keep purchasing terms there so daily notes can refer to the same information.
 
 Continue with [[tour/finding-things|Finding things]].
 
-See [[editing/index|Editing]] in the 0.1.0 manual.
+See [[editing/index|Editing]] for the manual.
 
-[Release source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/FEATURE_LIST.md)
+[Editor shortcut source](https://github.com/anilkeshwani/tessera/blob/main/src/core/keybindings/defaults.ts).

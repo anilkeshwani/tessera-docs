@@ -14,8 +14,8 @@ if [ -n "$(ls -A "$DEST")" ]; then echo "$DEST is not empty" >&2; exit 1; fi
 DEST="$(cd "$DEST" && pwd)"
 
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
-export GIT_AUTHOR_NAME="Northlight Demo" GIT_AUTHOR_EMAIL="demo@example.com"
-export GIT_COMMITTER_NAME="Northlight Demo" GIT_COMMITTER_EMAIL="demo@example.com"
+export GIT_AUTHOR_NAME="Northlight Demo" GIT_AUTHOR_EMAIL=""
+export GIT_COMMITTER_NAME="Northlight Demo" GIT_COMMITTER_EMAIL=""
 
 cd "$DEST"
 git init -q -b main
@@ -95,7 +95,7 @@ commit 2026-12-01 "Add daily notes for the new week"
 put "Daily/2026-12-02.md" "Daily/2026-12-03.md" "Roast log.md"
 commit 2026-12-03 "Log the holiday roast days"
 
-put Northlight.md "Daily/2026-12-04.md"
+put Northlight.md "Daily/2026-12-04.md" roastery-planning.canvas
 commit 2026-12-04 "Finish the home note and add Friday"
 
 # The result must match the source vault exactly.

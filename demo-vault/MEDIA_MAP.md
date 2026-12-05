@@ -1,74 +1,87 @@
+---
+title: Media map
+description: Inventory of Tessera screenshots and tour videos recorded in Mosaic from the fictional Northlight vault.
+---
+
 # Media map
 
-Every image comes from the fictional Northlight vault. Screenshots in `content/0.1/media/` are 2880x1800 PNGs (1440x900 at device scale factor 2) from Tessera 0.1.0 and stay under 600 KB. Landing shots in `landing/assets/shots/` are 2880x1800 PNGs from a newer build in the Mosaic and Editorial skins and stay under 700 KB. Paths in the "Page" column are suggestions under `content/0.1/`.
+All 46 screenshots and seven tour videos show the Mosaic skin in the full fictional Northlight vault. The packaged documentation build includes Mosaic, which arrives in version 0.2.0. These visuals do not represent the appearance of the 0.1.0 release.
 
-Seven tour videos in `content/tour/media/` show Tessera 0.1.0 on a scratch Northlight vault. Each is a silent VP9 WebM at 1280x800 and 30 fps. The recordings use the default theme and light color scheme; the appearance stop previews Warm paper and returns to Default.
+Every capture uses a temporary vault copy with the 22 commits produced by `build_history.sh`. Northlight contains recipes, suppliers, meetings, daily notes, tasks, tags, two images, two databases and a planning canvas. All people and businesses are fictional. Commit email fields are empty.
 
-## Tour videos (`content/tour/media/`)
+## Tour videos
 
-| File | Duration | Size (decimal MB) | Shows |
+Each video starts inside Northlight and runs at 1280x800 and 30 fps with a visible pointer. Every stop has VP9 WebM and H.264 MP4 encodings, plus a JPEG poster from its middle frame. MP4 uses `yuv420p` and `+faststart`. Sizes below use decimal MB.
+
+| Base name | Duration | WebM | MP4 | Poster | Shows |
+| --- | --- | --- | --- | --- | --- |
+| `first-vault` | 26.10 s | 1.817 MB | 1.607 MB | 99.9 KB | Open Northlight as a folder, then explore House blend, the daily note and the planning canvas. |
+| `writing-and-linking` | 26.10 s | 1.422 MB | 1.064 MB | 71.2 KB | Add a Harbor coffee link and Terms embed to the daily note, then open the supplier. |
+| `finding-things` | 26.10 s | 1.302 MB | 0.837 MB | 105.9 KB | Open Espresso dial-in, search text, tag and folder, then find grind inside the note. |
+| `the-graph` | 26.13 s | 1.953 MB | 1.513 MB | 109.0 KB | Hover and drag Harbor coffee in the full graph, then open House blend’s local graph and adjust depth. |
+| `databases` | 26.10 s | 1.502 MB | 1.118 MB | 84.8 KB | Change Harbor coffee’s bags from 42 to 44, inspect its Markdown and open the recipe board. |
+| `history-and-sync` | 26.10 s | 1.397 MB | 1.060 MB | 58.7 KB | Review and stage the House blend hunk, commit it, inspect history and open Sync settings. |
+| `making-it-yours` | 26.10 s | 1.545 MB | 1.028 MB | 114.2 KB | Preview Mosaic dark, return to light, choose Verdigris and a text font, then look up a shortcut. |
+
+The first stop starts with Northlight open, switches to the vault picker and opens the prepared folder through **Open folder as vault**. The app's test hook supplies the folder without showing a native chooser. The recording keeps the full vault intact.
+
+The history stop uses the temporary repository and leaves the meeting note untracked while committing the recipe hunk. Sync is enabled before recording; its scene ends at connection settings without a remote. The appearance stop keeps Mosaic selected.
+
+## Manual screenshots
+
+All files below live in `content/media/` and measure 2880x1800. Files with `-dark` use Mosaic dark; the others use Mosaic light. Compression preserves the pixel dimensions. Sizes use decimal KB.
+
+| File | Size | Shows |
+| --- | --- | --- |
+| `backlinks-pane.png` | 141.8 KB | House blend with linked mentions in the backlinks pane |
+| `command-palette-dark.png` | 90.9 KB | Matching view in Mosaic dark |
+| `command-palette.png` | 111.1 KB | Command palette with results |
+| `database-board-view.png` | 91.5 KB | Board view |
+| `database-embedded-in-note.png` | 88.5 KB | Database embedded in a note |
+| `database-gallery-view.png` | 92.7 KB | Gallery view |
+| `database-table-view-dark.png` | 103.4 KB | Matching view in Mosaic dark |
+| `database-table-view.png` | 109.4 KB | Supplier register table |
+| `file-properties-pane.png` | 104.0 KB | File properties pane |
+| `git-file-history.png` | 72.3 KB | The two commits that changed House blend |
+| `git-history.png` | 141.8 KB | Northlight’s 22 scripted commits with empty email fields |
+| `graph-global-dark.png` | 269.1 KB | Matching view in Mosaic dark |
+| `graph-global.png` | 251.8 KB | Global graph |
+| `graph-local.png` | 172.8 KB | Local graph |
+| `live-preview-embeds-and-callouts.png` | 98.3 KB | House blend with its rest callout, embedded roast curve and YAML code block |
+| `live-preview-rich-note-dark.png` | 109.0 KB | Matching view in Mosaic dark |
+| `live-preview-rich-note.png` | 112.2 KB | Note with properties, heading, table |
+| `outgoing-links-pane.png` | 126.7 KB | Outgoing links pane |
+| `outline-pane.png` | 101.3 KB | Outline pane |
+| `properties-editing.png` | 95.7 KB | Properties editor |
+| `quick-switcher-dark.png` | 82.3 KB | Matching view in Mosaic dark |
+| `quick-switcher.png` | 97.4 KB | Quick switcher with fuzzy results |
+| `search-results-dark.png` | 93.4 KB | Matching view in Mosaic dark |
+| `search-results.png` | 96.8 KB | Global search with matches |
+| `settings-appearance-dark.png` | 142.0 KB | Matching view in Mosaic dark |
+| `settings-appearance.png` | 162.8 KB | Appearance settings |
+| `source-control-diff-dark.png` | 77.2 KB | Matching view in Mosaic dark |
+| `source-control-diff.png` | 80.3 KB | Diff of an edited note |
+| `source-control-pane.png` | 73.3 KB | Source control pane |
+| `tags-pane.png` | 89.3 KB | Tags pane with nested tags |
+| `window-overview-dark.png` | 92.4 KB | Matching view in Mosaic dark |
+| `window-overview.png` | 94.3 KB | Full window: explorer, open note, right sidebar |
+
+## Landing shots
+
+All files below live in `landing/assets/shots/` and measure 2880x1800. Every pair uses Mosaic in light and dark schemes. Sizes use decimal KB.
+
+| Base name | Light | Dark | Shows |
 | --- | --- | --- | --- |
-| `first-vault.webm` | 26.87 s | 0.426 MB | Create Northlight, add the recipes, suppliers and meetings folders, write Reading list and show Reveal in Finder in the context menu. |
-| `writing-and-linking.webm` | 29.93 s | 0.544 MB | Create Cedar supplier and Brew recipe, accept link completion, add an embed and edit the supplier through it. |
-| `finding-things.webm` | 23.00 s | 0.576 MB | Open Brew recipe with the switcher, search Northlight, a tag and a folder, find grind in the note and open the graph. |
-| `the-graph.webm` | 24.77 s | 0.852 MB | Hover and drag a node, unpin it, open the recipe and local graph, change depth and add a group query. |
-| `databases.webm` | 24.47 s | 0.703 MB | Add status and dose frontmatter, create Recipe tracker, filter recipes, show properties and change dose from 18 to 19 before inspecting source. |
-| `history-and-sync.webm` | 26.60 s | 1.346 MB | Stage and commit the tour notes, edit the recipe, inspect its diff, stage a hunk, inspect history and enable Sync to show its settings. |
-| `making-it-yours.webm` | 22.30 s | 0.949 MB | Extend Reading list, preview Warm paper, return to Default, change the accent and text font, search shortcuts and record Cmd+P for lookup. |
+| `hero` | 92.0 KB | 90.2 KB | House blend roast curve, code block, commit tile strip and outline |
+| `editor` | 106.8 KB | 105.7 KB | House blend heading, recipe table and rest callout |
+| `graph` | 123.1 KB | 130.8 KB | Northlight graph in its Mosaic layout |
+| `search` | 93.5 KB | 90.4 KB | Espresso search results beside Espresso dial-in |
+| `database` | 119.8 KB | 121.6 KB | Recipe library table with typed properties and summaries |
+| `git` | 80.3 KB | 77.2 KB | House blend diff beside Source control and the commit tile strip |
+| `themes` | 165.3 KB | 142.4 KB | Appearance settings over House blend |
 
-All seven videos pass codec, dimensions, frame rate, duration and size checks. Five frames across each encoded file and screenshots at action checkpoints were visually inspected. See `scripts/README.md` for recording and verification commands.
+The editor frame includes the recipe heading, table and callout. The hero frame shows the roast curve and code block beside Source control.
 
-The first stop bypasses the native folder chooser with Tessera's test hook. It shows the Reveal in Finder menu item and dismisses the menu. The history stop uses the scratch vault's existing Git repository with a fictional author and empty email fields. Its Sync scene ends at Settings, Sync and the Set up sync button. Remote connections and native Finder windows stay outside the recordings. The shortcut scene records keys for lookup and preserves the existing binding.
+## Verification
 
-## Manual screenshots (`content/0.1/media/`)
-
-| File | Shows | Alt text | Page and section |
-| --- | --- | --- | --- |
-| `window-overview.png` | Full window: explorer, open note, right sidebar | The Tessera window with the file explorer on the left, a recipe note in the middle and linked panes on the right. | `getting-started/window-layout.md`, opening section |
-| `window-overview-dark.png` | Same, dark | The same window in the dark theme. | `appearance/themes.md` |
-| `live-preview-rich-note.png` | Note with properties, heading, table | A recipe note in live preview showing properties, a heading and a table. | `editing/editor-modes.md`, live preview |
-| `live-preview-rich-note-dark.png` | Same, dark | The same note in the dark theme. | `appearance/themes.md` |
-| `live-preview-embeds-and-callouts.png` | Callout, embedded image, code block | A note with a callout, an embedded roast curve image and a code block. | `editing/callouts.md`, `editing/embeds.md` |
-| `quick-switcher.png` | Quick switcher with fuzzy results | The quick switcher listing notes that match a typed query. | `navigating/quick-switcher.md` |
-| `quick-switcher-dark.png` | Same, dark | The quick switcher in the dark theme. | `navigating/quick-switcher.md` |
-| `command-palette.png` | Command palette with results | The command palette filtered to matching commands. | `navigating/command-palette.md` |
-| `command-palette-dark.png` | Same, dark | The command palette in the dark theme. | `navigating/command-palette.md` |
-| `search-results.png` | Global search with matches | Search results grouped by note with the query highlighted. | `navigating/search.md` |
-| `search-results-dark.png` | Same, dark | Search results in the dark theme. | `navigating/search.md` |
-| `backlinks-pane.png` | Backlinks pane for House blend | The backlinks pane listing 16 notes that link to House blend, with the matches highlighted. | `navigating/backlinks.md` |
-| `outline-pane.png` | Outline pane | The outline pane showing a note's headings. | `navigating/outline.md` |
-| `tags-pane.png` | Tags pane with nested tags | The tags pane with nested tags and counts. | `navigating/tags.md` |
-| `outgoing-links-pane.png` | Outgoing links pane | The outgoing links pane for a note. | `navigating/backlinks.md`, outgoing links |
-| `graph-global.png` | Global graph | The global graph of the vault with notes colored by folder. | `navigating/graph-view.md` |
-| `graph-global-dark.png` | Same, dark | The global graph in the dark theme. | `navigating/graph-view.md` |
-| `graph-local.png` | Local graph | The local graph centered on one note and its neighbors. | `navigating/graph-view.md`, local graph |
-| `database-table-view.png` | Supplier register table | A database in table view with typed columns and summaries. | `databases/views-and-layouts.md`, table |
-| `database-table-view-dark.png` | Same, dark | The same table in the dark theme. | `databases/views-and-layouts.md` |
-| `database-board-view.png` | Board view | A database grouped into board columns. | `databases/views-and-layouts.md`, board |
-| `database-gallery-view.png` | Gallery view | A database shown as a gallery of cards. | `databases/views-and-layouts.md`, gallery |
-| `database-embedded-in-note.png` | Database embedded in a note | A database view embedded inside a note. | `databases/create-a-database.md` |
-| `properties-editing.png` | Properties editor | The properties panel of a note with typed fields. | `editing/properties.md` |
-| `file-properties-pane.png` | File properties pane | The file properties pane in the right sidebar. | `editing/properties.md` |
-| `source-control-pane.png` | Source control pane | The source control pane with a commit message box and changed files. | `git-and-sync/source-control.md` |
-| `source-control-diff.png` | Diff of an edited note | A diff of an edited note beside the list of changes. | `git-and-sync/diffs.md` |
-| `source-control-diff-dark.png` | Same, dark | The diff in the dark theme. | `git-and-sync/diffs.md` |
-| `git-history.png` | History view | The history view with 22 commits and the details of the latest one. | `git-and-sync/history.md` |
-| `git-file-history.png` | File history | The commit history of one note. | `git-and-sync/history.md`, file history |
-| `settings-appearance.png` | Appearance settings | The appearance tab of the settings window. | `appearance/themes.md` |
-| `settings-appearance-dark.png` | Same, dark | The appearance tab in the dark theme. | `appearance/themes.md` |
-
-## Landing shots (`landing/assets/shots/`)
-
-Each has a `-light` and a `-dark` file.
-
-| Base name | Skin | Shows | Alt text |
-| --- | --- | --- | --- |
-| `hero` | Mosaic | House blend note with the source control pane and its commit tile strip, outline on the right | Tessera in the Mosaic skin with a recipe note, the commit tile strip and the outline. |
-| `editor` | Editorial | Live preview with heading, table, callout and image | A note in live preview in the Editorial skin. |
-| `graph` | Mosaic | Graph in the Mosaic grid layout | The vault graph in the Mosaic layout. |
-| `search` | Editorial | Global search results | Search results in the Editorial skin. |
-| `database` | Mosaic | Supplier register in table view | A database table in the Mosaic skin. |
-| `git` | Editorial | Diff or history view | Git history in the Editorial skin. |
-| `themes` | Mosaic | Appearance settings | The appearance settings in the Mosaic skin. |
-
-Known gaps: the `editor` shots show a table, callout and heading but no task list or code block in one viewport. The `hero` left pane shows source control, so the explorer is not visible beside the strip.
+The screenshot audit checks every PNG's dimensions and records its size. The video audit checks both encodings and decodes five frames from each file for visual review. Posters use 1280x800 frames from the corresponding WebM files. Recording and audit commands are documented in `scripts/README.md`.
