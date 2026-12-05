@@ -4,7 +4,7 @@ description: "Read the release status and storage limits for macOS, Android, iOS
 order: 8
 ---
 
-Version 0.1.0 focuses on the macOS app. The source also contains Android, iOS and web builds with the release status below.
+Tessera 0.2.0 focuses on the macOS app. The source also contains Android, iOS and web builds with the status below. The source is public under the MIT license.
 
 | Platform | Release status | Vault storage |
 | --- | --- | --- |
@@ -27,11 +27,13 @@ Reinstalling a debug build can lose access to app-created files. Export importan
 
 ## Use iOS app storage
 
-The app reads vaults from its Documents area. Copying a folder from iCloud Drive into that area does not establish live iCloud folder sync. Tessera checks external changes when the app returns to the foreground. The iOS build remains unverified in this release.
+The app reads vaults from its Documents area. Copying a folder from iCloud Drive into that area does not establish live iCloud folder sync. Tessera checks external changes when the app returns to the foreground. The iOS build is unverified.
 
 ## Protect browser vaults
 
-Browser vaults belong to the site's storage. Clearing site data deletes them, and browser eviction can remove storage. Export important files and keep another copy. Built-in Sync requires your own HTTPS CORS proxy in the browser.
+Browser vaults belong to the site's storage. Clearing site data deletes them and browser eviction can remove storage. Export important files and keep another copy. Built-in Sync requires your own HTTPS CORS proxy in the browser.
+
+The calendar pane in the web build shows a note only on its last edit day, because browser files have no creation time.
 
 The phone layout uses drawers and a mobile editing toolbar. It does not display the desktop ribbon or status bar.
 

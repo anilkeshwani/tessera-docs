@@ -13,11 +13,13 @@ A commit records staged changes in Git history. Stage the files or lines you wan
 5. Enter `Record the tasting recipe` as the commit message.
 6. Choose Commit or press <kbd>Cmd+Enter</kbd> in the commit input.
 
+Commit... in the status bar's Git menu runs the same Git: Commit command. After the commit, the new commit appears first in the strip of recent commits at the bottom of Source control.
+
 ## Stage deliberately
 
 Stage all changes includes new files as well as changes to tracked files. Unstage all changes removes files from the index while keeping their working copies.
 
-If nothing is staged, Commit asks whether to stage and commit all changes, including untracked files. Accepting remembers that choice on this device, and later commits with nothing staged commit everything without asking. Review the offer before accepting when the repository holds more than your notes.
+If nothing is staged, Commit asks whether to stage and commit all changes, including untracked files. Accepting remembers that choice on this device and later commits with nothing staged commit everything without asking. Review the offer before accepting when the repository holds more than your notes.
 
 ## Use commit actions
 

@@ -4,8 +4,9 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import json
 import re
+import sys
 
-root = Path("public").resolve()
+root = Path(sys.argv[1] if len(sys.argv) > 1 else "public").resolve()
 index = json.loads((root / "static/contentIndex.json").read_text())
 
 

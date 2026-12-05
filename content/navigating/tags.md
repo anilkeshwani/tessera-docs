@@ -1,10 +1,10 @@
 ---
 title: "Tags"
 description: "Browse nested tags and rename, merge or delete tags across notes."
-order: 9
+order: 15
 ---
 
-Tags collects inline tags and the frontmatter `tags` property across the vault. Nested tags use `/`, such as `#roasting/review`.
+Tags collects inline tags and the frontmatter `tags` property across the vault. The pane lives in the left sidebar. Nested tags use `/`, such as `#roasting/review`.
 
 ![The tags pane with nested tags and counts.](../media/tags-pane.png)
 
@@ -18,7 +18,7 @@ The pane supports a nested tree or flat list and sorting by name or count. A tag
 
 ## Change tags across notes
 
-Run Tags: Rename tag..., Tags: Merge tags... or Tags: Delete tag..., or use the tag's menu, which offers Rename..., Merge into..., Convert to nested... and Delete from all notes.... Convert to nested... moves a tag under a parent. Dragging one tag onto another offers nesting or merging.
+Run Tags: Rename tag..., Tags: Merge tags... or Tags: Delete tag... or use the tag's menu, which offers Rename..., Merge into..., Convert to nested... and Delete from all notes.... Convert to nested... moves a tag under a parent. Dragging one tag onto another offers nesting or merging.
 
 1. Choose Rename... on `#roasting/review`.
 2. Enter `#roasting/taste` and choose Preview.

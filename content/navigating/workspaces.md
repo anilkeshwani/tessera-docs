@@ -1,7 +1,7 @@
 ---
 title: "Workspaces"
 description: "Save and restore a named arrangement of tabs and panes."
-order: 13
+order: 10
 ---
 
 Workspaces saves an arrangement of tabs and panes under a name. Enable Workspaces under Settings, Feature toggles and reopen the vault before using its commands.
@@ -17,9 +17,9 @@ Run Workspaces: Load workspace layout and select the saved name. The saved arran
 
 ## Manage saved layouts
 
-Run Workspaces: Manage workspace layouts to load, rename or delete a saved arrangement. Save current layout in that dialog stores the arrangement you have open. Saving with an existing name asks before replacing it. Deleting asks for confirmation.
+Run Workspaces: Manage workspace layouts or choose Manage workspace layouts in the Manage menu of the [[navigating/ribbon|ribbon]], to load, rename or delete a saved arrangement. Save current layout stores the arrangement you have open. Saving with an existing name asks before replacing it.
 
-Tessera stores saved layouts in `.tessera/workspaces.json` and the live layout in `.tessera/workspace.json`. Built-in Sync skips every `.tessera/workspace*.json` file, so each device keeps its own saved layouts.
+Keep device-specific workspace files out of shared layout synchronization when devices need different arrangements. Built-in Sync excludes the live workspace files.
 
 ## Related
 

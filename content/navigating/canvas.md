@@ -1,7 +1,7 @@
 ---
 title: "Canvas"
 description: "Arrange text, note, media and web cards on a JSON Canvas board."
-order: 12
+order: 20
 ---
 
 Canvas arranges cards and connections on a board stored in a `.canvas` file. Cards can hold text, vault files, web links or groups.
@@ -24,7 +24,7 @@ Drag a connector from a card to another card to make an edge. The edge menu offe
 
 ## Turn text into a note
 
-Select a text card and choose Convert to file (or run Convert card to file). Tessera creates a note from the card's text, named after its first non-blank line (up to 60 characters, or `Untitled`), and turns the card into a file card that points to the new note. Text left inside a card does not become a separate Markdown note.
+Select a text card and choose Convert to file (or run Convert card to file). Tessera creates a note from the card's text, named after its first non-blank line (up to 60 characters or `Untitled`) and turns the card into a file card that points to the new note. Text left inside a card does not become a separate Markdown note.
 
 Canvas embeds show a board preview with plain text from text cards, file names, web addresses and group labels. A file card names its target; open that target when you need the full note.
 

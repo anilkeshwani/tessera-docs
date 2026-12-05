@@ -1,19 +1,19 @@
 ---
 title: "Filters and sorting"
 description: "Narrow database rows, order results and group them by a property."
-order: 4
+order: 6
 ---
 
-Filters decide which files enter a database view. Sorts order those rows, and grouping gathers rows with a common property value.
+Filters decide which files enter a database view. Sorts order those rows and grouping gathers rows with a common property value.
 
 1. Open `Supplier register.base` and choose Filter.
-2. Select `status`, an equality operator and `Reviewing`.
+2. Pick `status` in the "Filter by" list. A pill for the new rule opens its editor. Choose an equality operator and enter `Reviewing`.
 3. Choose Sort and add `bags` in descending order.
 4. Choose Group and select `status` when you want separate groups.
 
 ## Edit conditions
 
-Filter pills appear below the view tabs. A dashed outline marks a filter shared by all views. Other filters belong to the selected view. The Edit as expression button in the filter editor switches to a raw expression, such as `bags > 4 && status != "Paused"`.
+Filter pills appear below the view tabs. A dashed outline marks a filter shared by all views. Other filters belong to the selected view. The "Advanced filter" item in the "Filter by" list and the "Edit as expression" button in the rule editor, switch to a raw expression such as `bags > 4 && status != "Paused"`.
 
 ```yaml
 filters:
@@ -30,6 +30,8 @@ views:
 ```
 
 Top-level filters and view filters both apply. An invalid expression marks the filter pill with an error; inspect the expression before trusting the rows shown.
+
+Nested properties work in filters, sorts and groups. Pick a nested path such as `contact.role` from the property list, where nested paths appear indented under their top-level property.
 
 ## Order and group
 

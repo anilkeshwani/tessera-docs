@@ -4,7 +4,7 @@ description: "Read about the architecture, performance, tests and development pr
 order: 0
 ---
 
-Tessera uses a shared TypeScript core with Solid and CodeMirror 6. Electron provides the macOS shell; Capacitor shells and a web build use the same core. These pages describe the 0.1.0 source unless they name another version.
+Tessera uses a shared TypeScript core with Solid and CodeMirror 6. Electron provides the macOS shell; Capacitor shells and a web build use the same core. Architecture and compatibility describe 0.2.0. Performance measurements retain their benchmark build and conditions.
 
 | Topic | Scope |
 | --- | --- |

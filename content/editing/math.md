@@ -1,7 +1,7 @@
 ---
 title: "Math"
 description: "Render inline and display math with KaTeX."
-order: 6
+order: 7
 ---
 
 Tessera renders TeX math with KaTeX. Inline math sits inside a sentence, while display math occupies its own block.
@@ -20,7 +20,7 @@ $$
 
 ## Edit a formula
 
-In Live Preview, move the cursor into the formula to edit its source. Run Toggle inline math to wrap a selection in dollar signs.
+In Live preview, move the cursor into the formula to edit its source. Run Toggle inline math to wrap a selection in dollar signs.
 
 ## Read an error
 

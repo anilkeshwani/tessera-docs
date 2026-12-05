@@ -1,14 +1,14 @@
 ---
 title: "Tasks and lists"
 description: "Write bullet lists, numbered steps and checkboxes in notes."
-order: 3
+order: 4
 ---
 
 Lists organize steps and tasks inside a note. Task checkboxes store their state in the Markdown text.
 
 1. Open `Meetings/Roastery review.md`.
 2. Enter the example below.
-3. Toggle a task checkbox in Live Preview or Reading view.
+3. Toggle a task checkbox in Live preview or Reading view.
 
 ```markdown
 ## Preparation

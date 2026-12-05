@@ -13,6 +13,8 @@ Git history lists commits and their relationships. Use note history to follow ch
 3. Select a commit to inspect its metadata and changed files.
 4. Choose Open changes to compare the commit with its first parent.
 
+You can also reach history from the status bar. Choose Show history in the Git menu for the repository or Show history in a note's More options menu, the tab menu or the explorer's context menu for that note. The note entry appears only for a file that exists in `HEAD`.
+
 ## Browse the repository
 
 Git: Show history opens repository history with All branches turned on. Turn it off to show only the history of the checked-out commit. Note history always follows one file, so All branches is unavailable there. The toolbar switches between compact and detailed rows.

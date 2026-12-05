@@ -1,7 +1,7 @@
 ---
 title: "Database format"
 description: "Read and embed the YAML configuration saved in .base files."
-order: 7
+order: 8
 ---
 
 A `.base` file contains YAML configuration for views over the vault. The file format stays compatible with Bases files; Tessera calls the feature Databases.
@@ -36,7 +36,7 @@ Filters can be expressions or groups under `and`, `or` or `not`. A `not` group r
 
 ## Preserve app-specific options
 
-Tessera patches the previous YAML when saving so comments, unknown keys and ordering can survive. Tessera-specific display data lives under each view's `tessera` key: `columnTypes`, `wrap`, `numberFormat`, `optionColors` and `collapsed`.
+Tessera patches the previous YAML when saving so comments, unknown keys and ordering can survive. Tessera-specific display data lives under each view's `tessera` key: `template`, `columnTypes`, `wrap`, `numberFormat`, `optionColors` and `collapsed`.
 
 Nested property IDs use dot paths such as `note.contact.role`. Escape a literal dot or backslash in a key with a backslash. A literal top-level key wins when it has the same spelling as a nested path.
 

@@ -1,10 +1,10 @@
 ---
 title: "Markdown basics"
 description: "Write headings, emphasis, quotes and comments in a Markdown note."
-order: 2
+order: 3
 ---
 
-Markdown uses punctuation to mark structure and formatting. Tessera renders the same note in Live Preview and Reading view.
+Markdown uses punctuation to mark structure and formatting. Tessera renders the same note in Live preview and Reading view.
 
 1. Create `Reading/Roasting handbook.md`.
 2. Add a heading and a short paragraph with the syntax below.

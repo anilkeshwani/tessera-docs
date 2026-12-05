@@ -6,7 +6,7 @@ order: 5
 
 Databases display properties from Northlight's Markdown notes. Table, board, gallery and list views give the same notes different arrangements. A side peek opens a row's page beside the view.
 
-The video uses the unreleased 0.2.0 documentation build with the Mosaic skin.
+The video uses Tessera 0.2.0 with the Mosaic skin.
 
 <video controls muted playsinline preload="metadata" poster="media/databases-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/databases.mp4" type="video/mp4"></video>
 

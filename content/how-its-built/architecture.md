@@ -1,11 +1,10 @@
 ---
 title: Architecture
-description: Learn how Tessera 0.1.0 connects Electron processes, a Markdown vault, metadata workers and CodeMirror 6.
+description: Learn how Tessera 0.2.0 connects Electron processes, a Markdown vault, metadata workers and CodeMirror 6.
 order: 1
 ---
 
-
-Tessera keeps note files in the vault and builds indexes that help the interface navigate them. A shared TypeScript core connects storage, metadata, commands and the workspace. Solid renders the interface, and CodeMirror 6 edits Markdown.
+Tessera keeps note files in the vault and builds indexes that help the interface navigate them. A shared TypeScript core connects storage, metadata, commands and the workspace. Solid renders the interface and CodeMirror 6 edits Markdown.
 
 ## Processes and storage
 
@@ -31,8 +30,8 @@ Search uses a worker and a persisted inverted index. The graph takes its connect
 
 Features register against an application object that provides vault access, commands, settings and workspace services. The feature list uses lazy entry points for databases, canvas, sync and many panes. Their implementation loads on first use. KaTeX and Mermaid also load on demand.
 
-The editor offers live preview and source mode alongside reading view. A shared document model coordinates edits to the same note in splits and embedded editors. An embedded editor writes through the source note's document, so the host note does not hold a separate editable copy.
+The editor offers Live preview, Source mode and Visual editing alongside Reading view. A shared document model coordinates edits to the same note in splits and embedded editors. An embedded editor writes through the source note's document, so the host note does not hold a separate editable copy.
 
 Read [[performance|Performance]] for the budgets that constrain startup and interaction work.
 
-[Electron process setup](https://github.com/anilkeshwani/tessera/blob/v0.1.0/electron/main.ts) · [Storage contract](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/core/fs/VaultFS.ts) · [Metadata index](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/core/metadata/index.ts) · [Lazy feature registry](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/features/lazyFeatures.ts) · [Shared editor documents](https://github.com/anilkeshwani/tessera/blob/v0.1.0/src/editor/doc/registry.ts)
+[Electron process setup](https://github.com/anilkeshwani/tessera/blob/main/electron/main.ts) · [Storage contract](https://github.com/anilkeshwani/tessera/blob/main/src/core/fs/VaultFS.ts) · [Metadata index](https://github.com/anilkeshwani/tessera/blob/main/src/core/metadata/index.ts) · [Lazy feature registry](https://github.com/anilkeshwani/tessera/blob/main/src/features/lazyFeatures.ts) · [Shared editor documents](https://github.com/anilkeshwani/tessera/blob/main/src/editor/doc/registry.ts)

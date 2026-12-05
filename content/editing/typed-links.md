@@ -1,7 +1,7 @@
 ---
 title: "Typed links"
 description: "Label relationships between notes with inline fields or link properties."
-order: 12
+order: 14
 ---
 
 A typed link gives a relationship a name. Tessera reads the type from a link-only inline field or a top-level property.

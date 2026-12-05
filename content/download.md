@@ -1,9 +1,9 @@
 ---
 title: "Download"
-description: "Install Tessera 0.1.0 on macOS from Terminal, with Homebrew or from a disk image."
+description: "Install Tessera 0.2.0 on macOS from Terminal, with Homebrew or from a disk image."
 ---
 
-Tessera 0.1.0 is available for macOS on Apple silicon and Intel. Install it from Terminal, with Homebrew or from a disk image.
+Tessera 0.2.0 is available for macOS on Apple silicon and Intel. Install it from Terminal, with Homebrew or from a disk image.
 
 ## Install from Terminal
 
@@ -23,10 +23,10 @@ Upgrade later with `brew upgrade --cask tessera`.
 
 ## Download a disk image
 
-| Mac | Download |
-| --- | --- |
-| Apple silicon | [Tessera 0.1.0 for Apple silicon](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-arm64.dmg) |
-| Intel | [Tessera 0.1.0 for Intel](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-x64.dmg) |
+| Mac | Disk image | ZIP archive |
+| --- | --- | --- |
+| Apple silicon | [Tessera 0.2.0 for Apple silicon](https://github.com/anilkeshwani/tessera/releases/download/v0.2.0/Tessera-0.2.0-arm64.dmg) | [Apple silicon ZIP](https://github.com/anilkeshwani/tessera/releases/download/v0.2.0/Tessera-0.2.0-arm64.zip) |
+| Intel | [Tessera 0.2.0 for Intel](https://github.com/anilkeshwani/tessera/releases/download/v0.2.0/Tessera-0.2.0-x64.dmg) | [Intel ZIP](https://github.com/anilkeshwani/tessera/releases/download/v0.2.0/Tessera-0.2.0-x64.zip) |
 
 Open the disk image and drag Tessera to Applications. A disk image downloaded in a browser needs one extra step before the first launch, which [[getting-started/install-macos|Install on macOS]] explains.
 
@@ -40,8 +40,8 @@ Updates are manual: run the installer again, upgrade the cask or replace the app
 
 Read the [[changelog|changelog]] for release changes. The site documents the latest release.
 
-The [releases page](https://github.com/anilkeshwani/tessera/releases) lists other files. Android and iOS shells are partial in the 0.1.0 feature list; this page documents the macOS download.
+The [releases page](https://github.com/anilkeshwani/tessera/releases) lists other files. Android and iOS shells are partial in the release feature list; this page documents the macOS download.
 
 Tessera's [source](https://github.com/anilkeshwani/tessera) is available under the [MIT license](https://github.com/anilkeshwani/tessera/blob/main/LICENSE).
 
-[Installation source](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/INSTALL.md)
+[Installation source](https://github.com/anilkeshwani/tessera/blob/main/docs/INSTALL.md)

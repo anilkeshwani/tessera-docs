@@ -1,7 +1,7 @@
 ---
 title: "Search the vault"
 description: "Find notes with words, operators, property tests and regular expressions."
-order: 6
+order: 11
 ---
 
 Search finds vault notes by their text and metadata. Run Search: search in all files or press <kbd>Cmd+Shift+F</kbd> in the Tessera keymap.
@@ -47,17 +47,23 @@ Search finds vault notes by their text and metadata. Run Search: search in all f
 | `match-case:`, `ignore-case:` | Override case matching for the enclosed term |
 | `match-accents:`, `ignore-accents:` | Override accent matching for the enclosed term |
 
-Operators accept groups, for example `task:(clean OR weigh)`. Version 0.1.0 has no `linktype:` operator and no vault-wide replace action.
+Operators accept groups, for example `task:(clean OR weigh)`. Search has no `linktype:` operator.
 
 ## Control results
 
 Words ignore case and accents by default. Match case and Match accents change the pane's behavior. Regular expressions keep their source characters; enter them between slashes without a trailing flags suffix.
 
-Relevance is the default sort. File names and aliases receive more weight than body text, with headings, tags and properties also contributing. Name, modified-time and created-time sorts are available in both directions. Excluded files stay out of Search. Text search reads Markdown notes and canvases; other file types match by name and path only.
+Search evaluates a regular expression on one line at a time, so a pattern that needs a match across a line break finds nothing. A line longer than 2,048 UTF-16 code units or a file that takes more than 100 ms of regular expression work, is left out of the results. The pane then shows "Regular expression search left out N notes because a line was too long or the search took too long" with a Show skipped notes list that names each path and gives the reason, Line too long or Time limit.
+
+Relevance is the default sort. File names and aliases receive more weight than body text, with headings, tags and properties also contributing. Name, modified-time and created-time sorts are available in both directions. Excluded files stay out of Search. With Settings, Files and links, Show note titles from set to a title source, result rows show each note's display title (see [[navigating/display-titles|Display titles]]).
+
+## Replace across notes
+
+The replace button at the right of the search box opens a Replace field and a preview of every match with its replacement. [[navigating/find-and-replace|Find and replace]] describes the options, the safeguards and Undo replace.
 
 ## Embed a query
 
-A fenced `query` block runs its search when the note renders and lists up to 50 matching files, with up to five matching lines for each:
+A fenced `query` block shows saved search results inside a note:
 
 ````markdown
 ```query
@@ -68,6 +74,7 @@ path:Recipes tag:review
 ## Related
 
 - [[editing/properties|Properties]]
+- [[navigating/find-and-replace|Find and replace]]
 - [[navigating/tags|Tags]]
 - [[navigating/bookmarks|Bookmarks]]
 - [[navigating/quick-switcher|Quick switcher]]

@@ -1,7 +1,7 @@
 ---
 title: "Conflicts and recovery"
 description: "Resolve Sync copies, native Git conflicts and overlapping file edits."
-order: 7
+order: 6
 ---
 
 Sync keeps both file versions when its text merge cannot combine overlapping changes. Native Git uses its own conflict workflow.
@@ -18,7 +18,7 @@ Sync leaves this device's text at the original path and writes the other version
 
 ## Finish a native Git operation
 
-Native Git shows unresolved files under Merge changes, and a banner names the merge, rebase, cherry-pick or revert in progress. Edit each file to resolve its Git conflict markers, choose Mark as resolved, then choose Continue. Continue stays disabled while any file remains under Merge changes.
+Native Git shows unresolved files under Merge changes and a banner names the merge, rebase, cherry-pick or revert in progress. Edit each file to resolve its Git conflict markers, choose Mark as resolved, then choose Continue. Continue stays disabled while any file remains under Merge changes.
 
 Abort asks for confirmation, then discards the changes made while resolving and returns the branch to where it was.
 
@@ -30,7 +30,7 @@ Sync saves open editors before it writes files. If you keep typing in a note whi
 
 ## Restore a synced version
 
-Run Sync: Show history of the current note, or choose Show sync history in the file menu. Choose a version to see its differences from the current text. Restore asks for confirmation, then writes the selected version into the note; the replaced text stays in sync history. Copy puts the version on the clipboard. A later sync records the restored note like another edit.
+Run Sync: Show history of the current note or choose Show sync history in the file menu. Choose a version to see its differences from the current text. Restore asks for confirmation, then writes the selected version into the note; the replaced text stays in sync history. Copy puts the version on the clipboard. A later sync records the restored note like another edit.
 
 ## Related
 

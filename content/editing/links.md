@@ -1,7 +1,7 @@
 ---
 title: "Links"
 description: "Connect notes with wikilinks, Markdown links, aliases and subpaths."
-order: 10
+order: 12
 ---
 
 Internal links open another vault file or a heading or block inside it. Tessera supports wikilinks and Markdown links.
@@ -24,6 +24,16 @@ Internal links open another vault file or a heading or block inside it. Tessera 
 ## Use aliases and suggestions
 
 Add `aliases: [Harbor]` in the supplier note's frontmatter. Suggestions can match that alias while linking to the real note. Inside a wikilink, `#` offers headings and `^` after the heading separator offers blocks. `[[^^` searches blocks across notes.
+
+## Link to a folder
+
+A link that ends in a slash targets a folder, as in `[[Suppliers/]]`. When the folder has a folder note, the link opens that note. Otherwise it reveals and expands the folder in the file explorer. Without the trailing slash, `[[Suppliers]]` opens a note with that name first and considers a folder only when no note matches. A path that starts with `./` or `../` is relative to the current note and a path that starts with `/` starts at the vault root.
+
+Link suggestions list matching folders after notes, marked with a folder icon and insert the trailing slash. Hovering a folder link previews its folder note or lists up to 12 items in the folder. See [[navigating/file-explorer|File explorer]] for folder notes.
+
+## Show titles on links
+
+When Settings, Files and links, Show note titles from is set to a source other than File name, a wikilink without an alias shows the title of its target in Live preview and Reading view. The source text stays unchanged. Show titles for links turns this off and Insert title as link text makes link suggestions write the title as an explicit alias. See [[navigating/display-titles|Display titles]].
 
 ## Set link behavior
 

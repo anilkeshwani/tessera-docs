@@ -1,7 +1,7 @@
 ---
 title: "Bookmarks"
 description: "Save notes, folders, searches and locations in bookmark groups."
-order: 10
+order: 16
 ---
 
 Bookmarks saves shortcuts to files, folders, searches, headings and blocks. Groups organize related bookmarks.
@@ -13,15 +13,17 @@ Bookmarks saves shortcuts to files, folders, searches, headings and blocks. Grou
 
 ## Save a location or search
 
-Bookmarks: bookmark heading under cursor and Bookmarks: bookmark block under cursor save a location in an editing note. Bookmarks: bookmark all tabs collects the open files into a new group named `Tabs` plus the date and time. Bookmarks: bookmark current search saves the query in the Search pane, and the Search results menu has Bookmark search for the same purpose.
+Bookmarks: bookmark heading under cursor and Bookmarks: bookmark block under cursor save a location in an editing note. Bookmarks: bookmark all tabs collects open files. In Search, use Bookmark search from the results menu.
 
 The file explorer's file and folder menus also provide Bookmark. Removing a bookmark leaves the target file alone.
 
 ## Organize groups
 
-Select New group in the pane and name it `Tasting desk`. Drag entries into it or use Move to group. An entry's menu (Rename..., Move up, Move down, Move to group, Remove bookmark) can rename its displayed title, move it up or down and remove it. A file or graph bookmark can open in a new tab or to the right.
+Create a group in the pane and name it `Tasting desk`. Drag entries into it or use Move to group. An entry's menu can rename its displayed title, move it up or down and remove it. A file bookmark can open in a new tab or to the right.
 
-Removing a group asks for confirmation and removes the bookmark entries inside it. It does not delete their notes.
+With Settings, Files and links, Show note titles from set to a title source, a file bookmark shows the note's display title. A title you gave the bookmark keeps its wording (see [[navigating/display-titles|Display titles]]).
+
+Removing a group removes the bookmark entries inside the group. It does not delete their notes.
 
 ## Related
 

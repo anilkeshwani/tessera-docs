@@ -1,7 +1,7 @@
 ---
 title: "Web viewer"
 description: "Open a web address in a tab and save its link to a note."
-order: 19
+order: 26
 ---
 
 Web viewer opens web pages inside a Tessera tab. Enable Web viewer in Settings, Feature toggles and reopen the vault before using it.

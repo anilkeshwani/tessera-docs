@@ -1,12 +1,12 @@
 ---
 title: "Obsidian keymap"
-description: "All built-in command bindings for the Obsidian preset, resolved for macOS, Windows and Linux."
+description: "All built-in command bindings for the Obsidian preset, resolved for macOS, Windows and Linux in Tessera 0.2.0."
 order: 3
 ---
 
-The Obsidian preset restores the alternative bindings supplied by Tessera and removes the default Cmd+K chords. These tables resolve the released keymap rules for each platform before user overrides. Unbound commands appear with no key.
+The Obsidian preset puts the command palette on <kbd>Cmd+P</kbd>, the quick switcher on <kbd>Cmd+O</kbd> and Insert Markdown link on <kbd>Cmd+K</kbd>. It removes every default chord that starts with <kbd>Cmd+K</kbd> and restores other earlier keys, such as <kbd>Cmd+G</kbd> for the graph. These tables resolve the 0.2.0 preset rules, which apply after the defaults, for each platform before user overrides. Unbound commands appear with no key.
 
-Read each condition literally: `editorTextFocus` means the text editor has focus, `searchPanelFocus` means its find panel has focus and `activeViewType` identifies the active view. A blank condition means the binding is global. `!` means negation, `&&` means both conditions and `||` means either condition.
+Read each condition literally: `editorTextFocus` means the text editor has focus, `visualEditorTextFocus` means text in a visual editing surface has focus, `searchPanelFocus` means its find panel has focus and `activeViewType` identifies the active view. A blank condition means the binding is global. `!` means negation, `&&` means both conditions and `||` means either condition. Default chords that start with <kbd>Cmd+K</kbd> carry `!visualEditorTextFocus` because <kbd>Cmd+K</kbd> opens the link popover in visual editing text.
 
 ## File explorer
 
@@ -15,12 +15,15 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Copy file path (`app:copy-path`) | Unbound | Unbound | Unbound |  |
 | Delete current file (`app:delete-file`) | Unbound | Unbound | Unbound |  |
 | Duplicate current file (`app:duplicate-file`) | Unbound | Unbound | Unbound |  |
+| Manage workspace layouts (`app:manage-workspaces`) | Unbound | Unbound | Unbound |  |
 | Move current file to another folder (`app:move-file`) | Unbound | Unbound | Unbound |  |
 | Create new note (`app:new-note`) | <kbd>Cmd+N</kbd> | <kbd>Ctrl+N</kbd> | <kbd>Ctrl+N</kbd> |  |
 | Create new note in new tab (`app:new-note-tab`) | Unbound | Unbound | Unbound |  |
 | Rename file (`app:rename-file`) | <kbd>F2</kbd> | <kbd>F2</kbd> | <kbd>F2</kbd> | `!explorerFocus` |
 | Reveal file in file explorer (`app:reveal-in-explorer`) | Unbound | Unbound | Unbound |  |
 | Reveal file in Finder (`app:reveal-in-finder`) | Unbound | Unbound | Unbound |  |
+| Move selected file or folder down in manual order (`file-explorer:move-item-down`) | Unbound | Unbound | Unbound |  |
+| Move selected file or folder up in manual order (`file-explorer:move-item-up`) | Unbound | Unbound | Unbound |  |
 | Create new folder (`file-explorer:new-folder`) | Unbound | Unbound | Unbound |  |
 | Show file explorer (`file-explorer:open`) | Unbound | Unbound | Unbound |  |
 | Reveal current file in navigation (`file-explorer:reveal-active-file`) | Unbound | Unbound | Unbound |  |
@@ -93,6 +96,27 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Tags view: show tags (`tags-view:open`) | Unbound | Unbound | Unbound |  |
 | Tags: Rename tag... (`tags-view:rename-tag`) | Unbound | Unbound | Unbound |  |
 
+## Appearance
+
+| Command | macOS | Windows | Linux | When |
+| --- | --- | --- | --- | --- |
+| Appearance: toggle focus tile (`appearance:layout-focusTile`) | Unbound | Unbound | Unbound |  |
+| Appearance: toggle folder colors (`appearance:layout-folderColor`) | Unbound | Unbound | Unbound |  |
+| Appearance: toggle key legends (`appearance:layout-keyLegends`) | Unbound | Unbound | Unbound |  |
+| Appearance: toggle margin notes (`appearance:layout-margin`) | Unbound | Unbound | Unbound |  |
+| Appearance: toggle index command palette (`appearance:layout-palette`) | Unbound | Unbound | Unbound |  |
+| Appearance: toggle recede while typing (`appearance:layout-recede`) | Unbound | Unbound | Unbound |  |
+| Appearance: reset layout to theme default (`appearance:layout-reset`) | Unbound | Unbound | Unbound |  |
+| Appearance: toggle rulers (`appearance:layout-rulers`) | Unbound | Unbound | Unbound |  |
+| Appearance: toggle concordance search results (`appearance:layout-searchResults`) | Unbound | Unbound | Unbound |  |
+| Appearance: toggle status bar readout (`appearance:layout-statusBar`) | Unbound | Unbound | Unbound |  |
+
+## Attachments
+
+| Command | macOS | Windows | Linux | When |
+| --- | --- | --- | --- | --- |
+| Attachments: find unused attachments (`attachments:find-unused`) | Unbound | Unbound | Unbound |  |
+
 ## Notes workflow
 
 | Command | macOS | Windows | Linux | When |
@@ -106,7 +130,19 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Bookmarks: bookmark heading under cursor (`bookmarks:bookmark-heading`) | Unbound | Unbound | Unbound |  |
 | Bookmarks: open bookmark (`bookmarks:open`) | Unbound | Unbound | Unbound |  |
 | Daily notes: Open next daily note (`daily-notes:open-next`) | Unbound | Unbound | Unbound |  |
+| Monthly notes: Open next monthly note (`daily-notes:open-next-month`) | Unbound | Unbound | Unbound |  |
+| Quarterly notes: Open next quarterly note (`daily-notes:open-next-quarter`) | Unbound | Unbound | Unbound |  |
+| Weekly notes: Open next weekly note (`daily-notes:open-next-week`) | Unbound | Unbound | Unbound |  |
+| Yearly notes: Open next yearly note (`daily-notes:open-next-year`) | Unbound | Unbound | Unbound |  |
 | Daily notes: Open previous daily note (`daily-notes:open-previous`) | Unbound | Unbound | Unbound |  |
+| Monthly notes: Open previous monthly note (`daily-notes:open-previous-month`) | Unbound | Unbound | Unbound |  |
+| Quarterly notes: Open previous quarterly note (`daily-notes:open-previous-quarter`) | Unbound | Unbound | Unbound |  |
+| Weekly notes: Open previous weekly note (`daily-notes:open-previous-week`) | Unbound | Unbound | Unbound |  |
+| Yearly notes: Open previous yearly note (`daily-notes:open-previous-year`) | Unbound | Unbound | Unbound |  |
+| Monthly notes: Open this month's note (`daily-notes:open-this-month`) | Unbound | Unbound | Unbound |  |
+| Quarterly notes: Open this quarter's note (`daily-notes:open-this-quarter`) | Unbound | Unbound | Unbound |  |
+| Weekly notes: Open this week's note (`daily-notes:open-this-week`) | Unbound | Unbound | Unbound |  |
+| Yearly notes: Open this year's note (`daily-notes:open-this-year`) | Unbound | Unbound | Unbound |  |
 | Daily notes: Open today's daily note (`daily-notes:open-today`) | Unbound | Unbound | Unbound |  |
 | Daily notes: Open tomorrow's daily note (`daily-notes:open-tomorrow`) | Unbound | Unbound | Unbound |  |
 | Daily notes: Open yesterday's daily note (`daily-notes:open-yesterday`) | Unbound | Unbound | Unbound |  |
@@ -151,13 +187,13 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | --- | --- | --- | --- | --- |
 | Add cursor above (`editor:add-cursor-above`) | <kbd>Option+Cmd+Up</kbd> | <kbd>Ctrl+Alt+Up</kbd> | <kbd>Shift+Alt+Up</kbd> | `editorTextFocus` |
 | Add cursor below (`editor:add-cursor-below`) | <kbd>Option+Cmd+Down</kbd> | <kbd>Ctrl+Alt+Down</kbd> | <kbd>Shift+Alt+Down</kbd> | `editorTextFocus` |
-| Add cursor at end of each selected line (`editor:add-cursors-line-ends`) | <kbd>Option+Shift+I</kbd> | <kbd>Shift+Alt+I</kbd> | <kbd>Shift+Alt+I</kbd> | `editorTextFocus && editorHasSelection` |
+| Add cursor at end of each selected line (`editor:add-cursors-line-ends`) | <kbd>Shift+Option+I</kbd> | <kbd>Shift+Alt+I</kbd> | <kbd>Shift+Alt+I</kbd> | `editorTextFocus && editorHasSelection` |
 | Add file property (`editor:add-property`) | <kbd>Cmd+;</kbd> | <kbd>Ctrl+;</kbd> | <kbd>Ctrl+;</kbd> | `activeViewType == 'markdown'` |
 | Copy note as HTML (`editor:copy-html`) | Unbound | Unbound | Unbound |  |
-| Copy line up (`editor:copy-line-up`) | <kbd>Option+Shift+Up</kbd> | <kbd>Shift+Alt+Up</kbd> | <kbd>Ctrl+Shift+Alt+Up</kbd> | `editorTextFocus` |
+| Copy line up (`editor:copy-line-up`) | <kbd>Shift+Option+Up</kbd> | <kbd>Shift+Alt+Up</kbd> | <kbd>Ctrl+Shift+Alt+Up</kbd> | `editorTextFocus` |
 | Cycle heading level (`editor:cycle-heading`) | Unbound | Unbound | Unbound |  |
 | Delete line (`editor:delete-line`) | <kbd>Shift+Cmd+K</kbd> | <kbd>Ctrl+Shift+K</kbd> | <kbd>Ctrl+Shift+K</kbd> | `editorTextFocus` |
-| Copy line down (`editor:duplicate-line`) | <kbd>Option+Shift+Down</kbd> | <kbd>Shift+Alt+Down</kbd> | <kbd>Ctrl+Shift+Alt+Down</kbd> | `editorTextFocus` |
+| Copy line down (`editor:duplicate-line`) | <kbd>Shift+Option+Down</kbd> | <kbd>Shift+Alt+Down</kbd> | <kbd>Ctrl+Shift+Alt+Down</kbd> | `editorTextFocus` |
 | Edit embed at cursor (`editor:edit-embed`) | Unbound | Unbound | Unbound |  |
 | Expand selection (`editor:expand-selection`) | <kbd>Ctrl+Shift+Cmd+Right</kbd> | <kbd>Shift+Alt+Right</kbd> | <kbd>Shift+Alt+Right</kbd> | `editorTextFocus` |
 | Export to PDF (`editor:export-pdf`) | Unbound | Unbound | Unbound |  |
@@ -190,7 +226,35 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Set heading 5 (`editor:set-heading-5`) | <kbd>Option+Cmd+5</kbd> | <kbd>Ctrl+Alt+5</kbd> | <kbd>Ctrl+Alt+5</kbd> | `editorTextFocus` |
 | Set heading 6 (`editor:set-heading-6`) | <kbd>Option+Cmd+6</kbd> | <kbd>Ctrl+Alt+6</kbd> | <kbd>Ctrl+Alt+6</kbd> | `editorTextFocus` |
 | Switch to live preview (`editor:set-mode-live`) | Unbound | Unbound | Unbound |  |
+| Editor: use visual editing (`editor:set-mode-visual`) | Unbound | Unbound | Unbound |  |
 | Remove heading (`editor:set-paragraph`) | <kbd>Option+Cmd+0</kbd> | <kbd>Ctrl+Alt+0</kbd> | <kbd>Ctrl+Alt+0</kbd> | `editorTextFocus` |
+| Show Markdown for this line (`editor:show-markdown-line`) | Unbound | Unbound | Unbound |  |
+| Table: align center (`editor:table-align-center`) | Unbound | Unbound | Unbound |  |
+| Table: align left (`editor:table-align-left`) | Unbound | Unbound | Unbound |  |
+| Table: align right (`editor:table-align-right`) | Unbound | Unbound | Unbound |  |
+| Table: insert column right (`editor:table-column-after`) | Unbound | Unbound | Unbound |  |
+| Table: insert column left (`editor:table-column-before`) | Unbound | Unbound | Unbound |  |
+| Table: delete column (`editor:table-column-delete`) | Unbound | Unbound | Unbound |  |
+| Table: duplicate column (`editor:table-column-duplicate`) | Unbound | Unbound | Unbound |  |
+| Table: move column left (`editor:table-column-left`) | Unbound | Unbound | Unbound |  |
+| Table: move column right (`editor:table-column-right`) | Unbound | Unbound | Unbound |  |
+| Table: select column (`editor:table-column-select`) | Unbound | Unbound | Unbound |  |
+| Table: copy range as markdown (`editor:table-copy-markdown`) | Unbound | Unbound | Unbound |  |
+| Table: copy range as tab-separated text (`editor:table-copy-tsv`) | Unbound | Unbound | Unbound |  |
+| Table: fit column to content (`editor:table-fit`) | Unbound | Unbound | Unbound |  |
+| Table: paste range (`editor:table-paste`) | Unbound | Unbound | Unbound |  |
+| Table: edit as markdown (`editor:table-raw`) | Unbound | Unbound | Unbound |  |
+| Table: reset widths (`editor:table-reset-widths`) | Unbound | Unbound | Unbound |  |
+| Table: insert row below (`editor:table-row-after`) | Unbound | Unbound | Unbound |  |
+| Table: insert row above (`editor:table-row-before`) | Unbound | Unbound | Unbound |  |
+| Table: delete row (`editor:table-row-delete`) | Unbound | Unbound | Unbound |  |
+| Table: move row down (`editor:table-row-down`) | Unbound | Unbound | Unbound |  |
+| Table: duplicate row (`editor:table-row-duplicate`) | Unbound | Unbound | Unbound |  |
+| Table: select row (`editor:table-row-select`) | Unbound | Unbound | Unbound |  |
+| Table: move row up (`editor:table-row-up`) | Unbound | Unbound | Unbound |  |
+| Table: sort ascending (`editor:table-sort-asc`) | Unbound | Unbound | Unbound |  |
+| Table: sort descending (`editor:table-sort-desc`) | Unbound | Unbound | Unbound |  |
+| Table: keep first column visible (`editor:table-sticky`) | Unbound | Unbound | Unbound |  |
 | Toggle blockquote (`editor:toggle-blockquote`) | <kbd>Shift+Cmd+.</kbd> | <kbd>Ctrl+Shift+.</kbd> | <kbd>Ctrl+Shift+.</kbd> | `editorTextFocus` |
 | Toggle bold (`editor:toggle-bold`) | <kbd>Cmd+B</kbd> | <kbd>Ctrl+B</kbd> | <kbd>Ctrl+B</kbd> | `editorTextFocus` |
 | Toggle bullet list (`editor:toggle-bullet-list`) | <kbd>Shift+Cmd+8</kbd> | <kbd>Ctrl+Shift+8</kbd> | <kbd>Ctrl+Shift+8</kbd> | `editorTextFocus` |
@@ -203,6 +267,7 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Toggle italic (`editor:toggle-italic`) | <kbd>Cmd+I</kbd> | <kbd>Ctrl+I</kbd> | <kbd>Ctrl+I</kbd> | `editorTextFocus` |
 | Toggle inline math (`editor:toggle-math`) | <kbd>Shift+Cmd+M</kbd> | <kbd>Ctrl+Shift+M</kbd> | <kbd>Ctrl+Shift+M</kbd> | `editorTextFocus` |
 | Toggle numbered list (`editor:toggle-numbered-list`) | <kbd>Shift+Cmd+7</kbd> | <kbd>Ctrl+Shift+7</kbd> | <kbd>Ctrl+Shift+7</kbd> | `editorTextFocus` |
+| Toggle properties (`editor:toggle-properties`) | Unbound | Unbound | Unbound |  |
 | Toggle reading view (`editor:toggle-reading`) | <kbd>Cmd+E</kbd> | <kbd>Ctrl+E</kbd> | <kbd>Ctrl+E</kbd> |  |
 | Open reading view to the side (`editor:toggle-reading-side`) | Unbound | Unbound | Unbound |  |
 | Toggle live preview and source mode (`editor:toggle-source`) | Unbound | Unbound | Unbound |  |
@@ -224,6 +289,8 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Find: toggle whole word (`editor:find-toggle-word`) | <kbd>Option+Cmd+W</kbd> | <kbd>Alt+W</kbd> | <kbd>Alt+W</kbd> | `searchPanelFocus` |
 | Search and replace in current file (`editor:replace`) | <kbd>Option+Cmd+F</kbd> | <kbd>Ctrl+Alt+F</kbd><br /><kbd>Ctrl+H</kbd> | <kbd>Ctrl+Alt+F</kbd><br /><kbd>Ctrl+H</kbd> |  |
 | Search: search in all files (`global-search:open`) | <kbd>Shift+Cmd+F</kbd> | <kbd>Ctrl+Shift+F</kbd> | <kbd>Ctrl+Shift+F</kbd> |  |
+| Search: replace in all notes (`global-search:replace`) | <kbd>Shift+Option+Cmd+F</kbd> | <kbd>Ctrl+Shift+Alt+F</kbd> | <kbd>Ctrl+Shift+Alt+F</kbd> |  |
+| Search: undo last replace (`global-search:undo-replace`) | Unbound | Unbound | Unbound |  |
 
 ## Git
 
@@ -253,11 +320,13 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Git: Force push (with lease) (`git:force-push`) | Unbound | Unbound | Unbound |  |
 | Git: Initialize repository (`git:init`) | Unbound | Unbound | Unbound |  |
 | Git: Merge branch into current... (`git:merge-branch`) | Unbound | Unbound | Unbound |  |
+| Git: Next change in diff (`git:next-change`) | <kbd>F7</kbd> | <kbd>F7</kbd> | <kbd>F7</kbd> |  |
 | Git: Open source control (`git:open`) | Unbound | Unbound | Unbound |  |
 | Git: Open all changes (`git:open-all-changes`) | Unbound | Unbound | Unbound |  |
 | Git: Open changes of current file (`git:open-changes`) | Unbound | Unbound | Unbound |  |
 | Git: Open changes of last commit (`git:open-last-commit`) | Unbound | Unbound | Unbound |  |
 | Git: Open staged changes (`git:open-staged`) | Unbound | Unbound | Unbound |  |
+| Git: Previous change in diff (`git:previous-change`) | <kbd>Shift+F7</kbd> | <kbd>Shift+F7</kbd> | <kbd>Shift+F7</kbd> |  |
 | Git: Publish branch (`git:publish-branch`) | Unbound | Unbound | Unbound |  |
 | Git: Pull (`git:pull`) | Unbound | Unbound | Unbound |  |
 | Git: Pull from all remotes and prune (`git:pull-all-prune`) | Unbound | Unbound | Unbound |  |
@@ -301,6 +370,10 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | --- | --- | --- | --- | --- |
 | Graph view: Open graph view (`graph:open`) | <kbd>Cmd+G</kbd> | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> |  |
 | Graph view: Open local graph (`graph:open-local`) | Unbound | Unbound | Unbound |  |
+| Graph: apply preset... (`graph:preset-apply`) | Unbound | Unbound | Unbound |  |
+| Graph: next preset (`graph:preset-next`) | Unbound | Unbound | Unbound |  |
+| Graph: previous preset (`graph:preset-previous`) | Unbound | Unbound | Unbound |  |
+| Graph: save current settings as preset (`graph:preset-save`) | Unbound | Unbound | Unbound |  |
 | Graph view: Show graph settings (`graph:show-settings`) | Unbound | Unbound | Unbound |  |
 
 ## Tabs and panes
@@ -349,3 +422,5 @@ Canvas, table cells, lists and dialogs also handle local keys. Those controls ar
 - [[reference/keyboard-shortcuts|Keyboard shortcuts]]
 - [[reference/commands|Commands]]
 - [[reference/settings|Settings]]
+
+[Default bindings](https://github.com/anilkeshwani/tessera/blob/main/src/core/keybindings/defaults.ts) · [Preset rules](https://github.com/anilkeshwani/tessera/blob/main/src/core/keybindings/presets.ts)

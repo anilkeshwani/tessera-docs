@@ -10,12 +10,27 @@ The workspace puts open notes in tabs between two sidebars. Select a tab to make
 
 | Part | Purpose |
 | --- | --- |
-| Ribbon | Column of action icons at the far left, including Create new note, Open quick switcher and Open command palette |
-| Left sidebar | Holds Files (the file explorer), Search, Bookmarks and, in the macOS app, Source control |
-| Right sidebar | Holds panes such as Backlinks, Outgoing links, Tags, Outline and File properties |
+| Ribbon | Column at the far left that switches the left sidebar between its views and opens the Manage menu |
+| Left sidebar | Holds Files, Search, Bookmarks, Tags and Source control (when enabled) |
+| Right sidebar | Holds panes such as Backlinks, Outgoing links, Calendar, Outline, File properties, All properties and Footnotes |
 | Tab group | Holds tabs and the active view; splits create additional groups |
 | Tab title bar | Header with the title and navigation above a tab's content |
-| Status bar | Shows word count, indexing progress and feature status along the bottom |
+| Status bar | Shows word count, indexing progress, feature status and the editing mode of the active note along the bottom |
+
+## Use the ribbon
+
+The ribbon has four parts, from top to bottom.
+
+| Part | Behavior |
+| --- | --- |
+| Toggle left sidebar | Collapses or expands the left sidebar |
+| View buttons | One button for each left sidebar view; the button of the view on show is highlighted |
+| Graph view | Opens the graph |
+| Manage | Opens a menu with Settings, Keyboard shortcuts, Themes, Command palette, Manage workspace layouts and Switch vault |
+
+Click a view button to show that view in the left sidebar. Click the button of the view already on show to collapse the sidebar. Source control shows the number of changed files on its button. A tooltip names each button and its shortcut. Press <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> to move between ribbon buttons once one has focus.
+
+Plugins can add further buttons below Graph view. Built-in actions such as Create new note and Open quick switcher are commands in the palette, not ribbon buttons.
 
 ## Find a pane
 

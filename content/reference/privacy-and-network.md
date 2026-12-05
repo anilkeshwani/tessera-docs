@@ -4,7 +4,7 @@ description: "Understand local storage, remote resources, Git transfers and plug
 order: 9
 ---
 
-Notes stay in the selected vault storage until an action or embedded resource sends a request. The 0.1.0 macOS app contains no telemetry, crash reporting or automatic update check, and Tessera has no hosted Sync service. The web build's service worker downloads new app versions from the site that serves it. Network behavior depends on the features and content you use.
+Notes stay in the selected vault storage until an action or embedded resource sends a request. Tessera has no hosted Sync service. Network behavior depends on the features and content you use.
 
 ## Know which action connects
 
@@ -13,7 +13,7 @@ Notes stay in the selected vault storage until an action or embedded resource se
 | Sync connection test or sync | Configured HTTPS Git repository; note files, names, folder structure and commit identity |
 | Browser Sync | Configured CORS proxy also sees the token and transferred vault contents |
 | Native Git fetch, pull or push | Configured Git remotes, using system Git credentials |
-| Rendering remote images, media or HTTPS iframes | Resource hosts in the note; those hosts receive ordinary resource requests. An embedded YouTube link loads the player from `www.youtube.com` |
+| Rendering remote images, media or HTTPS iframes | Resource hosts in the note; those hosts receive ordinary resource requests |
 | Web viewer navigation | Entered web address; page code can make its own requests |
 | Web viewer search text | DuckDuckGo search URL when input is treated as a search |
 | Opening an external link | Opens the permitted address through the browser or operating system |
@@ -35,7 +35,7 @@ The access token is not written into the vault, Git config, commits or logs. Syn
 
 ## Keep local copies safe
 
-Settings, saved bookmarks and plugin data live under `.tessera/` and travel with a copied vault or Sync. Built-in Sync rules exclude every `.tessera/workspace*.json` file (the live layout and saved workspace layouts) and `.tessera/cache/`. Recovery snapshots and search/graph caches live in local browser storage.
+Settings, layouts and plugin data live under `.tessera/` and may travel with a copied vault or Sync. Live workspace files and caches are excluded by built-in Sync rules. Graph presets live in `.tessera/graph-presets.json` and travel the same way. Recovery snapshots, search caches and the graph's node-position cache live in local browser storage.
 
 Git keeps older committed versions of files. Deleting a note from the working vault does not remove its past content from Git history. A private Git repository restricts access at the host; Tessera does not add end-to-end encryption to the transferred files.
 

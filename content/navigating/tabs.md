@@ -1,10 +1,10 @@
 ---
 title: "Tabs"
 description: "Open notes in tabs, pin a tab and control tab reuse."
-order: 4
+order: 8
 ---
 
-Tabs keep notes and other views open in the workspace. Selecting a tab makes it the target for commands about the current file.
+Tabs keep notes and other views open in the workspace. A tab shows the note's file name or its [[navigating/display-titles|display title]] when you choose one. Selecting a tab makes it the target for commands about the current file.
 
 1. Open `Recipes/House blend.md`.
 2. Run New tab and open `Suppliers/Harbor coffee.md` there.
@@ -23,7 +23,7 @@ Settings, Files and links provides Open links in and Open files from the explore
 
 Reuse a tab that already shows the note is on by default. Ordinary navigation focuses the existing note tab and can move to its heading or block. Explicit new-tab and split actions create a separate view.
 
-<kbd>Cmd</kbd>-click or middle-click opens a note in a new tab. The Tessera keymap uses <kbd>Cmd+T</kbd> for New tab and <kbd>Cmd+W</kbd> for Close current tab.
+<kbd>Cmd</kbd>-click opens a link or an explorer row in a new tab and middle-click opens one in a new tab in the background. The Tessera keymap uses <kbd>Cmd+T</kbd> for New tab and <kbd>Cmd+W</kbd> for Close current tab.
 
 ## Related
 

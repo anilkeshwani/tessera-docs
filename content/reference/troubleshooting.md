@@ -8,7 +8,7 @@ Start with the affected file or feature and check the corresponding setting. Kee
 
 | Problem | Check or action |
 | --- | --- |
-| macOS refuses to open the app or reports that it is damaged | This affects disk images downloaded in a browser. Install with the Terminal installer or Homebrew, or follow the disk image steps on [[getting-started/install-macos\|Install on macOS]] |
+| macOS refuses to open the app or reports that it is damaged | This affects disk images downloaded in a browser. Install with the Terminal installer or Homebrew or follow the disk image steps on [[getting-started/install-macos\|Install on macOS]] |
 | A command is missing | Select the relevant view or note, enable its feature in Feature toggles and reopen the vault |
 | A shortcut runs another command | Check the selected keymap and the shortcut editor's Conflicts filter |
 | Keyboard rules show an error | Open keyboard shortcuts (JSON) and fix the reported parse or rule error; the last valid rules remain active after a parse failure |
@@ -22,6 +22,15 @@ Start with the affected file or feature and check the corresponding setting. Kee
 | A plugin says Changed, needs review | Review its changed files, then use Approve and enable if you accept them |
 | Sync fails after a redirect | Use the final HTTPS repository address; check token access and expiration |
 | Browser Sync is unavailable | Configure an HTTPS CORS proxy that you control |
+| A note shows its file name, not its title | Display titles are off. In Settings, Files and links, choose a source under Show note titles from; the note needs a `title` property or a first heading or Tessera falls back to the file name |
+| A folder note is missing from the file list | Hide the folder note in the file list is on by default; open the note from the folder name. Check Folder note name (`Folder name.md` or `index.md`), because a file with the other name is an ordinary note |
+| `[[Projects]]` opens a note, not the folder | A matching note wins over a folder. End the link with a slash, `[[Projects/]]`, to target the folder |
+| A pasted image lands in an unexpected folder | Check Attachment location and Attachment folder in Settings, Files and links |
+| An attachment is missing from the unused list | The list leaves out files in hidden folders, the templates folder, excluded paths and anything that matches a Keep attachments pattern in Settings, Files and links |
+| A periodic note name format is not saved | Read the status line under the File name format field in Settings, Periodic notes; Tessera saves a format only when every period gets a unique name |
+| Find and replace skips a note | Tessera skips a note that changed after the preview, so the replace never overwrites newer edits. Use Undo replace in the search pane to restore the last run |
+| A code block has an italic language label | The label marks a detected language and is never written to the note; add an explicit language tag or turn off Detect language of untagged code blocks under Settings, Editor |
+| A skin layout option looks wrong | Choose Reset layout to theme default in Settings, Appearance, Layout to clear your overrides |
 | Another app's mobile edits do not appear | Return Tessera to the foreground so it can rescan |
 
 ## Recover a Northlight recipe

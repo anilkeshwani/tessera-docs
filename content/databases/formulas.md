@@ -1,7 +1,7 @@
 ---
 title: "Formulas"
 description: "Calculate database columns with note properties, file metadata and functions."
-order: 5
+order: 7
 ---
 
 Formulas calculate values for each row without storing the result in note frontmatter. Define a formula, then display it with the `formula.` prefix.
@@ -34,7 +34,7 @@ views:
 | `formula.total` | Another formula |
 | `this` | Context file, such as the containing note for an embedded database |
 
-Use arithmetic `+`, `-`, `*`, `/` and `%`, comparisons `==`, `!=`, `<`, `>`, `<=` and `>=`, and Boolean operators `!`, `&&` and `||`. Parentheses control evaluation. Strings use quotes, lists use brackets and list indexes start at zero.
+Use arithmetic `+`, `-`, `*`, `/` and `%`, comparisons `==`, `!=`, `<`, `>`, `<=` and `>=` and Boolean operators `!`, `&&` and `||`. Parentheses control evaluation. Strings use quotes, lists use brackets and list indexes start at zero.
 
 ## Use functions
 

@@ -1,7 +1,7 @@
 ---
 title: "Splits and panes"
 description: "Arrange multiple tab groups and reveal sidebar panes."
-order: 5
+order: 9
 ---
 
 Splits show multiple tab groups in one window. Sidebar panes show tools that follow the active note or view.
@@ -18,6 +18,8 @@ Split down puts another group below the active group. Drag a divider to resize g
 Focus tab group 1, Focus tab group 2 and Focus tab group 3 select numbered groups; they are bound to <kbd>Cmd+1</kbd> to <kbd>Cmd+3</kbd> and do not appear in the command palette. Focusing the group immediately after the last existing group can create a split to the right.
 
 ## Reveal a pane
+
+Click a view button in the [[navigating/ribbon|ribbon]] to show Files, Search, Bookmarks, Tags or Source control in the left sidebar. Each pane has its own [[navigating/pane-icons|icon]].
 
 Run a pane's command, such as Backlinks: show backlinks pane or Properties view: show file properties. Toggle left sidebar and Toggle right sidebar change visibility. Pane tools operate on the active note unless the view fixes a specific target, as a local graph tab can.
 

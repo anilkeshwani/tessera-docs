@@ -6,7 +6,7 @@ order: 4
 
 The graph connects Northlight's recipes, suppliers and working notes. Web spreads the notes across a force-directed graph. Mosaic arranges them in patches by folder.
 
-The video uses the unreleased 0.2.0 documentation build with the Mosaic skin.
+The video uses Tessera 0.2.0 with the Mosaic skin.
 
 <video controls muted playsinline preload="metadata" poster="media/the-graph-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/the-graph.mp4" type="video/mp4"></video>
 

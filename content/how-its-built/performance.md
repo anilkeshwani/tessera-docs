@@ -1,15 +1,14 @@
 ---
 title: Performance
-description: Read Tessera 0.1.0 startup and typing budgets alongside benchmark measurements and their limits.
+description: Read startup and typing budgets from 0.1.0 alongside measurements of the benchmark build and their limits.
 order: 2
 ---
-
 
 Tessera limits startup JavaScript and loads expensive features on demand. Performance tests use synthetic vaults to catch slow interaction paths. A test budget is a target; a measured result belongs to its stated build and conditions.
 
 ## Startup bundle budgets
 
-The release's `scripts/check_bundle_budget.mjs` defines startup as the entry chunk plus every chunk it imports statically. Code loaded through `import()` falls outside this set. The script measures minified JavaScript and exits with an error when a budget is exceeded.
+The 0.1.0 source's `scripts/check_bundle_budget.mjs` defines startup as the entry chunk plus every chunk it imports statically. Code loaded through `import()` falls outside this set. The script measures minified JavaScript and exits with an error when a budget is exceeded.
 
 | Budget | Limit |
 | --- | --- |
@@ -37,7 +36,7 @@ The timing-budget helper multiplies these base values by five on CI runners. Bud
 
 ## Measured startup and typing
 
-The release's `docs/PERFORMANCE_FINDINGS.md` records measurements on an Apple M5 with 10 cores and 24 GB, macOS 26.6 and Electron 45.6. The benchmark uses a build of the source from 2026-12-03 at 23:33 CET. Later source changes described in the report do not turn these observations into measurements of the final release binary.
+The 0.1.0 source's `docs/PERFORMANCE_FINDINGS.md` records measurements on an Apple M5 with 10 cores and 24 GB, macOS 26.6 and Electron 45.6. The benchmark uses a build of the source from 2026-12-03 at 23:33 CET. Later source changes described in the report do not turn these observations into measurements of the final release binary.
 
 The synthetic vault has 10,000 generated notes totaling 30.9 MiB, plus benchmark fixtures. The generator uses seed 1. Cold profiles have empty IndexedDB and no V8 code cache, but the operating system's file cache was probably warm. Other builds and tests ran on the machine during measurement.
 

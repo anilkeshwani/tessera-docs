@@ -1,7 +1,7 @@
 ---
 title: "Templates"
 description: "Insert reusable note text with title, date and time variables."
-order: 13
+order: 15
 ---
 
 Templates insert text from notes in a chosen folder. Their properties merge into the destination note.
@@ -40,10 +40,15 @@ Templates: Insert current date and Templates: Insert current time insert those v
 
 ## Merge properties
 
-Template properties add missing keys and combine lists without repeating equal values. An existing nonempty scalar keeps its value. Quote variables in YAML, such as `date: "{{date}}"`, and edit the template in Source mode. A template whose frontmatter is not valid YAML is inserted as plain text, and properties are not merged into a note whose own YAML is invalid.
+Template properties add missing keys and combine lists without repeating equal values. An existing nonempty scalar keeps its value. Quote variables in YAML, such as `date: "{{date}}"` and edit the template in Source mode. A template whose frontmatter is not valid YAML is inserted as plain text and properties are not merged into a note whose own YAML is invalid.
+
+## Apply a template to new notes
+
+Insert template adds a template to a note you choose. To fill every new note in a folder from a template, set a folder rule or a vault default. See [[editing/default-templates|Default templates]].
 
 ## Related
 
+- [[editing/default-templates|Default templates]]
 - [[editing/daily-notes|Daily notes]]
 - [[editing/properties|Properties]]
 - [[editing/note-composer|Note composer]]

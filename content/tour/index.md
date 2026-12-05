@@ -6,7 +6,7 @@ order: 0
 
 Explore Northlight, a fictional coffee roastery, through its recipes, suppliers and daily work. Each stop starts with the prepared vault on macOS and uses the default keyboard shortcuts.
 
-The tour visuals show the Mosaic skin, which arrives in version 0.2.0.
+The tour visuals show Tessera 0.2.0 with the Mosaic skin.
 
 | Stop | What you do |
 | --- | --- |
@@ -18,4 +18,4 @@ The tour visuals show the Mosaic skin, which arrives in version 0.2.0.
 | [[tour/history-and-sync|History and sync]] | Review and record a roast change with Git. |
 | [[tour/making-it-yours|Making it yours]] | Adjust Mosaic and inspect a shortcut. |
 
-[[download|Install Tessera]] before starting. The [[getting-started/index|0.1.0 manual]] describes the public release.
+[[download|Install Tessera]] before starting. The [[getting-started/index|0.2.0 manual]] describes the public release.

@@ -1,7 +1,7 @@
 ---
 title: "Properties"
 description: "Edit YAML frontmatter and nested values through the properties editor."
-order: 9
+order: 10
 ---
 
 Properties store structured information at the start of a Markdown note. Databases, search and link suggestions read these values.
@@ -9,7 +9,7 @@ Properties store structured information at the start of a Markdown note. Databas
 ![The properties panel of a note with typed fields.](../media/properties-editing.png)
 
 1. Open `Suppliers/Harbor coffee.md`.
-2. Run Add file property to add a property through the editor, or switch to Source mode and enter the example.
+2. Run Add file property to add a property through the editor or switch to Source mode and enter the example.
 3. Run Properties view: show file properties to edit the active note in the sidebar.
 
 ```yaml
@@ -30,7 +30,7 @@ contact:
 
 Property types include Text, List, Number, Checkbox, Date, Date and time, Tags and Aliases. The Tags type is available only for `tags` and the Aliases type only for `aliases`. Property types are shared by name across the vault. Changing a type in a database affects the same property in notes.
 
-Settings, Editor, Properties in document chooses Visible, Hidden or Source. Source mode always lets you inspect the underlying text.
+Settings, Editor, Properties in documents chooses Visible (expanded), Collapsed by default, Hidden or Source. Source mode always lets you inspect the underlying text. Collapsing, date formats and the date picker are covered in [[editing/properties-display|Collapse and format properties]].
 
 ## Edit nested values
 
@@ -44,6 +44,7 @@ Property edits patch the changed part of frontmatter when possible. If a patch c
 
 ## Related
 
+- [[editing/properties-display|Collapse and format properties]]
 - [[databases/editing-cells|Editing cells]]
 - [[navigating/search|Search]]
 - [[editing/typed-links|Typed links]]

@@ -1,7 +1,7 @@
 ---
 title: "Audio recording"
 description: "Record microphone audio and save it as a vault attachment."
-order: 18
+order: 25
 ---
 
 Audio recorder saves microphone audio as a vault attachment. Enable Audio recorder in Settings, Feature toggles and reopen the vault to use it.
@@ -10,7 +10,7 @@ Audio recorder saves microphone audio as a vault attachment. Enable Audio record
 2. Run Audio recorder: Start recording.
 3. Grant microphone permission when the platform asks.
 4. Record the fictional tasting agenda.
-5. Run Audio recorder: Stop recording, or select the recording status control.
+5. Run Audio recorder: Stop recording or select the recording status control.
 
 ## Find the recording
 

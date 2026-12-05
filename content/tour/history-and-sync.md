@@ -6,7 +6,7 @@ order: 6
 
 Source control records Northlight's changes in Git. The commit tiles open past changes, while history shows the commit graph and the files each commit changed.
 
-The video uses the unreleased 0.2.0 documentation build with the Mosaic skin. Its temporary repository has fictional history and no remote.
+The video uses Tessera 0.2.0 with the Mosaic skin. Its temporary repository has fictional history and no remote.
 
 <video controls muted playsinline preload="metadata" poster="media/history-and-sync-poster.jpg" width="1280" height="800" style="width:100%;height:auto"><source src="media/history-and-sync.mp4" type="video/mp4"></video>
 

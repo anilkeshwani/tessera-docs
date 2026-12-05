@@ -10,7 +10,7 @@ Import and export copies files into a vault and produces files you can use outsi
 
 1. Run Importer: Import a folder of Markdown files.
 2. Select an invented `Northlight-reading` folder.
-3. Enter `Reading` in Import into folder, or leave the destination empty for the vault root.
+3. Enter `Reading` in Import into folder or leave the destination empty for the vault root.
 4. Review the note and attachment counts and choose Import.
 
 The importer keeps folders, skips hidden entries and adds a number to a name that already exists.
@@ -24,7 +24,7 @@ Run Importer: Convert links between Markdown and wikilink styles and choose the 
 | Command | Output |
 | --- | --- |
 | Export: Download the vault as a ZIP file | Files in the vault index; dot folders such as `.tessera/` are outside that index |
-| Export: Download this note as HTML | Rendered HTML with theme variables; image inlining is attempted |
+| Export: Download this note as HTML | Rendered HTML with theme variables and the code syntax colors; image inlining is attempted |
 | Export to PDF | Opens the system print dialog |
 | Copy note as HTML | Copies rendered HTML, with a text fallback when rich clipboard access is unavailable |
 

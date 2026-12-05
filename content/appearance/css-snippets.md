@@ -1,7 +1,7 @@
 ---
 title: "CSS snippets"
 description: "Create and enable local CSS rules for the workspace or selected notes."
-order: 3
+order: 4
 ---
 
 CSS snippets add rules after the theme. Enabled snippets are plain `.css` files in the vault.

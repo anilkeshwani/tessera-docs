@@ -9,12 +9,20 @@ interface Options {
 }
 
 export default ((opts?: Options) => {
-  const Footer: QuartzComponent = ({ displayClass, cfg }: QuartzComponentProps) => {
+  const Footer: QuartzComponent = ({ displayClass, cfg, fileData }: QuartzComponentProps) => {
     const year = new Date().getFullYear()
     const links = opts?.links ?? []
+    const editPath = fileData.relativePath?.split("/").map(encodeURIComponent).join("/")
     return (
       <footer class={`${displayClass ?? ""}`}>
         <p>Documentation for Tessera {documentedVersion}</p>
+        {editPath && (
+          <p>
+            <a href={`https://github.com/anilkeshwani/tessera-docs/edit/main/content/${editPath}`}>
+              Edit this page
+            </a>
+          </p>
+        )}
         <p>
           {i18n(cfg.locale).components.footer.createdWith}{" "}
           <a href="https://quartz.jzhao.xyz/">Quartz v{version}</a> © {year}
