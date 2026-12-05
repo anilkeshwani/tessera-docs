@@ -14,7 +14,7 @@ Tessera saves general preferences in `.tessera/settings.json`. Property types an
 | --- | --- | --- |
 | Show ribbon | On | Show the column of action icons at the far left; `appearance.showRibbon` |
 | Show tab title bar | On | Show navigation and title above each tab; `appearance.showTabTitleBar` |
-| Show status bar | On | Show word count and feature status along the bottom; `appearance.showStatusBar` |
+| Show status bar | On | Show word count, indexing progress and sync state along the bottom; `appearance.showStatusBar` |
 | Zoom | `1` (100%) | `data.zoom`, whole-interface scale |
 
 ## Appearance
@@ -157,13 +157,13 @@ Source control is only registered in the macOS app. Always-on shell and customiz
 | --- | --- | --- |
 | Snapshot interval | 5 minutes | `data.fileRecovery.intervalMinutes` |
 | Keep history | 7 days | `data.fileRecovery.keepDays` |
-| Clear history | Action | Deletes every local snapshot for the vault after confirmation |
+| Clear history | Action | Deletes every snapshot for the vault after confirmation; snapshots live in this device's browser storage, outside the vault |
 
 ## Themes
 
 | Setting | Default | Purpose or stored value |
 | --- | --- | --- |
-| Theme selection | Default | `appearance.themeName: ""`; Use keeps the previewed choice |
+| Theme selection | Default | `appearance.themeName: ""`; hovering a theme previews it and selecting its card keeps it |
 
 ## CSS snippets
 
@@ -195,8 +195,8 @@ Source control is only registered in the macOS app. Always-on shell and customiz
 | When the vault opens | On | Sync startup trigger |
 | Every so many minutes | 10 | 0 disables the timer |
 | After editing stops, in seconds | 60 | 0 disables this trigger |
-| When the app opens or closes | On | Mobile lifecycle trigger |
-| Stop syncing this vault on this device | Action | Disconnects and removes the saved token from this device |
+| When the app opens or closes | On | Shown only in the mobile apps |
+| Stop syncing this vault on this device | Action | Removes the saved token and connection settings from this device; notes, the `.git` folder and the remote repository stay |
 
 ## Sync connection dialog
 
@@ -210,7 +210,7 @@ Source control is only registered in the macOS app. Always-on shell and customiz
 | Branch | `main` | Remote branch |
 | Device name | Platform name | Mac, iPhone, Android, Browser or Computer |
 | Author name | Empty input; falls back to device name | Recorded in commits |
-| Author email | Empty input | Required identity field recorded in commits |
+| Author email | Empty input | Recorded in commits; optional |
 | History to download | 0 | All history; positive values limit the first fetch |
 
 ## Git command preferences
@@ -230,7 +230,7 @@ Graph options belong to the Graph settings pane. Global and local graphs keep se
 | Tags | Off | Off |
 | Attachments | Off | Off |
 | Existing files only | On | On |
-| Orphans | Off | Off |
+| Orphans | Off | Not applicable |
 | Groups | `[]` | `[]` |
 | Hidden link types | `[]` | `[]` |
 | Arrows | Off | Off |

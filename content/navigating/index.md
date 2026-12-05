@@ -6,7 +6,7 @@ order: 3
 
 - [[navigating/file-explorer|File explorer]]: Create, move, rename and order files in the vault.
 - [[navigating/quick-switcher|Quick switcher]]: Find or create a note by its file name or alias.
-- [[navigating/command-palette|Command palette]]: Find commands by name and run the actions available in your workspace.
+- [[navigating/command-palette|Command palette]]: Find commands by name and run the commands available right now.
 - [[navigating/tabs|Tabs]]: Open notes in tabs, pin a tab and control tab reuse.
 - [[navigating/splits-and-panes|Splits and panes]]: Arrange multiple tab groups and reveal sidebar panes.
 - [[navigating/search|Search the vault]]: Find notes with words, operators, property tests and regular expressions.
