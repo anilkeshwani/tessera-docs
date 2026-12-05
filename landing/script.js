@@ -40,17 +40,20 @@ toggle.addEventListener("click", () => {
 systemTheme.addEventListener("change", updateTheme);
 updateTheme();
 
-document.querySelector("#copy-command").addEventListener("click", async () => {
-  const status = document.querySelector("#copy-status");
-  try {
-    await navigator.clipboard.writeText(document.querySelector(".code-row code").textContent);
-    status.textContent = "Copied to clipboard.";
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(document.querySelector(".code-row code"));
-    const selection = getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    status.textContent = "Command selected. Press Cmd+C to copy.";
-  }
+document.querySelectorAll(".copy-command").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const status = document.querySelector("#copy-status");
+    const code = button.closest(".code-row").querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = "Copied to clipboard.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Command selected. Press Cmd+C to copy.";
+    }
+  });
 });
