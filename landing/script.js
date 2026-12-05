@@ -11,19 +11,12 @@ function updateTheme() {
     `Switch to ${dark ? "light" : "dark"} mode`,
   );
   for (const shot of document.querySelectorAll("[data-shot]")) {
-    let active = false;
     for (const img of shot.querySelectorAll(".shot-image")) {
       const selected = img.dataset.scheme === (dark ? "dark" : "light");
       if (selected && !img.hasAttribute("src")) img.src = img.dataset.src;
       const ready = selected && img.complete && img.naturalWidth > 0;
       img.classList.toggle("is-active", ready);
-      active ||= ready;
     }
-    shot.querySelector(".mock").hidden = active;
-    shot.setAttribute(
-      "aria-label",
-      `${shot.dataset.shot} view ${active ? "screenshot" : "illustration"}`,
-    );
   }
 }
 for (const img of document.querySelectorAll(".shot-image")) {
@@ -56,4 +49,134 @@ document.querySelectorAll(".copy-command").forEach((button) => {
       status.textContent = "Command selected. Press Cmd+C to copy.";
     }
   });
+});
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const previews = [...document.querySelectorAll(".motion-preview")].map(
+  (frame) => {
+    const video = frame.querySelector("video");
+    const button = frame.querySelector(".video-toggle");
+    const action = button.querySelector("[data-video-action]");
+    const label = video.getAttribute("aria-label").replace(", video tour", "");
+    const state = {
+      video,
+      button,
+      near: false,
+      visible: false,
+      intent: "auto",
+      pending: false,
+      failed: false,
+    };
+    video.muted = true;
+    button.hidden = false;
+
+    function updateButton() {
+      if (state.failed) return;
+      const playing = !video.paused;
+      action.textContent = playing ? "Pause" : "Play";
+      button.firstElementChild.textContent = playing ? "Ⅱ" : "▷";
+      button.setAttribute(
+        "aria-label",
+        `${playing ? "Pause" : "Play"} video: ${label}`,
+      );
+    }
+    state.load = () => {
+      if (video.querySelector("source[src]")) return;
+      for (const source of video.querySelectorAll("source"))
+        source.src = source.dataset.src;
+      video.load();
+    };
+    state.sync = () => {
+      const allowed =
+        state.visible &&
+        !document.hidden &&
+        state.intent !== "pause" &&
+        (!reducedMotion.matches || state.intent === "play");
+      if (!allowed) {
+        video.pause();
+        return;
+      }
+      if (!video.paused || state.pending || state.failed || video.error) return;
+      state.load();
+      state.pending = true;
+      video
+        .play()
+        .catch((error) => {
+          if (error.name !== "AbortError") state.intent = "pause";
+        })
+        .finally(() => {
+          state.pending = false;
+          updateButton();
+        });
+    };
+    button.addEventListener("click", () => {
+      state.intent = video.paused ? "play" : "pause";
+      state.sync();
+    });
+    video.addEventListener("play", updateButton);
+    video.addEventListener("pause", updateButton);
+    const failedSources = new Set();
+    function showFallback() {
+      state.failed = true;
+      video.pause();
+      video.hidden = true;
+      button.disabled = true;
+      action.textContent = "Unavailable";
+      button.setAttribute("aria-label", `Video unavailable: ${label}`);
+      frame.querySelector(".video-status").textContent =
+        "Video unavailable. Open the tour using the adjacent link.";
+    }
+    video.addEventListener("error", showFallback);
+    for (const source of video.querySelectorAll("source")) {
+      source.addEventListener("error", () => {
+        failedSources.add(source);
+        if (failedSources.size === video.querySelectorAll("source").length)
+          showFallback();
+      });
+    }
+    return state;
+  },
+);
+
+if ("IntersectionObserver" in window) {
+  const states = new Map(previews.map((state) => [state.video, state]));
+  const nearby = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const state = states.get(entry.target);
+        state.near = entry.isIntersecting;
+        if (state.near && !reducedMotion.matches) state.load();
+      }
+    },
+    { rootMargin: "240px 0px" },
+  );
+  const visible = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const state = states.get(entry.target);
+        state.visible = entry.isIntersecting && entry.intersectionRatio >= 0.12;
+        state.sync();
+      }
+    },
+    { threshold: [0, 0.12] },
+  );
+  for (const { video } of previews) {
+    nearby.observe(video);
+    visible.observe(video);
+  }
+} else {
+  for (const state of previews) {
+    state.visible = true;
+    state.intent = "pause";
+  }
+}
+reducedMotion.addEventListener("change", () => {
+  for (const state of previews) {
+    state.intent = "auto";
+    if (state.near && !reducedMotion.matches) state.load();
+    state.sync();
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  for (const state of previews) state.sync();
 });

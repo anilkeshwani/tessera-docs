@@ -145,101 +145,81 @@
               >
             </div>
           </div>
-          <div class="mosaic" aria-hidden="true">
-            <i style="--i: 0; --tone: 1"></i><i style="--i: 1; --tone: 3"></i
-            ><i style="--i: 2; --tone: 1"></i><i style="--i: 3; --tone: 0"></i
-            ><i style="--i: 4; --tone: 2"></i><i style="--i: 5; --tone: 3"></i
-            ><i style="--i: 6; --tone: 3"></i><i style="--i: 7; --tone: 0"></i
-            ><i style="--i: 8; --tone: 2"></i><i style="--i: 9; --tone: 1"></i
-            ><i style="--i: 10; --tone: 3"></i><i style="--i: 11; --tone: 1"></i
-            ><i style="--i: 12; --tone: 0"></i><i style="--i: 13; --tone: 2"></i
-            ><i style="--i: 14; --tone: 1"></i><i style="--i: 15; --tone: 1"></i
-            ><i style="--i: 16; --tone: 0"></i><i style="--i: 17; --tone: 2"></i
-            ><i style="--i: 18; --tone: 1"></i><i style="--i: 19; --tone: 3"></i
-            ><i style="--i: 20; --tone: 1"></i><i style="--i: 21; --tone: 2"></i
-            ><i style="--i: 22; --tone: 3"></i><i style="--i: 23; --tone: 1"></i
-            ><i style="--i: 24; --tone: 1"></i><i style="--i: 25; --tone: 0"></i
-            ><i style="--i: 26; --tone: 2"></i><i style="--i: 27; --tone: 1"></i
-            ><i style="--i: 28; --tone: 0"></i><i style="--i: 29; --tone: 0"></i
-            ><i style="--i: 30; --tone: 2"></i><i style="--i: 31; --tone: 3"></i
-            ><i style="--i: 32; --tone: 1"></i><i style="--i: 33; --tone: 1"></i
-            ><i style="--i: 34; --tone: 0"></i><i style="--i: 35; --tone: 3"></i
-            ><i style="--i: 36; --tone: 2"></i><i style="--i: 37; --tone: 0"></i
-            ><i style="--i: 38; --tone: 0"></i><i style="--i: 39; --tone: 2"></i
-            ><i style="--i: 40; --tone: 3"></i><i style="--i: 41; --tone: 1"></i
-            ><i style="--i: 42; --tone: 2"></i><i style="--i: 43; --tone: 3"></i
-            ><i style="--i: 44; --tone: 3"></i><i style="--i: 45; --tone: 2"></i
-            ><i style="--i: 46; --tone: 0"></i><i style="--i: 47; --tone: 0"></i
-            ><i style="--i: 48; --tone: 2"></i>
+          <div class="hero-product">
+            <figure class="product-shot motion-preview" data-shot="hero">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-name">Northlight / Tessera</span>
+                <span class="window-mark">▦</span>
+              </div>
+              <div class="shot-screen">
+                <img
+                  class="shot-image"
+                  data-scheme="light"
+                  data-src="assets/shots/hero-light.png"
+                  width="1600"
+                  height="1000"
+                  alt="Tessera hero view in the fictional Northlight vault"
+                  loading="eager"
+                  decoding="async"
+                />
+                <img
+                  class="shot-image"
+                  data-scheme="dark"
+                  data-src="assets/shots/hero-dark.png"
+                  width="1600"
+                  height="1000"
+                  alt="Tessera hero view in the fictional Northlight vault"
+                  loading="eager"
+                  decoding="async"
+                />
+                <video
+                  id="preview-hero"
+                  aria-label="Explore Northlight, video tour"
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                  poster="assets/shots/hero-light.png"
+                  width="1280"
+                  height="800"
+                  data-hero
+                >
+                  <source
+                    data-src="assets/video/northlight-preview.webm"
+                    type="video/webm"
+                  />
+                  <source
+                    data-src="assets/video/northlight-preview.mp4"
+                    type="video/mp4"
+                  />
+                  <p><a href="docs/tour/first-vault">Watch First vault</a></p>
+                </video>
+              </div>
+              <figcaption class="preview-caption">
+                <button
+                  class="video-toggle"
+                  type="button"
+                  aria-controls="preview-hero"
+                  aria-label="Play video: Explore Northlight"
+                  hidden
+                >
+                  <span aria-hidden="true">▷</span>
+                  <span data-video-action>Play</span>
+                </button>
+                <a href="docs/tour/first-vault"
+                  >First vault <span aria-hidden="true">↗</span></a
+                >
+                <span class="video-status sr-only" role="status"></span>
+              </figcaption>
+            </figure>
           </div>
         </div>
-        <div class="hero-product">
-          <figure
-            class="product-shot shot-hero"
-            data-shot="hero"
-            aria-label="Hero view illustration"
-          >
-            <div class="window-bar" aria-hidden="true">
-              <span class="window-dots"><i></i><i></i><i></i></span
-              ><span class="window-name">Tessera</span
-              ><span class="window-mark">▦</span>
-            </div>
-            <div class="shot-screen">
-              <div class="mock" aria-hidden="true">
-                <div class="mock-rail"><i></i><i></i><i></i><i></i></div>
-                <div class="mock-sidebar">
-                  <b></b><i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
-                <div class="mock-main">
-                  <div class="mock-tabs"><i></i><i></i></div>
-                  <div class="mock-page">
-                    <b class="mock-heading"></b>
-                    <div class="mock-lines">
-                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                      ><i></i><i></i><i></i><i></i>
-                    </div>
-                    <div class="mock-cards">
-                      <i></i><i></i><i></i><i></i><i></i><i></i>
-                    </div>
-                    <div class="mock-graph">
-                      <b style="--x: 20%; --y: 29%"></b
-                      ><b style="--x: 37%; --y: 18%"></b
-                      ><b style="--x: 59%; --y: 27%"></b
-                      ><b style="--x: 78%; --y: 17%"></b
-                      ><b style="--x: 28%; --y: 60%"></b
-                      ><b style="--x: 49%; --y: 48%"></b
-                      ><b style="--x: 73%; --y: 61%"></b
-                      ><b style="--x: 57%; --y: 78%"></b
-                      ><b style="--x: 83%; --y: 80%"></b
-                      ><b style="--x: 15%; --y: 83%"></b>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <img
-                class="shot-image"
-                data-scheme="light"
-                data-src="assets/shots/hero-light.png"
-                width="1600"
-                height="1000"
-                alt="Tessera hero view in the Mosaic skin with the fictional Northlight vault"
-                loading="eager"
-                decoding="async"
-              /><img
-                class="shot-image"
-                data-scheme="dark"
-                data-src="assets/shots/hero-dark.png"
-                width="1600"
-                height="1000"
-                alt="Tessera hero view in the Mosaic skin with the fictional Northlight vault"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-          </figure>
-        </div>
+
         <div class="under-shot">
-          <span>A folder of notes. A connected workspace. Shown in the Mosaic skin, which arrives in version 0.2.0.</span
+          <span
+            >Videos preview the unreleased 0.2.0 build in the Mosaic skin.
+            Downloads are version 0.1.0.</span
           ><a href="docs/tour/"
             >Take the tour <span aria-hidden="true">↗</span></a
           >
@@ -270,68 +250,75 @@
             >
           </div>
           <div class="feature-visual">
-            <figure
-              class="product-shot shot-editor"
-              data-shot="editor"
-              aria-label="Editor view illustration"
-            >
+            <figure class="product-shot motion-preview" data-shot="editor">
               <div class="window-bar" aria-hidden="true">
-                <span class="window-dots"><i></i><i></i><i></i></span
-                ><span class="window-name">Tessera</span
-                ><span class="window-mark">▦</span>
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-name">Northlight / Tessera</span>
+                <span class="window-mark">▦</span>
               </div>
               <div class="shot-screen">
-                <div class="mock" aria-hidden="true">
-                  <div class="mock-rail"><i></i><i></i><i></i><i></i></div>
-                  <div class="mock-sidebar">
-                    <b></b><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                  <div class="mock-main">
-                    <div class="mock-tabs"><i></i><i></i></div>
-                    <div class="mock-page">
-                      <b class="mock-heading"></b>
-                      <div class="mock-lines">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                        ><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-cards">
-                        <i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-graph">
-                        <b style="--x: 20%; --y: 29%"></b
-                        ><b style="--x: 37%; --y: 18%"></b
-                        ><b style="--x: 59%; --y: 27%"></b
-                        ><b style="--x: 78%; --y: 17%"></b
-                        ><b style="--x: 28%; --y: 60%"></b
-                        ><b style="--x: 49%; --y: 48%"></b
-                        ><b style="--x: 73%; --y: 61%"></b
-                        ><b style="--x: 57%; --y: 78%"></b
-                        ><b style="--x: 83%; --y: 80%"></b
-                        ><b style="--x: 15%; --y: 83%"></b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
                 <img
                   class="shot-image"
                   data-scheme="light"
                   data-src="assets/shots/editor-light.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera editor view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera editor view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
-                /><img
+                />
+                <img
                   class="shot-image"
                   data-scheme="dark"
                   data-src="assets/shots/editor-dark.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera editor view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera editor view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
                 />
+                <video
+                  id="preview-editor"
+                  aria-label="Write and link notes, video tour"
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  poster="docs/tour/media/writing-and-linking-poster.jpg"
+                  width="1280"
+                  height="800"
+                >
+                  <source
+                    data-src="docs/tour/media/writing-and-linking.webm"
+                    type="video/webm"
+                  />
+                  <source
+                    data-src="docs/tour/media/writing-and-linking.mp4"
+                    type="video/mp4"
+                  />
+                  <p>
+                    <a href="docs/tour/writing-and-linking"
+                      >Watch Writing and linking</a
+                    >
+                  </p>
+                </video>
               </div>
+              <figcaption class="preview-caption">
+                <button
+                  class="video-toggle"
+                  type="button"
+                  aria-controls="preview-editor"
+                  aria-label="Play video: Write and link notes"
+                  hidden
+                >
+                  <span aria-hidden="true">▷</span>
+                  <span data-video-action>Play</span>
+                </button>
+                <a href="docs/tour/writing-and-linking"
+                  >Writing and linking <span aria-hidden="true">↗</span></a
+                >
+                <span class="video-status sr-only" role="status"></span>
+              </figcaption>
             </figure>
           </div>
         </section>
@@ -351,68 +338,71 @@
             >
           </div>
           <div class="feature-visual">
-            <figure
-              class="product-shot shot-graph"
-              data-shot="graph"
-              aria-label="Graph view illustration"
-            >
+            <figure class="product-shot motion-preview" data-shot="graph">
               <div class="window-bar" aria-hidden="true">
-                <span class="window-dots"><i></i><i></i><i></i></span
-                ><span class="window-name">Tessera</span
-                ><span class="window-mark">▦</span>
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-name">Northlight / Tessera</span>
+                <span class="window-mark">▦</span>
               </div>
               <div class="shot-screen">
-                <div class="mock" aria-hidden="true">
-                  <div class="mock-rail"><i></i><i></i><i></i><i></i></div>
-                  <div class="mock-sidebar">
-                    <b></b><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                  <div class="mock-main">
-                    <div class="mock-tabs"><i></i><i></i></div>
-                    <div class="mock-page">
-                      <b class="mock-heading"></b>
-                      <div class="mock-lines">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                        ><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-cards">
-                        <i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-graph">
-                        <b style="--x: 20%; --y: 29%"></b
-                        ><b style="--x: 37%; --y: 18%"></b
-                        ><b style="--x: 59%; --y: 27%"></b
-                        ><b style="--x: 78%; --y: 17%"></b
-                        ><b style="--x: 28%; --y: 60%"></b
-                        ><b style="--x: 49%; --y: 48%"></b
-                        ><b style="--x: 73%; --y: 61%"></b
-                        ><b style="--x: 57%; --y: 78%"></b
-                        ><b style="--x: 83%; --y: 80%"></b
-                        ><b style="--x: 15%; --y: 83%"></b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
                 <img
                   class="shot-image"
                   data-scheme="light"
                   data-src="assets/shots/graph-light.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera graph view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera graph view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
-                /><img
+                />
+                <img
                   class="shot-image"
                   data-scheme="dark"
                   data-src="assets/shots/graph-dark.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera graph view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera graph view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
                 />
+                <video
+                  id="preview-graph"
+                  aria-label="Explore connected notes, video tour"
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  poster="docs/tour/media/the-graph-poster.jpg"
+                  width="1280"
+                  height="800"
+                >
+                  <source
+                    data-src="docs/tour/media/the-graph.webm"
+                    type="video/webm"
+                  />
+                  <source
+                    data-src="docs/tour/media/the-graph.mp4"
+                    type="video/mp4"
+                  />
+                  <p><a href="docs/tour/the-graph">Watch The graph</a></p>
+                </video>
               </div>
+              <figcaption class="preview-caption">
+                <button
+                  class="video-toggle"
+                  type="button"
+                  aria-controls="preview-graph"
+                  aria-label="Play video: Explore connected notes"
+                  hidden
+                >
+                  <span aria-hidden="true">▷</span>
+                  <span data-video-action>Play</span>
+                </button>
+                <a href="docs/tour/the-graph"
+                  >The graph <span aria-hidden="true">↗</span></a
+                >
+                <span class="video-status sr-only" role="status"></span>
+              </figcaption>
             </figure>
           </div>
         </section>
@@ -433,68 +423,73 @@
             >
           </div>
           <div class="feature-visual">
-            <figure
-              class="product-shot shot-search"
-              data-shot="search"
-              aria-label="Search view illustration"
-            >
+            <figure class="product-shot motion-preview" data-shot="search">
               <div class="window-bar" aria-hidden="true">
-                <span class="window-dots"><i></i><i></i><i></i></span
-                ><span class="window-name">Tessera</span
-                ><span class="window-mark">▦</span>
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-name">Northlight / Tessera</span>
+                <span class="window-mark">▦</span>
               </div>
               <div class="shot-screen">
-                <div class="mock" aria-hidden="true">
-                  <div class="mock-rail"><i></i><i></i><i></i><i></i></div>
-                  <div class="mock-sidebar">
-                    <b></b><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                  <div class="mock-main">
-                    <div class="mock-tabs"><i></i><i></i></div>
-                    <div class="mock-page">
-                      <b class="mock-heading"></b>
-                      <div class="mock-lines">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                        ><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-cards">
-                        <i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-graph">
-                        <b style="--x: 20%; --y: 29%"></b
-                        ><b style="--x: 37%; --y: 18%"></b
-                        ><b style="--x: 59%; --y: 27%"></b
-                        ><b style="--x: 78%; --y: 17%"></b
-                        ><b style="--x: 28%; --y: 60%"></b
-                        ><b style="--x: 49%; --y: 48%"></b
-                        ><b style="--x: 73%; --y: 61%"></b
-                        ><b style="--x: 57%; --y: 78%"></b
-                        ><b style="--x: 83%; --y: 80%"></b
-                        ><b style="--x: 15%; --y: 83%"></b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
                 <img
                   class="shot-image"
                   data-scheme="light"
                   data-src="assets/shots/search-light.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera search view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera search view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
-                /><img
+                />
+                <img
                   class="shot-image"
                   data-scheme="dark"
                   data-src="assets/shots/search-dark.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera search view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera search view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
                 />
+                <video
+                  id="preview-search"
+                  aria-label="Find notes in Northlight, video tour"
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  poster="docs/tour/media/finding-things-poster.jpg"
+                  width="1280"
+                  height="800"
+                >
+                  <source
+                    data-src="docs/tour/media/finding-things.webm"
+                    type="video/webm"
+                  />
+                  <source
+                    data-src="docs/tour/media/finding-things.mp4"
+                    type="video/mp4"
+                  />
+                  <p>
+                    <a href="docs/tour/finding-things">Watch Finding things</a>
+                  </p>
+                </video>
               </div>
+              <figcaption class="preview-caption">
+                <button
+                  class="video-toggle"
+                  type="button"
+                  aria-controls="preview-search"
+                  aria-label="Play video: Find notes in Northlight"
+                  hidden
+                >
+                  <span aria-hidden="true">▷</span>
+                  <span data-video-action>Play</span>
+                </button>
+                <a href="docs/tour/finding-things"
+                  >Finding things <span aria-hidden="true">↗</span></a
+                >
+                <span class="video-status sr-only" role="status"></span>
+              </figcaption>
             </figure>
           </div>
         </section>
@@ -514,68 +509,71 @@
             >
           </div>
           <div class="feature-visual">
-            <figure
-              class="product-shot shot-database"
-              data-shot="database"
-              aria-label="Database view illustration"
-            >
+            <figure class="product-shot motion-preview" data-shot="database">
               <div class="window-bar" aria-hidden="true">
-                <span class="window-dots"><i></i><i></i><i></i></span
-                ><span class="window-name">Tessera</span
-                ><span class="window-mark">▦</span>
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-name">Northlight / Tessera</span>
+                <span class="window-mark">▦</span>
               </div>
               <div class="shot-screen">
-                <div class="mock" aria-hidden="true">
-                  <div class="mock-rail"><i></i><i></i><i></i><i></i></div>
-                  <div class="mock-sidebar">
-                    <b></b><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                  <div class="mock-main">
-                    <div class="mock-tabs"><i></i><i></i></div>
-                    <div class="mock-page">
-                      <b class="mock-heading"></b>
-                      <div class="mock-lines">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                        ><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-cards">
-                        <i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-graph">
-                        <b style="--x: 20%; --y: 29%"></b
-                        ><b style="--x: 37%; --y: 18%"></b
-                        ><b style="--x: 59%; --y: 27%"></b
-                        ><b style="--x: 78%; --y: 17%"></b
-                        ><b style="--x: 28%; --y: 60%"></b
-                        ><b style="--x: 49%; --y: 48%"></b
-                        ><b style="--x: 73%; --y: 61%"></b
-                        ><b style="--x: 57%; --y: 78%"></b
-                        ><b style="--x: 83%; --y: 80%"></b
-                        ><b style="--x: 15%; --y: 83%"></b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
                 <img
                   class="shot-image"
                   data-scheme="light"
                   data-src="assets/shots/database-light.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera database view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera database view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
-                /><img
+                />
+                <img
                   class="shot-image"
                   data-scheme="dark"
                   data-src="assets/shots/database-dark.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera database view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera database view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
                 />
+                <video
+                  id="preview-database"
+                  aria-label="Work with note properties, video tour"
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  poster="docs/tour/media/databases-poster.jpg"
+                  width="1280"
+                  height="800"
+                >
+                  <source
+                    data-src="docs/tour/media/databases.webm"
+                    type="video/webm"
+                  />
+                  <source
+                    data-src="docs/tour/media/databases.mp4"
+                    type="video/mp4"
+                  />
+                  <p><a href="docs/tour/databases">Watch Databases</a></p>
+                </video>
               </div>
+              <figcaption class="preview-caption">
+                <button
+                  class="video-toggle"
+                  type="button"
+                  aria-controls="preview-database"
+                  aria-label="Play video: Work with note properties"
+                  hidden
+                >
+                  <span aria-hidden="true">▷</span>
+                  <span data-video-action>Play</span>
+                </button>
+                <a href="docs/tour/databases"
+                  >Databases <span aria-hidden="true">↗</span></a
+                >
+                <span class="video-status sr-only" role="status"></span>
+              </figcaption>
             </figure>
           </div>
         </section>
@@ -595,68 +593,75 @@
             >
           </div>
           <div class="feature-visual">
-            <figure
-              class="product-shot shot-git"
-              data-shot="git"
-              aria-label="Git view illustration"
-            >
+            <figure class="product-shot motion-preview" data-shot="git">
               <div class="window-bar" aria-hidden="true">
-                <span class="window-dots"><i></i><i></i><i></i></span
-                ><span class="window-name">Tessera</span
-                ><span class="window-mark">▦</span>
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-name">Northlight / Tessera</span>
+                <span class="window-mark">▦</span>
               </div>
               <div class="shot-screen">
-                <div class="mock" aria-hidden="true">
-                  <div class="mock-rail"><i></i><i></i><i></i><i></i></div>
-                  <div class="mock-sidebar">
-                    <b></b><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                  <div class="mock-main">
-                    <div class="mock-tabs"><i></i><i></i></div>
-                    <div class="mock-page">
-                      <b class="mock-heading"></b>
-                      <div class="mock-lines">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                        ><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-cards">
-                        <i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-graph">
-                        <b style="--x: 20%; --y: 29%"></b
-                        ><b style="--x: 37%; --y: 18%"></b
-                        ><b style="--x: 59%; --y: 27%"></b
-                        ><b style="--x: 78%; --y: 17%"></b
-                        ><b style="--x: 28%; --y: 60%"></b
-                        ><b style="--x: 49%; --y: 48%"></b
-                        ><b style="--x: 73%; --y: 61%"></b
-                        ><b style="--x: 57%; --y: 78%"></b
-                        ><b style="--x: 83%; --y: 80%"></b
-                        ><b style="--x: 15%; --y: 83%"></b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
                 <img
                   class="shot-image"
                   data-scheme="light"
                   data-src="assets/shots/git-light.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera git view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera git view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
-                /><img
+                />
+                <img
                   class="shot-image"
                   data-scheme="dark"
                   data-src="assets/shots/git-dark.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera git view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera git view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
                 />
+                <video
+                  id="preview-git"
+                  aria-label="Review Northlight history, video tour"
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  poster="docs/tour/media/history-and-sync-poster.jpg"
+                  width="1280"
+                  height="800"
+                >
+                  <source
+                    data-src="docs/tour/media/history-and-sync.webm"
+                    type="video/webm"
+                  />
+                  <source
+                    data-src="docs/tour/media/history-and-sync.mp4"
+                    type="video/mp4"
+                  />
+                  <p>
+                    <a href="docs/tour/history-and-sync"
+                      >Watch History and sync</a
+                    >
+                  </p>
+                </video>
               </div>
+              <figcaption class="preview-caption">
+                <button
+                  class="video-toggle"
+                  type="button"
+                  aria-controls="preview-git"
+                  aria-label="Play video: Review Northlight history"
+                  hidden
+                >
+                  <span aria-hidden="true">▷</span>
+                  <span data-video-action>Play</span>
+                </button>
+                <a href="docs/tour/history-and-sync"
+                  >History and sync <span aria-hidden="true">↗</span></a
+                >
+                <span class="video-status sr-only" role="status"></span>
+              </figcaption>
             </figure>
           </div>
         </section>
@@ -681,72 +686,202 @@
             >
           </div>
           <div class="feature-visual">
-            <figure
-              class="product-shot shot-themes"
-              data-shot="themes"
-              aria-label="Themes view illustration"
-            >
+            <figure class="product-shot motion-preview" data-shot="themes">
               <div class="window-bar" aria-hidden="true">
-                <span class="window-dots"><i></i><i></i><i></i></span
-                ><span class="window-name">Tessera</span
-                ><span class="window-mark">▦</span>
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-name">Northlight / Tessera</span>
+                <span class="window-mark">▦</span>
               </div>
               <div class="shot-screen">
-                <div class="mock" aria-hidden="true">
-                  <div class="mock-rail"><i></i><i></i><i></i><i></i></div>
-                  <div class="mock-sidebar">
-                    <b></b><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                  <div class="mock-main">
-                    <div class="mock-tabs"><i></i><i></i></div>
-                    <div class="mock-page">
-                      <b class="mock-heading"></b>
-                      <div class="mock-lines">
-                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                        ><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-cards">
-                        <i></i><i></i><i></i><i></i><i></i><i></i>
-                      </div>
-                      <div class="mock-graph">
-                        <b style="--x: 20%; --y: 29%"></b
-                        ><b style="--x: 37%; --y: 18%"></b
-                        ><b style="--x: 59%; --y: 27%"></b
-                        ><b style="--x: 78%; --y: 17%"></b
-                        ><b style="--x: 28%; --y: 60%"></b
-                        ><b style="--x: 49%; --y: 48%"></b
-                        ><b style="--x: 73%; --y: 61%"></b
-                        ><b style="--x: 57%; --y: 78%"></b
-                        ><b style="--x: 83%; --y: 80%"></b
-                        ><b style="--x: 15%; --y: 83%"></b>
-                      </div>
-                    </div>
-                  </div>
-                </div>
                 <img
                   class="shot-image"
                   data-scheme="light"
                   data-src="assets/shots/themes-light.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera themes view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera themes view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
-                /><img
+                />
+                <img
                   class="shot-image"
                   data-scheme="dark"
                   data-src="assets/shots/themes-dark.png"
                   width="1600"
                   height="1000"
-                  alt="Tessera themes view in the Mosaic skin with the fictional Northlight vault"
+                  alt="Tessera themes view in the fictional Northlight vault"
                   loading="lazy"
                   decoding="async"
                 />
+                <video
+                  id="preview-themes"
+                  aria-label="Adjust the appearance, video tour"
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  poster="docs/tour/media/making-it-yours-poster.jpg"
+                  width="1280"
+                  height="800"
+                >
+                  <source
+                    data-src="docs/tour/media/making-it-yours.webm"
+                    type="video/webm"
+                  />
+                  <source
+                    data-src="docs/tour/media/making-it-yours.mp4"
+                    type="video/mp4"
+                  />
+                  <p>
+                    <a href="docs/tour/making-it-yours"
+                      >Watch Making it yours</a
+                    >
+                  </p>
+                </video>
               </div>
+              <figcaption class="preview-caption">
+                <button
+                  class="video-toggle"
+                  type="button"
+                  aria-controls="preview-themes"
+                  aria-label="Play video: Adjust the appearance"
+                  hidden
+                >
+                  <span aria-hidden="true">▷</span>
+                  <span data-video-action>Play</span>
+                </button>
+                <a href="docs/tour/making-it-yours"
+                  >Making it yours <span aria-hidden="true">↗</span></a
+                >
+                <span class="video-status sr-only" role="status"></span>
+              </figcaption>
             </figure>
           </div>
         </section>
       </div>
+      <section class="tour-gallery wrap" aria-labelledby="tour-title">
+        <div class="tour-heading">
+          <div>
+            <p class="eyebrow">The Northlight vault</p>
+            <h2 id="tour-title">See it in action</h2>
+          </div>
+          <p>
+            Follow a coffee roastery through seven short tours.<br />Videos
+            preview the unreleased 0.2.0 build.
+          </p>
+        </div>
+        <div class="tour-grid">
+          <a class="tour-card" href="docs/tour/first-vault">
+            <div class="tour-cover">
+              <img
+                src="docs/tour/media/first-vault-poster.jpg"
+                width="1280"
+                height="800"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              /><span aria-hidden="true">▷</span>
+            </div>
+            <span class="tour-card-title"
+              ><span>First vault</span><span aria-hidden="true">↗</span></span
+            >
+          </a>
+          <a class="tour-card" href="docs/tour/writing-and-linking">
+            <div class="tour-cover">
+              <img
+                src="docs/tour/media/writing-and-linking-poster.jpg"
+                width="1280"
+                height="800"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              /><span aria-hidden="true">▷</span>
+            </div>
+            <span class="tour-card-title"
+              ><span>Writing and linking</span
+              ><span aria-hidden="true">↗</span></span
+            >
+          </a>
+          <a class="tour-card" href="docs/tour/the-graph">
+            <div class="tour-cover">
+              <img
+                src="docs/tour/media/the-graph-poster.jpg"
+                width="1280"
+                height="800"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              /><span aria-hidden="true">▷</span>
+            </div>
+            <span class="tour-card-title"
+              ><span>The graph</span><span aria-hidden="true">↗</span></span
+            >
+          </a>
+          <a class="tour-card" href="docs/tour/finding-things">
+            <div class="tour-cover">
+              <img
+                src="docs/tour/media/finding-things-poster.jpg"
+                width="1280"
+                height="800"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              /><span aria-hidden="true">▷</span>
+            </div>
+            <span class="tour-card-title"
+              ><span>Finding things</span
+              ><span aria-hidden="true">↗</span></span
+            >
+          </a>
+          <a class="tour-card" href="docs/tour/databases">
+            <div class="tour-cover">
+              <img
+                src="docs/tour/media/databases-poster.jpg"
+                width="1280"
+                height="800"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              /><span aria-hidden="true">▷</span>
+            </div>
+            <span class="tour-card-title"
+              ><span>Databases</span><span aria-hidden="true">↗</span></span
+            >
+          </a>
+          <a class="tour-card" href="docs/tour/history-and-sync">
+            <div class="tour-cover">
+              <img
+                src="docs/tour/media/history-and-sync-poster.jpg"
+                width="1280"
+                height="800"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              /><span aria-hidden="true">▷</span>
+            </div>
+            <span class="tour-card-title"
+              ><span>History and sync</span
+              ><span aria-hidden="true">↗</span></span
+            >
+          </a>
+          <a class="tour-card" href="docs/tour/making-it-yours">
+            <div class="tour-cover">
+              <img
+                src="docs/tour/media/making-it-yours-poster.jpg"
+                width="1280"
+                height="800"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              /><span aria-hidden="true">▷</span>
+            </div>
+            <span class="tour-card-title"
+              ><span>Making it yours</span
+              ><span aria-hidden="true">↗</span></span
+            >
+          </a>
+        </div>
+      </section>
       <section class="benchmarks" aria-labelledby="benchmarks-title">
         <div class="wrap">
           <div class="facts-header">
@@ -822,9 +957,9 @@
             <span class="eyebrow">Install</span>
             <h2 id="install-title">Install from Terminal.</h2>
             <p>
-              One command installs the latest release on Apple silicon and
-              Intel Macs. Every download is checked against the SHA-256
-              checksums published with the release.
+              One command installs the latest release on Apple silicon and Intel
+              Macs. Every download is checked against the SHA-256 checksums
+              published with the release.
             </p>
             <a class="text-link" href="docs/getting-started/install-macos"
               >Installation guide <span aria-hidden="true">↗</span></a
@@ -833,7 +968,9 @@
           <div class="terminal">
             <div class="terminal-label">Installer</div>
             <div class="code-row">
-              <code>curl -fsSL https://keshwani.io/projects/tessera/install.sh | sh</code
+              <code
+                >curl -fsSL https://keshwani.io/projects/tessera/install.sh |
+                sh</code
               ><button class="copy-command" type="button">Copy</button>
             </div>
             <div class="terminal-label">Homebrew</div>

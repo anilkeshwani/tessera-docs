@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import sys
 
-root = Path("public").resolve()
+root = Path(sys.argv[1] if len(sys.argv) > 1 else "public").resolve()
 errors = []
 external_hosts = set()
 
@@ -21,8 +21,10 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         if attrs.get("href"):
             self.links.append(attrs["href"])
-        if tag in {"script", "img", "iframe", "source", "audio", "video"} and attrs.get("src"):
-            self.resources.append(attrs["src"])
+        if tag in {"script", "img", "iframe", "source", "audio", "video"}:
+            for attribute in ("src", "data-src", "poster"):
+                if attrs.get(attribute):
+                    self.resources.append(attrs[attribute])
         if tag == "link" and attrs.get("rel") in {"stylesheet", "preconnect", "preload", "icon"}:
             self.resources.append(attrs.get("href", ""))
 
