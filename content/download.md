@@ -1,9 +1,9 @@
 ---
 title: "Download"
-description: "Install Tessera 0.2.0 on macOS from Terminal, with Homebrew or from a disk image."
+description: "Install Tessera 0.2.1 on macOS from Terminal, with Homebrew or from a disk image."
 ---
 
-Tessera 0.2.0 is available for macOS on Apple silicon and Intel. Install it from Terminal, with Homebrew or from a disk image.
+Tessera 0.2.1 is available for macOS on Apple silicon and Intel. Install it from Terminal, with Homebrew or from a disk image.
 
 ## Install from Terminal
 
@@ -25,8 +25,8 @@ Upgrade later with `brew upgrade --cask tessera`.
 
 | Mac | Disk image | ZIP archive |
 | --- | --- | --- |
-| Apple silicon | [Tessera 0.2.0 for Apple silicon](https://github.com/anilkeshwani/tessera/releases/download/v0.2.0/Tessera-0.2.0-arm64.dmg) | [Apple silicon ZIP](https://github.com/anilkeshwani/tessera/releases/download/v0.2.0/Tessera-0.2.0-arm64.zip) |
-| Intel | [Tessera 0.2.0 for Intel](https://github.com/anilkeshwani/tessera/releases/download/v0.2.0/Tessera-0.2.0-x64.dmg) | [Intel ZIP](https://github.com/anilkeshwani/tessera/releases/download/v0.2.0/Tessera-0.2.0-x64.zip) |
+| Apple silicon | [Tessera 0.2.1 for Apple silicon](https://github.com/anilkeshwani/tessera/releases/download/v0.2.1/Tessera-0.2.1-arm64.dmg) | [Apple silicon ZIP](https://github.com/anilkeshwani/tessera/releases/download/v0.2.1/Tessera-0.2.1-arm64.zip) |
+| Intel | [Tessera 0.2.1 for Intel](https://github.com/anilkeshwani/tessera/releases/download/v0.2.1/Tessera-0.2.1-x64.dmg) | [Intel ZIP](https://github.com/anilkeshwani/tessera/releases/download/v0.2.1/Tessera-0.2.1-x64.zip) |
 
 Open the disk image and drag Tessera to Applications. A disk image downloaded in a browser needs one extra step before the first launch, which [[getting-started/install-macos|Install on macOS]] explains.
 

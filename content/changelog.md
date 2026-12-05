@@ -5,6 +5,10 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.2.1
+
+Tessera 0.2.1 fixes the version number the app displays. Version 0.2.0 showed "0.1.0" in Settings > About, on the start screen and to plugins that check the app version. Nothing else changed.
+
 ## 0.2.0
 
 ### Differences from 0.1.0
@@ -55,7 +59,7 @@ Title edits use the shared editor buffer to preserve unsaved text. Attachment-mo
 
 macOS downloads include checksums and build attestations. Tessera uses the MIT license.
 
-[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.2.0.md) · [[download|Download Tessera 0.2.0]]
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.2.0.md) · [[download|Download Tessera 0.2.1]]
 
 ## 0.1.0 (2026-12-04)
 
