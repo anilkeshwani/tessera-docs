@@ -8,7 +8,7 @@ Start with the affected file or feature and check the corresponding setting. Kee
 
 | Problem | Check or action |
 | --- | --- |
-| macOS refuses to open the app or reports that it is damaged | Follow the first-launch steps on [[getting-started/install-macos\|Install on macOS]]; the release is ad-hoc signed and not notarized |
+| macOS refuses to open the app or reports that it is damaged | This affects disk images downloaded in a browser. Install with the Terminal installer or Homebrew, or follow the disk image steps on [[getting-started/install-macos\|Install on macOS]] |
 | A command is missing | Select the relevant view or note, enable its feature in Feature toggles and reopen the vault |
 | A shortcut runs another command | Check the selected keymap and the shortcut editor's Conflicts filter |
 | Keyboard rules show an error | Open keyboard shortcuts (JSON) and fix the reported parse or rule error; the last valid rules remain active after a parse failure |

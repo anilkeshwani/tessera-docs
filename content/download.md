@@ -1,32 +1,40 @@
 ---
 title: "Download"
-description: "Download Tessera 0.1.0 for macOS on Apple Silicon or Intel and follow the first-launch instructions."
+description: "Install Tessera 0.1.0 on macOS from Terminal, with Homebrew or from a disk image."
 ---
 
-Tessera 0.1.0 is available for macOS. Choose the disk image for your Mac's processor.
+Tessera 0.1.0 is available for macOS on Apple silicon and Intel. Install it from Terminal, with Homebrew or from a disk image.
+
+## Install from Terminal
+
+```sh
+curl -fsSL https://keshwani.io/projects/tessera/install.sh | sh
+```
+
+The installer picks the build for your processor, downloads it from the GitHub release, checks it against the release's SHA-256 checksum and puts Tessera in Applications.
+
+## Install with Homebrew
+
+```sh
+brew install --cask anilkeshwani/tap/tessera
+```
+
+Upgrade later with `brew upgrade --cask tessera`.
+
+## Download a disk image
 
 | Mac | Download |
 | --- | --- |
-| Apple Silicon | [Tessera 0.1.0 for Apple Silicon](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-arm64.dmg) |
+| Apple silicon | [Tessera 0.1.0 for Apple silicon](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-arm64.dmg) |
 | Intel | [Tessera 0.1.0 for Intel](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-x64.dmg) |
 
-## Install on macOS
+Open the disk image and drag Tessera to Applications. A disk image downloaded in a browser needs one extra step before the first launch, which [[getting-started/install-macos|Install on macOS]] explains.
 
-Drag Tessera into Applications, then complete the first-launch step.
+## Verify and update
 
-1. Open the downloaded `.dmg` file.
-2. Drag Tessera to Applications.
-3. In Terminal, run the command below. Alternatively, use **Open Anyway** in **System Settings**, **Privacy & Security** after macOS blocks the first launch.
-4. Open Tessera and choose **Create new vault** or **Open folder as vault**.
+Each release publishes `SHA256SUMS.txt`. The installer and the Homebrew cask check it for you; for a disk image, compare it with the output of `shasum -a 256`.
 
-```sh
-xattr -cr /Applications/Tessera.app
-```
-
-> [!warning] First launch
-> Tessera is ad-hoc signed and is not notarized by Apple. Gatekeeper can report that the app is damaged and refuse to open it. The command removes the quarantine flag from the installed app. Use it only after downloading the release you intended to install.
-
-Updates are manual: download the next release's disk image and replace the app in Applications. Keep a backup of your vault before updating.
+Updates are manual: run the installer again, upgrade the cask or replace the app from a new disk image. Your vault is a separate folder and stays in place.
 
 ## Release history
 
