@@ -126,9 +126,13 @@ const previews = [...document.querySelectorAll(".motion-preview")].map(
       frame.querySelector(".video-status").textContent =
         "Video unavailable. Open the tour using the adjacent link.";
     }
-    video.addEventListener("error", showFallback);
+    video.addEventListener("error", () => {
+      if (video.querySelector("source[src]") || video.hasAttribute("src")) showFallback();
+    });
     for (const source of video.querySelectorAll("source")) {
       source.addEventListener("error", () => {
+        // A source that has no src yet also fires error; only a real failed load counts.
+        if (!source.hasAttribute("src")) return;
         failedSources.add(source);
         if (failedSources.size === video.querySelectorAll("source").length)
           showFallback();
