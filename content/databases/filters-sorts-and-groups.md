@@ -13,7 +13,7 @@ Filters decide which files enter a database view. Sorts order those rows, and gr
 
 ## Edit conditions
 
-Filter pills appear below the view tabs. A dashed outline marks a filter shared by all views. Other filters belong to the selected view. The raw-expression control accepts expressions such as `bags > 4 && status != "Paused"`.
+Filter pills appear below the view tabs. A dashed outline marks a filter shared by all views. Other filters belong to the selected view. The Edit as expression button in the filter editor switches to a raw expression, such as `bags > 4 && status != "Paused"`.
 
 ```yaml
 filters:

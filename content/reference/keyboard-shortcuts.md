@@ -23,7 +23,7 @@ The editor supports additional bindings and conditional `when` expressions. Cust
 
 ## Use a chord
 
-A chord has two steps. For <kbd>Cmd+K</kbd> then <kbd>D</kbd>, press and release the first combination, then press D. The status bar shows a pending chord. Escape cancels it. The second step must match the modifiers shown.
+A chord has two steps. For <kbd>Cmd+K</kbd> then <kbd>D</kbd>, press and release the first combination, then press D. The status bar shows a pending chord. <kbd>Escape</kbd> cancels it, and so does waiting five seconds without pressing the second step.
 
 ## Edit rules as text
 

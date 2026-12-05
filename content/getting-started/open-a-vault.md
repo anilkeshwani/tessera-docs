@@ -4,25 +4,30 @@ description: "Create a vault or open an existing folder of Markdown files."
 order: 2
 ---
 
-A vault is the folder Tessera uses for your notes and attachments. Opening a folder uses the files in that folder.
+A vault is the folder Tessera uses for your notes and attachments. The start screen lets you create a vault, open an existing folder or open a demo vault.
 
 1. Start Tessera.
 2. Choose Create new vault.
 3. Enter `Northlight` as the vault name and choose Create.
-4. Create your first note.
+4. In the folder dialog, pick the folder that should hold the vault and choose Create vault here. Tessera creates a `Northlight` folder inside it.
+5. Create your first note.
+
+Open demo vault creates a sample vault in `~/Documents/Tessera` without asking for a folder.
 
 ## Open a folder
 
 Choose Open folder as vault on the start screen and select your Markdown folder. Tessera lists opened vaults under Recent vaults. Select a vault there to reopen it.
 
-Run Switch vault to return to the vault picker. In the Tessera keymap, press <kbd>Cmd+O</kbd>.
+Run Switch vault to return to the start screen. In the Tessera keymap, press <kbd>Cmd+O</kbd>.
 
 ## Remove a recent entry
 
-Open a vault's context menu and choose Remove from list to remove its recent entry. This action leaves the folder on disk. Delete vault... appears for app-managed vaults and erases their contents after confirmation.
+Right-click a vault under Recent vaults and choose Remove from list, or select the x on its row. This removes the entry and leaves the folder on disk.
+
+The same menu has Delete vault..., which asks for confirmation and then moves the whole vault folder to the macOS Trash. This applies to every vault in the list, including a folder you opened with Open folder as vault.
 
 > [!warning]
-> Keep a backup before deleting a vault. Delete vault erases every note in that vault.
+> Delete vault moves every note, attachment and the `.git` folder of that vault to the Trash. Use Remove from list when you only want the entry gone.
 
 ## Related
 

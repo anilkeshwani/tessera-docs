@@ -16,12 +16,12 @@ The pane supports a nested tree or flat list and sorting by name or count. A tag
 
 ## Change tags across notes
 
-Run Tags: Rename tag..., Tags: Merge tags... or Tags: Delete tag..., or use the tag's menu. Convert to nested... moves a tag under a parent. Dragging one tag onto another offers nesting or merging.
+Run Tags: Rename tag..., Tags: Merge tags... or Tags: Delete tag..., or use the tag's menu, which offers Rename..., Merge into..., Convert to nested... and Delete from all notes.... Convert to nested... moves a tag under a parent. Dragging one tag onto another offers nesting or merging.
 
 1. Choose Rename... on `#roasting/review`.
-2. Enter `#roasting/taste`.
-3. Review the preview of affected notes and occurrences.
-4. Apply the change and inspect the results.
+2. Enter `#roasting/taste` and choose Preview.
+3. Review the affected notes and occurrences.
+4. Choose Rename tag to apply the change and inspect the results.
 
 A parent rename includes its nested tags. Changes cover inline tags and frontmatter tags while skipping code, URLs and links. The operation shows progress and a Stop button. Undo tag rename restores the changed notes as one operation.
 

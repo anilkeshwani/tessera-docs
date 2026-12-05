@@ -6,22 +6,25 @@ order: 1
 
 The macOS app opens vaults in ordinary folders on your Mac. Choose the download that matches your processor.
 
-1. Open the [[download|download page]].
-2. Choose the Apple silicon (`arm64`) or Intel (`x64`) disk image.
-3. Open the disk image and drag Tessera to Applications.
-4. Open Tessera and create a Northlight vault.
+1. Download the disk image for your Mac from the [[download|download page]] or directly from the v0.1.0 release:
+   - Apple silicon: [Tessera-0.1.0-arm64.dmg](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-arm64.dmg)
+   - Intel: [Tessera-0.1.0-x64.dmg](https://github.com/anilkeshwani/tessera/releases/download/v0.1.0/Tessera-0.1.0-x64.dmg)
+2. Open the disk image and drag Tessera to Applications.
+3. Open Tessera and create a Northlight vault.
 
 ## First launch
 
-The release is ad-hoc signed and is not notarized. macOS may block the app or report that it is damaged. After checking that you downloaded the intended app, use Open Anyway in System Settings, Privacy & Security. The release installation instructions also provide this command to clear quarantine:
+The app is ad-hoc signed and not notarized, so Gatekeeper refuses it on first launch with the message "Tessera is damaged". Remove the quarantine flag once in Terminal:
 
 ```sh
 xattr -cr /Applications/Tessera.app
 ```
 
+You can also right-click the app and choose Open, or use Open Anyway in System Settings, Privacy & Security.
+
 ## Replace the app
 
-Updates are manual. Download the replacement disk image and replace the app in Applications. Your vault is a separate folder.
+Updates are manual. Download the new disk image and replace the app in Applications. Your vault is a separate folder, so replacing the app leaves your notes in place.
 
 ## Related
 

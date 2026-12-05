@@ -27,7 +27,7 @@ Without a view name, `![[Supplier register.base]]` uses the first view. A fenced
 | `views[].order` | Displayed property IDs in order |
 | `views[].sort` | Ordered property and direction rules |
 | `views[].groupBy` | Group property and direction |
-| `views[].groupOrder` | Ordered group values, with null for empty values |
+| `views[].groupOrder` | Ordered group values, with null for empty values; groups missing from the list are hidden |
 | `views[].limit` | Row limit |
 | `views[].summaries` | Calculation per property |
 | `columnSize`, `rowHeight`, `cardSize`, `image`, `imageFit`, `markers` | View display options |

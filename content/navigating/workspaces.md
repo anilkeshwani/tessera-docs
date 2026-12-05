@@ -17,9 +17,9 @@ Run Workspaces: Load workspace layout and select the saved name. The saved arran
 
 ## Manage saved layouts
 
-Run Workspaces: Manage workspace layouts to load, rename or delete a saved arrangement. Save current layout stores the arrangement you have open. Saving with an existing name asks before replacing it.
+Run Workspaces: Manage workspace layouts to load, rename or delete a saved arrangement. Save current layout in that dialog stores the arrangement you have open. Saving with an existing name asks before replacing it. Deleting asks for confirmation.
 
-Keep device-specific workspace files out of shared layout synchronization when devices need different arrangements. Built-in Sync excludes the live workspace files.
+Tessera stores saved layouts in `.tessera/workspaces.json` and the live layout in `.tessera/workspace.json`. Built-in Sync skips every `.tessera/workspace*.json` file, so each device keeps its own saved layouts.
 
 ## Related
 

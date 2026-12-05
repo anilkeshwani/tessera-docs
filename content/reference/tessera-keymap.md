@@ -29,10 +29,10 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 
 | Command | macOS | Windows | Linux | When |
 | --- | --- | --- | --- | --- |
-| Navigate back (`app:go-back`) | <kbd>Ctrl+-</kbd> | <kbd>Option+Left</kbd> | <kbd>Ctrl+Option+-</kbd> |  |
-| Navigate forward (`app:go-forward`) | <kbd>Ctrl+Shift+-</kbd> | <kbd>Option+Right</kbd> | <kbd>Ctrl+Shift+-</kbd> |  |
+| Navigate back (`app:go-back`) | <kbd>Ctrl+-</kbd> | <kbd>Alt+Left</kbd> | <kbd>Ctrl+Alt+-</kbd> |  |
+| Navigate forward (`app:go-forward`) | <kbd>Ctrl+Shift+-</kbd> | <kbd>Alt+Right</kbd> | <kbd>Ctrl+Shift+-</kbd> |  |
 | Follow link under cursor (`editor:follow-link`) | <kbd>F12</kbd> | <kbd>F12</kbd> | <kbd>F12</kbd> | `editorTextFocus` |
-| Open link under cursor in new tab (`editor:follow-link-new-tab`) | <kbd>Option+Cmd+Enter</kbd> | <kbd>Ctrl+Option+Enter</kbd> | <kbd>Ctrl+Option+Enter</kbd> | `editorTextFocus` |
+| Open link under cursor in new tab (`editor:follow-link-new-tab`) | <kbd>Option+Cmd+Enter</kbd> | <kbd>Ctrl+Alt+Enter</kbd> | <kbd>Ctrl+Alt+Enter</kbd> | `editorTextFocus` |
 | Open link under cursor to the right (`editor:follow-link-split`) | <kbd>Cmd+K</kbd> then <kbd>F12</kbd> | <kbd>Ctrl+K</kbd> then <kbd>F12</kbd> | <kbd>Ctrl+K</kbd> then <kbd>F12</kbd> | `editorTextFocus` |
 | Go to heading (`editor:go-to-heading`) | <kbd>Shift+Cmd+O</kbd> | <kbd>Ctrl+Shift+O</kbd> | <kbd>Ctrl+Shift+O</kbd> | `activeViewType == 'markdown'` |
 | Go to line (`editor:go-to-line`) | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> | `activeViewType == 'markdown'` |
@@ -81,7 +81,7 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | --- | --- | --- | --- | --- |
 | Toggle left sidebar (`app:toggle-left-sidebar`) | <kbd>Cmd+B</kbd> | <kbd>Ctrl+B</kbd> | <kbd>Ctrl+B</kbd> | `!editorTextFocus` |
 | Toggle left sidebar (`app:toggle-left-sidebar`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+B</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+B</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+B</kbd> |  |
-| Toggle right sidebar (`app:toggle-right-sidebar`) | <kbd>Option+Cmd+B</kbd> | <kbd>Ctrl+Option+B</kbd> | <kbd>Ctrl+Option+B</kbd> |  |
+| Toggle right sidebar (`app:toggle-right-sidebar`) | <kbd>Option+Cmd+B</kbd> | <kbd>Ctrl+Alt+B</kbd> | <kbd>Ctrl+Alt+B</kbd> |  |
 | Backlinks: show backlinks pane (`backlinks:open`) | <kbd>Shift+Cmd+B</kbd> | <kbd>Ctrl+Shift+B</kbd> | <kbd>Ctrl+Shift+B</kbd> |  |
 | Bookmarks: show bookmarks pane (`bookmarks:show`) | Unbound | Unbound | Unbound |  |
 | Footnotes view: show footnotes (`footnotes:open`) | Unbound | Unbound | Unbound |  |
@@ -150,17 +150,17 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 
 | Command | macOS | Windows | Linux | When |
 | --- | --- | --- | --- | --- |
-| Add cursor above (`editor:add-cursor-above`) | <kbd>Option+Cmd+Up</kbd> | <kbd>Ctrl+Option+Up</kbd> | <kbd>Shift+Option+Up</kbd> | `editorTextFocus` |
-| Add cursor below (`editor:add-cursor-below`) | <kbd>Option+Cmd+Down</kbd> | <kbd>Ctrl+Option+Down</kbd> | <kbd>Shift+Option+Down</kbd> | `editorTextFocus` |
-| Add cursor at end of each selected line (`editor:add-cursors-line-ends`) | <kbd>Shift+Option+I</kbd> | <kbd>Shift+Option+I</kbd> | <kbd>Shift+Option+I</kbd> | `editorTextFocus &amp;&amp; editorHasSelection` |
+| Add cursor above (`editor:add-cursor-above`) | <kbd>Option+Cmd+Up</kbd> | <kbd>Ctrl+Alt+Up</kbd> | <kbd>Shift+Alt+Up</kbd> | `editorTextFocus` |
+| Add cursor below (`editor:add-cursor-below`) | <kbd>Option+Cmd+Down</kbd> | <kbd>Ctrl+Alt+Down</kbd> | <kbd>Shift+Alt+Down</kbd> | `editorTextFocus` |
+| Add cursor at end of each selected line (`editor:add-cursors-line-ends`) | <kbd>Option+Shift+I</kbd> | <kbd>Shift+Alt+I</kbd> | <kbd>Shift+Alt+I</kbd> | `editorTextFocus && editorHasSelection` |
 | Add file property (`editor:add-property`) | <kbd>Cmd+;</kbd> | <kbd>Ctrl+;</kbd> | <kbd>Ctrl+;</kbd> | `activeViewType == 'markdown'` |
 | Copy note as HTML (`editor:copy-html`) | Unbound | Unbound | Unbound |  |
-| Copy line up (`editor:copy-line-up`) | <kbd>Shift+Option+Up</kbd> | <kbd>Shift+Option+Up</kbd> | <kbd>Ctrl+Shift+Option+Up</kbd> | `editorTextFocus` |
+| Copy line up (`editor:copy-line-up`) | <kbd>Option+Shift+Up</kbd> | <kbd>Shift+Alt+Up</kbd> | <kbd>Ctrl+Shift+Alt+Up</kbd> | `editorTextFocus` |
 | Cycle heading level (`editor:cycle-heading`) | Unbound | Unbound | Unbound |  |
 | Delete line (`editor:delete-line`) | <kbd>Shift+Cmd+K</kbd> | <kbd>Ctrl+Shift+K</kbd> | <kbd>Ctrl+Shift+K</kbd> | `editorTextFocus` |
-| Copy line down (`editor:duplicate-line`) | <kbd>Shift+Option+Down</kbd> | <kbd>Shift+Option+Down</kbd> | <kbd>Ctrl+Shift+Option+Down</kbd> | `editorTextFocus` |
+| Copy line down (`editor:duplicate-line`) | <kbd>Option+Shift+Down</kbd> | <kbd>Shift+Alt+Down</kbd> | <kbd>Ctrl+Shift+Alt+Down</kbd> | `editorTextFocus` |
 | Edit embed at cursor (`editor:edit-embed`) | Unbound | Unbound | Unbound |  |
-| Expand selection (`editor:expand-selection`) | <kbd>Ctrl+Shift+Cmd+Right</kbd> | <kbd>Shift+Option+Right</kbd> | <kbd>Shift+Option+Right</kbd> | `editorTextFocus` |
+| Expand selection (`editor:expand-selection`) | <kbd>Ctrl+Shift+Cmd+Right</kbd> | <kbd>Shift+Alt+Right</kbd> | <kbd>Shift+Alt+Right</kbd> | `editorTextFocus` |
 | Export to PDF (`editor:export-pdf`) | Unbound | Unbound | Unbound |  |
 | Fold at cursor (`editor:fold`) | <kbd>Option+Cmd+[</kbd> | <kbd>Ctrl+Shift+[</kbd> | <kbd>Ctrl+Shift+[</kbd> | `editorTextFocus` |
 | Fold all headings and lists (`editor:fold-all`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+0</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+0</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+0</kbd> | `editorTextFocus` |
@@ -171,32 +171,32 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Insert horizontal rule (`editor:insert-hr`) | Unbound | Unbound | Unbound |  |
 | Insert line above (`editor:insert-line-above`) | <kbd>Shift+Cmd+Enter</kbd> | <kbd>Ctrl+Shift+Enter</kbd> | <kbd>Ctrl+Shift+Enter</kbd> | `editorTextFocus` |
 | Insert line below (`editor:insert-line-below`) | <kbd>Cmd+Enter</kbd> | <kbd>Ctrl+Enter</kbd> | <kbd>Ctrl+Enter</kbd> | `editorTextFocus` |
-| Insert Markdown link (`editor:insert-link`) | <kbd>Option+Cmd+K</kbd> | <kbd>Ctrl+Option+K</kbd> | <kbd>Ctrl+Option+K</kbd> | `editorTextFocus` |
+| Insert Markdown link (`editor:insert-link`) | <kbd>Option+Cmd+K</kbd> | <kbd>Ctrl+Alt+K</kbd> | <kbd>Ctrl+Alt+K</kbd> | `editorTextFocus` |
 | Insert table (`editor:insert-table`) | Unbound | Unbound | Unbound |  |
-| Insert internal link (`editor:insert-wikilink`) | <kbd>Option+Cmd+L</kbd> | <kbd>Ctrl+Option+L</kbd> | <kbd>Ctrl+Option+L</kbd> | `editorTextFocus` |
+| Insert internal link (`editor:insert-wikilink`) | <kbd>Option+Cmd+L</kbd> | <kbd>Ctrl+Alt+L</kbd> | <kbd>Ctrl+Alt+L</kbd> | `editorTextFocus` |
 | Jump to matching bracket (`editor:jump-to-bracket`) | <kbd>Shift+Cmd+&#92;</kbd> | <kbd>Ctrl+Shift+&#92;</kbd> | <kbd>Ctrl+Shift+&#92;</kbd> | `editorTextFocus` |
-| Move line down (`editor:move-line-down`) | <kbd>Option+Down</kbd> | <kbd>Option+Down</kbd> | <kbd>Option+Down</kbd> | `editorTextFocus` |
-| Move line up (`editor:move-line-up`) | <kbd>Option+Up</kbd> | <kbd>Option+Up</kbd> | <kbd>Option+Up</kbd> | `editorTextFocus` |
+| Move line down (`editor:move-line-down`) | <kbd>Option+Down</kbd> | <kbd>Alt+Down</kbd> | <kbd>Alt+Down</kbd> | `editorTextFocus` |
+| Move line up (`editor:move-line-up`) | <kbd>Option+Up</kbd> | <kbd>Alt+Up</kbd> | <kbd>Alt+Up</kbd> | `editorTextFocus` |
 | Open embedded note (`editor:open-embed`) | Unbound | Unbound | Unbound |  |
 | Unindent list (`editor:outdent`) | <kbd>Cmd+[</kbd> | <kbd>Ctrl+[</kbd> | <kbd>Ctrl+[</kbd> | `editorTextFocus` |
-| Paste without formatting (`editor:paste-plain`) | <kbd>Shift+Option+Cmd+V</kbd> | <kbd>Ctrl+Shift+Option+V</kbd> | <kbd>Ctrl+Shift+Option+V</kbd> | `editorTextFocus` |
+| Paste without formatting (`editor:paste-plain`) | <kbd>Option+Shift+Cmd+V</kbd> | <kbd>Ctrl+Shift+Alt+V</kbd> | <kbd>Ctrl+Shift+Alt+V</kbd> | `editorTextFocus` |
 | Select all occurrences of selection (`editor:select-all-occurrences`) | <kbd>Shift+Cmd+L</kbd> | <kbd>Ctrl+Shift+L</kbd> | <kbd>Ctrl+Shift+L</kbd> | `editorTextFocus` |
 | Select all occurrences of current word (`editor:select-all-occurrences-word`) | <kbd>Cmd+F2</kbd> | <kbd>Ctrl+F2</kbd> | <kbd>Ctrl+F2</kbd> | `editorTextFocus` |
 | Select current line (`editor:select-line`) | <kbd>Cmd+L</kbd> | <kbd>Ctrl+L</kbd> | <kbd>Ctrl+L</kbd> | `editorTextFocus` |
 | Add selection to next match (`editor:select-next-occurrence`) | <kbd>Cmd+D</kbd> | <kbd>Ctrl+D</kbd> | <kbd>Ctrl+D</kbd> | `editorTextFocus` |
-| Set heading 1 (`editor:set-heading-1`) | <kbd>Option+Cmd+1</kbd> | <kbd>Ctrl+Option+1</kbd> | <kbd>Ctrl+Option+1</kbd> | `editorTextFocus` |
-| Set heading 2 (`editor:set-heading-2`) | <kbd>Option+Cmd+2</kbd> | <kbd>Ctrl+Option+2</kbd> | <kbd>Ctrl+Option+2</kbd> | `editorTextFocus` |
-| Set heading 3 (`editor:set-heading-3`) | <kbd>Option+Cmd+3</kbd> | <kbd>Ctrl+Option+3</kbd> | <kbd>Ctrl+Option+3</kbd> | `editorTextFocus` |
-| Set heading 4 (`editor:set-heading-4`) | <kbd>Option+Cmd+4</kbd> | <kbd>Ctrl+Option+4</kbd> | <kbd>Ctrl+Option+4</kbd> | `editorTextFocus` |
-| Set heading 5 (`editor:set-heading-5`) | <kbd>Option+Cmd+5</kbd> | <kbd>Ctrl+Option+5</kbd> | <kbd>Ctrl+Option+5</kbd> | `editorTextFocus` |
-| Set heading 6 (`editor:set-heading-6`) | <kbd>Option+Cmd+6</kbd> | <kbd>Ctrl+Option+6</kbd> | <kbd>Ctrl+Option+6</kbd> | `editorTextFocus` |
+| Set heading 1 (`editor:set-heading-1`) | <kbd>Option+Cmd+1</kbd> | <kbd>Ctrl+Alt+1</kbd> | <kbd>Ctrl+Alt+1</kbd> | `editorTextFocus` |
+| Set heading 2 (`editor:set-heading-2`) | <kbd>Option+Cmd+2</kbd> | <kbd>Ctrl+Alt+2</kbd> | <kbd>Ctrl+Alt+2</kbd> | `editorTextFocus` |
+| Set heading 3 (`editor:set-heading-3`) | <kbd>Option+Cmd+3</kbd> | <kbd>Ctrl+Alt+3</kbd> | <kbd>Ctrl+Alt+3</kbd> | `editorTextFocus` |
+| Set heading 4 (`editor:set-heading-4`) | <kbd>Option+Cmd+4</kbd> | <kbd>Ctrl+Alt+4</kbd> | <kbd>Ctrl+Alt+4</kbd> | `editorTextFocus` |
+| Set heading 5 (`editor:set-heading-5`) | <kbd>Option+Cmd+5</kbd> | <kbd>Ctrl+Alt+5</kbd> | <kbd>Ctrl+Alt+5</kbd> | `editorTextFocus` |
+| Set heading 6 (`editor:set-heading-6`) | <kbd>Option+Cmd+6</kbd> | <kbd>Ctrl+Alt+6</kbd> | <kbd>Ctrl+Alt+6</kbd> | `editorTextFocus` |
 | Switch to live preview (`editor:set-mode-live`) | Unbound | Unbound | Unbound |  |
-| Remove heading (`editor:set-paragraph`) | <kbd>Option+Cmd+0</kbd> | <kbd>Ctrl+Option+0</kbd> | <kbd>Ctrl+Option+0</kbd> | `editorTextFocus` |
+| Remove heading (`editor:set-paragraph`) | <kbd>Option+Cmd+0</kbd> | <kbd>Ctrl+Alt+0</kbd> | <kbd>Ctrl+Alt+0</kbd> | `editorTextFocus` |
 | Toggle blockquote (`editor:toggle-blockquote`) | <kbd>Shift+Cmd+.</kbd> | <kbd>Ctrl+Shift+.</kbd> | <kbd>Ctrl+Shift+.</kbd> | `editorTextFocus` |
 | Toggle bold (`editor:toggle-bold`) | <kbd>Cmd+B</kbd> | <kbd>Ctrl+B</kbd> | <kbd>Ctrl+B</kbd> | `editorTextFocus` |
 | Toggle bullet list (`editor:toggle-bullet-list`) | <kbd>Shift+Cmd+8</kbd> | <kbd>Ctrl+Shift+8</kbd> | <kbd>Ctrl+Shift+8</kbd> | `editorTextFocus` |
 | Toggle checklist (`editor:toggle-checklist`) | <kbd>Shift+Cmd+9</kbd> | <kbd>Ctrl+Shift+9</kbd> | <kbd>Ctrl+Shift+9</kbd> | `editorTextFocus` |
-| Toggle checkbox status (`editor:toggle-checklist-status`) | <kbd>Option+Cmd+X</kbd> | <kbd>Ctrl+Option+X</kbd> | <kbd>Ctrl+Option+X</kbd> | `editorTextFocus` |
+| Toggle checkbox status (`editor:toggle-checklist-status`) | <kbd>Option+Cmd+X</kbd> | <kbd>Ctrl+Alt+X</kbd> | <kbd>Ctrl+Alt+X</kbd> | `editorTextFocus` |
 | Toggle inline code (`editor:toggle-code`) | <kbd>Cmd+E</kbd> | <kbd>Ctrl+E</kbd> | <kbd>Ctrl+E</kbd> | `editorTextFocus` |
 | Toggle comment (`editor:toggle-comment`) | <kbd>Cmd+/</kbd> | <kbd>Ctrl+/</kbd> | <kbd>Ctrl+/</kbd> | `editorTextFocus` |
 | Toggle fold at cursor (`editor:toggle-fold`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+L</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+L</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+L</kbd> | `editorTextFocus` |
@@ -219,11 +219,11 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Search current file (`editor:find`) | <kbd>Cmd+F</kbd> | <kbd>Ctrl+F</kbd> | <kbd>Ctrl+F</kbd> |  |
 | Find next (`editor:find-next`) | <kbd>Cmd+G</kbd> | <kbd>F3</kbd> | <kbd>F3</kbd> | `editorFocus \|\| activeViewType == 'markdown'` |
 | Find previous (`editor:find-previous`) | <kbd>Shift+Cmd+G</kbd> | <kbd>Shift+F3</kbd> | <kbd>Shift+F3</kbd> | `editorFocus \|\| activeViewType == 'markdown'` |
-| Find: select all matches (`editor:find-select-all`) | <kbd>Option+Enter</kbd> | <kbd>Option+Enter</kbd> | <kbd>Option+Enter</kbd> | `searchPanelFocus` |
-| Find: toggle match case (`editor:find-toggle-case`) | <kbd>Option+Cmd+C</kbd> | <kbd>Option+C</kbd> | <kbd>Option+C</kbd> | `searchPanelFocus` |
-| Find: toggle regular expression (`editor:find-toggle-regex`) | <kbd>Option+Cmd+R</kbd> | <kbd>Option+R</kbd> | <kbd>Option+R</kbd> | `searchPanelFocus` |
-| Find: toggle whole word (`editor:find-toggle-word`) | <kbd>Option+Cmd+W</kbd> | <kbd>Option+W</kbd> | <kbd>Option+W</kbd> | `searchPanelFocus` |
-| Search and replace in current file (`editor:replace`) | <kbd>Option+Cmd+F</kbd> | <kbd>Ctrl+Option+F</kbd><br /><kbd>Ctrl+H</kbd> | <kbd>Ctrl+Option+F</kbd><br /><kbd>Ctrl+H</kbd> |  |
+| Find: select all matches (`editor:find-select-all`) | <kbd>Option+Enter</kbd> | <kbd>Alt+Enter</kbd> | <kbd>Alt+Enter</kbd> | `searchPanelFocus` |
+| Find: toggle match case (`editor:find-toggle-case`) | <kbd>Option+Cmd+C</kbd> | <kbd>Alt+C</kbd> | <kbd>Alt+C</kbd> | `searchPanelFocus` |
+| Find: toggle regular expression (`editor:find-toggle-regex`) | <kbd>Option+Cmd+R</kbd> | <kbd>Alt+R</kbd> | <kbd>Alt+R</kbd> | `searchPanelFocus` |
+| Find: toggle whole word (`editor:find-toggle-word`) | <kbd>Option+Cmd+W</kbd> | <kbd>Alt+W</kbd> | <kbd>Alt+W</kbd> | `searchPanelFocus` |
+| Search and replace in current file (`editor:replace`) | <kbd>Option+Cmd+F</kbd> | <kbd>Ctrl+Alt+F</kbd><br /><kbd>Ctrl+H</kbd> | <kbd>Ctrl+Alt+F</kbd><br /><kbd>Ctrl+H</kbd> |  |
 | Search: search in all files (`global-search:open`) | <kbd>Shift+Cmd+F</kbd> | <kbd>Ctrl+Shift+F</kbd> | <kbd>Ctrl+Shift+F</kbd> |  |
 
 ## Git
@@ -311,7 +311,7 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Close current tab (`workspace:close`) | <kbd>Cmd+W</kbd> | <kbd>Ctrl+W</kbd> | <kbd>Ctrl+W</kbd> |  |
 | Close all tabs (`workspace:close-all`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+W</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+W</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+W</kbd> |  |
 | Close tab group (`workspace:close-group`) | <kbd>Cmd+K</kbd> then <kbd>W</kbd> | <kbd>Ctrl+K</kbd> then <kbd>W</kbd> | <kbd>Ctrl+K</kbd> then <kbd>W</kbd> |  |
-| Close all other tabs (`workspace:close-others`) | <kbd>Option+Cmd+T</kbd> | <kbd>Ctrl+Option+T</kbd> | <kbd>Ctrl+Option+T</kbd> |  |
+| Close all other tabs (`workspace:close-others`) | <kbd>Option+Cmd+T</kbd> | <kbd>Ctrl+Alt+T</kbd> | <kbd>Ctrl+Alt+T</kbd> |  |
 | Focus on tab group below (`workspace:focus-down`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+Down</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+Down</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+Down</kbd> |  |
 | Focus tab group 1 (`workspace:focus-group-1`) | <kbd>Cmd+1</kbd> | <kbd>Ctrl+1</kbd> | <kbd>Ctrl+1</kbd> |  |
 | Focus tab group 2 (`workspace:focus-group-2`) | <kbd>Cmd+2</kbd> | <kbd>Ctrl+2</kbd> | <kbd>Ctrl+2</kbd> |  |
@@ -319,17 +319,17 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Focus on tab group to the left (`workspace:focus-left`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+Left</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+Left</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+Left</kbd> |  |
 | Focus on tab group to the right (`workspace:focus-right`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+Right</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+Right</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+Right</kbd> |  |
 | Focus on tab group above (`workspace:focus-up`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+Up</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+Up</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+Up</kbd> |  |
-| Go to last tab (`workspace:goto-last-tab`) | <kbd>Ctrl+9</kbd> | <kbd>Option+9</kbd> | <kbd>Option+9</kbd> |  |
-| Go to tab #1 (`workspace:goto-tab-1`) | <kbd>Ctrl+1</kbd> | <kbd>Option+1</kbd> | <kbd>Option+1</kbd> |  |
-| Go to tab #2 (`workspace:goto-tab-2`) | <kbd>Ctrl+2</kbd> | <kbd>Option+2</kbd> | <kbd>Option+2</kbd> |  |
-| Go to tab #3 (`workspace:goto-tab-3`) | <kbd>Ctrl+3</kbd> | <kbd>Option+3</kbd> | <kbd>Option+3</kbd> |  |
-| Go to tab #4 (`workspace:goto-tab-4`) | <kbd>Ctrl+4</kbd> | <kbd>Option+4</kbd> | <kbd>Option+4</kbd> |  |
-| Go to tab #5 (`workspace:goto-tab-5`) | <kbd>Ctrl+5</kbd> | <kbd>Option+5</kbd> | <kbd>Option+5</kbd> |  |
-| Go to tab #6 (`workspace:goto-tab-6`) | <kbd>Ctrl+6</kbd> | <kbd>Option+6</kbd> | <kbd>Option+6</kbd> |  |
-| Go to tab #7 (`workspace:goto-tab-7`) | <kbd>Ctrl+7</kbd> | <kbd>Option+7</kbd> | <kbd>Option+7</kbd> |  |
-| Go to tab #8 (`workspace:goto-tab-8`) | <kbd>Ctrl+8</kbd> | <kbd>Option+8</kbd> | <kbd>Option+8</kbd> |  |
-| Move tab into next group (`workspace:move-tab-next-group`) | <kbd>Ctrl+Cmd+Right</kbd> | <kbd>Ctrl+Option+Right</kbd> | <kbd>Ctrl+Option+Right</kbd> |  |
-| Move tab into previous group (`workspace:move-tab-previous-group`) | <kbd>Ctrl+Cmd+Left</kbd> | <kbd>Ctrl+Option+Left</kbd> | <kbd>Ctrl+Option+Left</kbd> |  |
+| Go to last tab (`workspace:goto-last-tab`) | <kbd>Ctrl+9</kbd> | <kbd>Alt+9</kbd> | <kbd>Alt+9</kbd> |  |
+| Go to tab #1 (`workspace:goto-tab-1`) | <kbd>Ctrl+1</kbd> | <kbd>Alt+1</kbd> | <kbd>Alt+1</kbd> |  |
+| Go to tab #2 (`workspace:goto-tab-2`) | <kbd>Ctrl+2</kbd> | <kbd>Alt+2</kbd> | <kbd>Alt+2</kbd> |  |
+| Go to tab #3 (`workspace:goto-tab-3`) | <kbd>Ctrl+3</kbd> | <kbd>Alt+3</kbd> | <kbd>Alt+3</kbd> |  |
+| Go to tab #4 (`workspace:goto-tab-4`) | <kbd>Ctrl+4</kbd> | <kbd>Alt+4</kbd> | <kbd>Alt+4</kbd> |  |
+| Go to tab #5 (`workspace:goto-tab-5`) | <kbd>Ctrl+5</kbd> | <kbd>Alt+5</kbd> | <kbd>Alt+5</kbd> |  |
+| Go to tab #6 (`workspace:goto-tab-6`) | <kbd>Ctrl+6</kbd> | <kbd>Alt+6</kbd> | <kbd>Alt+6</kbd> |  |
+| Go to tab #7 (`workspace:goto-tab-7`) | <kbd>Ctrl+7</kbd> | <kbd>Alt+7</kbd> | <kbd>Alt+7</kbd> |  |
+| Go to tab #8 (`workspace:goto-tab-8`) | <kbd>Ctrl+8</kbd> | <kbd>Alt+8</kbd> | <kbd>Alt+8</kbd> |  |
+| Move tab into next group (`workspace:move-tab-next-group`) | <kbd>Ctrl+Cmd+Right</kbd> | <kbd>Ctrl+Alt+Right</kbd> | <kbd>Ctrl+Alt+Right</kbd> |  |
+| Move tab into previous group (`workspace:move-tab-previous-group`) | <kbd>Ctrl+Cmd+Left</kbd> | <kbd>Ctrl+Alt+Left</kbd> | <kbd>Ctrl+Alt+Left</kbd> |  |
 | New tab (`workspace:new-tab`) | <kbd>Cmd+T</kbd> | <kbd>Ctrl+T</kbd> | <kbd>Ctrl+T</kbd> |  |
 | Go to next tab (`workspace:next-tab`) | <kbd>Ctrl+Tab</kbd><br /><kbd>Option+Cmd+Right</kbd> | <kbd>Ctrl+Tab</kbd><br /><kbd>Ctrl+PageDown</kbd> | <kbd>Ctrl+Tab</kbd><br /><kbd>Ctrl+PageDown</kbd> |  |
 | Go to previous tab (`workspace:previous-tab`) | <kbd>Ctrl+Shift+Tab</kbd><br /><kbd>Option+Cmd+Left</kbd> | <kbd>Ctrl+Shift+Tab</kbd><br /><kbd>Ctrl+PageUp</kbd> | <kbd>Ctrl+Shift+Tab</kbd><br /><kbd>Ctrl+PageUp</kbd> |  |

@@ -8,7 +8,7 @@ Editing a database cell changes the corresponding note's frontmatter. Formula co
 
 1. Open the Table view in `Supplier register.base`.
 2. Click a supplier's `bags` cell.
-3. Double-click, press <kbd>Enter</kbd> or type to begin editing.
+3. Double-click, press <kbd>Enter</kbd> or start typing to begin editing. Typing does not start an edit in checkbox and date cells.
 4. Enter a number and press <kbd>Enter</kbd> to save and move down.
 
 ## Choose an editor
@@ -41,7 +41,7 @@ Select and URL are per-view display choices for stored text. Property type chang
 
 ## Edit several notes
 
-Select rows with their checkboxes. The bottom bar edits one property on the selected notes or deletes those notes. Check the selected row count before applying a bulk change.
+Select rows with their checkboxes. The bottom bar edits one property on the selected notes or deletes those notes. Deleting several notes asks for confirmation first. Check the selected row count before applying a bulk change.
 
 Click a page name to open it in side peek. <kbd>Cmd</kbd>-click opens a separate tab.
 

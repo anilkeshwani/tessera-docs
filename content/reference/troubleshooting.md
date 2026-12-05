@@ -8,7 +8,7 @@ Start with the affected file or feature and check the corresponding setting. Kee
 
 | Problem | Check or action |
 | --- | --- |
-| macOS refuses to open the app | Follow the first-launch steps on Install on macOS; the release is not notarized |
+| macOS refuses to open the app or reports that it is damaged | Follow the first-launch steps on [[getting-started/install-macos\|Install on macOS]]; the release is ad-hoc signed and not notarized |
 | A command is missing | Select the relevant view or note, enable its feature in Feature toggles and reopen the vault |
 | A shortcut runs another command | Check the selected keymap and the shortcut editor's Conflicts filter |
 | Keyboard rules show an error | Open keyboard shortcuts (JSON) and fix the reported parse or rule error; the last valid rules remain active after a parse failure |
@@ -23,7 +23,6 @@ Start with the affected file or feature and check the corresponding setting. Kee
 | Sync fails after a redirect | Use the final HTTPS repository address; check token access and expiration |
 | Browser Sync is unavailable | Configure an HTTPS CORS proxy that you control |
 | Another app's mobile edits do not appear | Return Tessera to the foreground so it can rescan |
-| A rendered note embed is stale | Reopen the containing note; embeds of closed source notes may not refresh after disk changes |
 
 ## Recover a Northlight recipe
 
@@ -45,4 +44,4 @@ Closing a tab leaves the file in the vault. Removing a recent vault entry leaves
 - [[reference/file-recovery|File recovery]]
 - [[reference/keyboard-shortcuts|Keyboard shortcuts]]
 - [[git-and-sync/conflicts|Conflicts]]
-- [[getting-started/install-macos|Install macos]]
+- [[getting-started/install-macos|Install on macOS]]

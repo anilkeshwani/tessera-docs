@@ -7,9 +7,9 @@ order: 3
 CSS snippets add rules after the theme. Enabled snippets are plain `.css` files in the vault.
 
 1. Run CSS snippets: new snippet.
-2. Name it `northlight-reading`.
+2. Enter `northlight-reading` as the name and choose Create.
 3. Open `.tessera/snippets/northlight-reading.css` in a text editor.
-4. Add the CSS below.
+4. Replace the commented template with the CSS below.
 5. Return focus to Tessera or run CSS snippets: reload snippets.
 
 ```css
@@ -18,7 +18,7 @@ CSS snippets add rules after the theme. Enabled snippets are plain `.css` files 
 }
 ```
 
-The creation command enables the snippet. Settings, CSS snippets lets you toggle installed snippets.
+The creation command enables the snippet. Settings, CSS snippets lists installed snippets with a switch for each and has New snippet, Reload snippets and (on desktop) Open snippets folder buttons.
 
 ## Apply a class to a note
 

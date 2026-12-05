@@ -8,9 +8,9 @@ The workspace puts open notes in tabs between two sidebars. Select a tab to make
 
 | Part | Purpose |
 | --- | --- |
-| Ribbon | Column of action icons at the far left, including Create new note and Open quick switcher |
-| Left sidebar | Holds File explorer, Search, Bookmarks and Source control when enabled |
-| Right sidebar | Holds panes such as Backlinks, Outgoing links, Outline and File properties |
+| Ribbon | Column of action icons at the far left, including Create new note, Open quick switcher and Open command palette |
+| Left sidebar | Holds Files (the file explorer), Search, Bookmarks and, in the macOS app, Source control |
+| Right sidebar | Holds panes such as Backlinks, Outgoing links, Tags, Outline and File properties |
 | Tab group | Holds tabs and the active view; splits create additional groups |
 | Tab title bar | Header with the title and navigation above a tab's content |
 | Status bar | Shows word count, indexing progress and feature status along the bottom |

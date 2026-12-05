@@ -14,17 +14,18 @@ The quick switcher finds files by name or alias and can create a missing note. T
 
 | Keys on macOS | Result |
 | --- | --- |
-| <kbd>Enter</kbd> | Open the selected result; create a selected missing target |
+| <kbd>Enter</kbd> | Open the selected result; create the selected missing note |
 | <kbd>Cmd+Enter</kbd> | Open in a new tab |
 | <kbd>Cmd+Option+Enter</kbd> | Open a result in a split to the right |
 | <kbd>Shift+Enter</kbd> | Create the exact entered name |
+| <kbd>Cmd+Shift+Enter</kbd> | Create the exact entered name in a new tab |
 | <kbd>Escape</kbd> | Dismiss |
 
-A query with a folder path can create a note there. Empty input lists recent files. Names and aliases match without regard to case or accents, with fuzzy matching. Excluded files rank lower.
+A query with a folder path, such as `Recipes/Espresso`, creates the note in that folder. Empty input lists recent files first, then other notes by modified time. Names and aliases match with fuzzy matching, without regard to case or accents. A query with a slash also matches folder paths. Links to notes that do not exist yet appear as Not created yet, and selecting one creates the note. Files of other types appear with an extension badge and rank lower, as do files under Excluded files in settings.
 
 ## Revisit a note at random
 
-Random note: Open random note opens a Markdown note selected from the vault. Use this command to revisit an entry in Northlight's reading list without choosing its name.
+The command Random note: Open random note opens a randomly chosen Markdown note, never the active one and never a note under Excluded files. Use it to revisit an entry in Northlight's reading list without choosing its name.
 
 ## Related
 

@@ -4,7 +4,7 @@ description: "Create a database file or insert an embedded database block."
 order: 2
 ---
 
-Databases: Create new database creates a `.base` file beside the active file. With no active file, it uses the configured folder for new notes.
+Databases: Create new database creates `Untitled database.base` beside the active file and opens it. With no active file, it uses the configured folder for new notes.
 
 1. Create supplier notes with `status` and `bags` properties.
 2. Run Databases: Create new database.
@@ -14,7 +14,7 @@ Databases: Create new database creates a `.base` file beside the active file. Wi
 
 ## Create a database in a note
 
-Open a note in an editing mode and run Databases: Insert database into note. Tessera inserts a `base` code block. The inserted example filters on a sample tag; replace that filter with your intended condition.
+Open a note in an editing mode and run Databases: Insert database into note. Tessera inserts a `base` code block at the cursor. The inserted block filters on `file.hasTag("tag")`; replace that filter with your own condition, as in this supplier example.
 
 ````markdown
 ```base
@@ -31,7 +31,7 @@ views:
 
 ## Add a note from a view
 
-The New button creates a note. Tessera uses values implied by the view's filters, such as a folder or tag. If the note still fails the view's conditions, it opens in side peek with a notice. Review the filter when a created note does not appear.
+The New button creates a note and opens it in side peek. Tessera fills in values implied by the view's filters, such as a folder or tag. If the note still does not match the view's filters, the side peek shows a notice and the note does not appear in the view.
 
 ## Related
 

@@ -14,21 +14,23 @@ Sync keeps both file versions when its text merge cannot combine overlapping cha
 4. Delete the conflict copy after checking the result.
 5. Run Sync: Sync now.
 
-Sync leaves this device's text at the original path and writes the other version beside it. It does not insert conflict markers into a note. Concurrent binary edits also keep both files. If one side deletes a file while the other edits it, the edit survives.
+Sync leaves this device's text at the original path and writes the other version beside it. The copy's name gives the device that wrote the other version and the time of the merge. It does not insert conflict markers into a note. Concurrent binary edits also keep both files. If one side deletes a file while the other edits it, the edit survives.
 
 ## Finish a native Git operation
 
-Native Git shows unresolved files under Merge changes. Resolve the file contents, stage the files and choose Continue. Abort ends the active operation after confirmation. A native Git conflict can contain ordinary Git conflict markers; the Sync copy behavior belongs to the separate Sync engine.
+Native Git shows unresolved files under Merge changes, and a banner names the merge, rebase, cherry-pick or revert in progress. Edit each file to resolve its Git conflict markers, choose Mark as resolved, then choose Continue. Continue stays disabled while any file remains under Merge changes.
+
+Abort asks for confirmation, then discards the changes made while resolving and returns the branch to where it was.
 
 ## Handle external edits
 
-Tessera attempts a three-way merge when an external edit reaches an open note. Keep a backup when several tools can edit the same file.
+When another program changes a note that has unsaved edits in Tessera, Tessera merges the two versions line by line. If the edits overlap, your text stays in the editor and the version on disk is saved beside the note as a copy such as `Recipes/House blend (conflict 2026-12-05 1405).md`.
 
-If you keep typing while Sync applies an incoming edit, the editor can save its text over the merged file. The merged version remains in repository history. Use Sync: Show history of the current note to inspect and restore it.
+Sync saves open editors before it writes files. If you keep typing in a note while Sync writes an incoming change to that note, the editor saves your text over the merged file and the incoming edit disappears from the note. The merged version remains in repository history; use Sync: Show history of the current note to restore it.
 
 ## Restore a synced version
 
-Run Sync: Show history of the current note, choose a version and inspect its differences. Restore writes the selected version; Copy puts it on the clipboard. A later sync records the restored note like another edit.
+Run Sync: Show history of the current note, or choose Show sync history in the file menu. Choose a version to see its differences from the current text. Restore asks for confirmation, then writes the selected version into the note; the replaced text stays in sync history. Copy puts the version on the clipboard. A later sync records the restored note like another edit.
 
 ## Related
 

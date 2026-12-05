@@ -1,10 +1,10 @@
 ---
 title: "Command palette"
-description: "Find commands by name and run the actions available in your workspace."
+description: "Find commands by name and run the commands available right now."
 order: 3
 ---
 
-The command palette runs commands available in the active workspace. The Tessera keymap opens it with <kbd>Cmd+Shift+P</kbd> or <kbd>F1</kbd>.
+The command palette runs any command that is available in the current context. The Tessera keymap opens it with <kbd>Cmd+Shift+P</kbd> or <kbd>F1</kbd>.
 
 1. Open `Recipes/House blend.md`.
 2. Run Open command palette.
@@ -19,7 +19,7 @@ Commands can depend on the active view, a selection or an enabled feature. If a 
 
 ## Pin a command
 
-Open Keyboard shortcuts, find the command and use Pin to command palette in the row's context menu. Unpin removes that preference. The complete command reference includes commands hidden from the palette as well as commands with no assigned shortcut.
+Open Keyboard shortcuts, find the command and use Pin to command palette in the row's context menu. The same menu item reads Unpin from command palette for a pinned command and removes the pin. The complete command reference includes commands hidden from the palette as well as commands with no assigned shortcut.
 
 ## Related
 

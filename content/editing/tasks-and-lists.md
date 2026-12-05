@@ -27,7 +27,7 @@ Lists organize steps and tasks inside a note. Task checkboxes store their state 
 
 Smart lists continues and renumbers lists when you press <kbd>Enter</kbd>. Settings, Editor controls Smart lists, Indent with tabs and Tab size. Run Indent list or Unindent list to change nesting.
 
-Run Toggle bullet list, Toggle numbered list or Toggle checklist to change a line's list form. Toggle checkbox status changes the task on the current line.
+Run Toggle bullet list, Toggle numbered list or Toggle checklist to change a line's list form. Toggle checkbox status turns a plain line into an open task, an open task into a done task and a done task back into an open one.
 
 ## Read custom states
 

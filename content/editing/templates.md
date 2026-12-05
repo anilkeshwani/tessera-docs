@@ -40,7 +40,7 @@ Templates: Insert current date and Templates: Insert current time insert those v
 
 ## Merge properties
 
-Template properties add missing keys and combine lists without repeating equal values. An existing nonempty scalar keeps its value. Quote variables in YAML, such as `date: "{{date}}"`, and edit the template in Source mode.
+Template properties add missing keys and combine lists without repeating equal values. An existing nonempty scalar keeps its value. Quote variables in YAML, such as `date: "{{date}}"`, and edit the template in Source mode. A template whose frontmatter is not valid YAML is inserted as plain text, and properties are not merged into a note whose own YAML is invalid.
 
 ## Related
 

@@ -37,6 +37,6 @@ The phone layout uses drawers and a mobile editing toolbar. It does not display 
 
 ## Related
 
-- [[getting-started/install-macos|Install macos]]
+- [[getting-started/install-macos|Install on macOS]]
 - [[git-and-sync/sync|Sync]]
 - [[getting-started/import-and-export|Import and export]]

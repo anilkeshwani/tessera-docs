@@ -13,15 +13,15 @@ Graph view draws notes as nodes and links as connections. A local graph focuses 
 
 ## Filter the graph
 
-The default graph shows existing notes and hides orphans. Graph settings provides a search query plus Tags, Attachments, Existing files only and Orphans controls. Groups pair search queries with colors and can be reordered.
+The default graph shows existing notes and hides orphans, tags and attachments. The Filters section of Graph settings has a Search files box that takes search syntax, plus Tags, Attachments, Existing files only and Orphans switches (Orphans appears for the global graph only). The Groups section pairs queries such as `path:Recipes` with colors, and each group can be moved up or down.
 
-Link types lists typed relationships with counts and visibility switches. Hiding a link type changes the drawing while keeping the layout positions.
+The Link types section appears when the vault has typed links. It lists each type with its count and a visibility switch, and hiding a type removes its links from the drawing only.
 
 ## Adjust display and forces
 
-Arrows, Text fade threshold, Node size and Link thickness change the drawing. Center force, Repel force, Link force and Link distance change the layout. Pin dragged nodes is on by default, so moving a node keeps it at its dropped position. Unpin all releases those positions; Restore defaults resets options.
+Arrows, Text fade threshold, Node size and Link thickness change the drawing. Center force, Repel force, Link force and Link distance change the layout. Pin dragged nodes is on by default, so moving a node keeps it at its dropped position. Under Actions, Animate restarts the layout, Unpin all releases pinned positions and Restore defaults resets the options.
 
-The graph has settings and zoom-to-fit buttons. Saved positions belong to the vault's local graph cache.
+The graph tab has Graph settings and Fit graph buttons in its corner. The app stores settled layouts in the browser database (IndexedDB) of the app, so a reopened graph starts from its last layout.
 
 ## Open a local graph
 

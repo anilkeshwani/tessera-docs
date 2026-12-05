@@ -28,7 +28,7 @@ Font ligatures is on by default. Turn it off to keep programming symbol pairs se
 
 ## Adjust reading width
 
-Readable line length limits note text width. Font size defaults to 16 pixels and Line height defaults to 1.6. Show inline title displays an editable file-name heading at the top of the note. An explicit font choice overrides the theme's font for that role.
+Readable line length limits note text width and is on by default. Font size defaults to 16 pixels (range 12 to 24) and Line height defaults to 1.6 (range 1.2 to 2). Show inline title displays an editable file-name heading at the top of the note. An explicit font choice overrides the theme's font for that role.
 
 ## Related
 

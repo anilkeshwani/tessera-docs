@@ -13,17 +13,17 @@ Git history lists commits and their relationships. Use note history to follow ch
 
 ## Browse the repository
 
-Git: Show history opens repository history with All branches enabled. Turn it off to focus on the selected history scope. The history view offers compact and detailed rows.
+Git: Show history opens repository history with All branches turned on. Turn it off to show only the history of the checked-out commit. Note history always follows one file, so All branches is unavailable there. The toolbar switches between compact and detailed rows.
 
-Filter by message, author or tagged commits. Filters hide the commit graph, so clear filters when you want to read branch relationships.
+Filter by message, by author or to tagged commits only. Filters hide the commit graph, so clear filters when you want to read branch relationships.
 
 ## Act on a commit
 
-Commit actions can create a branch or tag, check out a commit, cherry-pick it or revert it. Cherry-pick applies a commit's change to the active branch; revert records a change that undoes a commit. Read the selected commit and active branch before using these actions.
+Commit actions can create a branch or tag at the commit, check it out in detached mode, cherry-pick it or revert it. Cherry-pick applies a commit's change to the active branch; revert records a new commit that undoes it. Read the selected commit and active branch before using these actions.
 
 ## Choose another recovery source
 
-Sync: Show history of the current note uses the separate Sync engine. File recovery: Open snapshots uses local browser-storage snapshots. These histories have different storage and retention rules.
+Sync: Show history of the current note uses the separate Sync engine. File recovery: Open snapshots uses snapshots kept in the app's storage on this device. These histories have different storage and retention rules.
 
 ## Related
 

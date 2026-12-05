@@ -15,7 +15,7 @@ Splits show multiple tab groups in one window. Sidebar panes show tools that fol
 
 Split down puts another group below the active group. Drag a divider to resize groups. Move tab into next group and Move tab into previous group move the active tab between groups. Close tab group closes its tabs when another group exists.
 
-Focus tab group 1, Focus tab group 2 and Focus tab group 3 select numbered groups. Focusing the group immediately after the last existing group can create a split to the right.
+Focus tab group 1, Focus tab group 2 and Focus tab group 3 select numbered groups; they are bound to <kbd>Cmd+1</kbd> to <kbd>Cmd+3</kbd> and do not appear in the command palette. Focusing the group immediately after the last existing group can create a split to the right.
 
 ## Reveal a pane
 

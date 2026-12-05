@@ -7,17 +7,17 @@ order: 19
 Web viewer opens web pages inside a Tessera tab. Enable Web viewer in Settings, Feature toggles and reopen the vault before using it.
 
 1. Run Web viewer: Open web page.
-2. Enter an HTTPS address, such as `https://example.com/` for a Northlight reading-list example.
+2. Enter a web address, such as `https://example.com/` for a Northlight reading-list example.
 3. Use Save page link to a note.
 4. Choose `Reading/Roastery reading list.md` or create a destination note.
 
-The saved entry is a Markdown link to the page. It does not copy the page's article into the vault.
+Tessera appends a bullet to the end of the chosen note, a Markdown link whose text is the page's host name. It does not copy the page's content into the vault.
 
 ## Navigate a page
 
 The address bar has Back, Forward, Reload and Open in browser controls. Some sites refuse embedded frames; use Open in browser when a page will not display.
 
-Bare host names receive an HTTPS prefix. Text that looks like a search becomes a DuckDuckGo search URL. Only HTTP and HTTPS addresses are accepted by the viewer's input parser; the desktop security policy permits HTTPS frames.
+Bare host names receive an HTTPS prefix. Text that contains spaces or has no dot becomes a DuckDuckGo search. The address bar refuses schemes other than HTTP and HTTPS. The desktop app's security policy allows HTTPS pages in the frame, so plain HTTP pages need Open in browser there.
 
 ## Keep web access in mind
 

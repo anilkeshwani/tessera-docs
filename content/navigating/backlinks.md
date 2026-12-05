@@ -13,13 +13,13 @@ Backlinks lists notes that point to the active note. Outgoing links lists target
 
 ## Turn a mention into a link
 
-Unlinked mentions finds plain-text references to note names and aliases. Use the mention's link action to make the relationship explicit. Outgoing links also separates unresolved targets, so you can find links whose notes do not exist yet.
+In Backlinks, the Unlinked mentions section finds other notes that mention the active note's name or aliases in plain text. Select Link beside a mention, or Link all for a note, to turn the text into a link; this edits the other note. Outgoing links has its own Unlinked mentions section for names of other notes that appear in the active note. Its Unresolved links section lists links whose notes do not exist yet, and selecting one creates the note.
 
-Backlinks offers filtering, sorting, collapsed results and more context. Use its result menu to open a source in a new tab or to the right. Typed-link chips narrow the list by relationship type.
+Backlinks offers a Filter backlinks box, Sort order, Collapse results and Show more context. Use its result menu to open a source in a new tab or to the right. Typed-link chips narrow the list by relationship type.
 
 ## Show links below a note
 
-Turn on Settings, Editor, Backlinks in document to show backlinks at the bottom of Live Preview and Reading view. This setting is off by default. The status bar also shows backlink information; select the intended note before reading its count.
+Turn on Settings, Editor, Backlinks in document to show backlinks at the bottom of Live Preview and Reading view. This setting is off by default. The status bar shows how many notes link to the active note (for example 3 linked notes), and selecting it opens the Backlinks pane.
 
 ## Related
 

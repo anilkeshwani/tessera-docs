@@ -19,7 +19,7 @@ Rest the sample before tasting.[^rest]
 
 ## Write a definition
 
-Place `[^label]:` at the start of a definition. Indent continuation lines by at least two spaces. Named labels help you recognize references in source text.
+Place `[^label]:` at the start of a definition. Indent continuation lines by at least two spaces. Labels cannot contain spaces. A reference renders as a footnote only when a definition with the same label exists. Run Insert footnote to add the next numbered reference and its definition at the end of the note.
 
 The renderer also accepts an inline footnote such as `A second cup.^[Use the same grind setting.]`. Use Reading view to inspect the rendered note.
 

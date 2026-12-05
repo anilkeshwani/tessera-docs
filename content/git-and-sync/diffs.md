@@ -15,17 +15,19 @@ A diff shows the changes between two file versions. Native Git diffs can show th
 
 Working-tree diffs offer Stage hunk and Discard hunk. Staged diffs offer Unstage hunk. Click, drag or <kbd>Shift</kbd>-click in the line-number gutter to select lines inside one file, then choose Stage selected lines, Unstage selected lines or Discard.
 
-Commit diffs are read-only. Binary file contents are omitted. A truncated diff has a banner, so do not treat it as a complete file comparison.
+Discard hunk and Discard ask for confirmation, then return the lines to their staged or committed text. The discarded edits cannot be restored.
+
+Commit diffs are read-only. Binary file contents are omitted. A banner marks a truncated diff, which does not show every change in the file.
 
 ## Navigate changes
 
-Press <kbd>F7</kbd> for the next change and <kbd>Shift+F7</kbd> for the previous change. Side-by-side diffs wrap text.
+Press <kbd>F7</kbd> for the next change and <kbd>Shift+F7</kbd> for the previous change. Side by side always wraps text; Unified has a word-wrap toggle.
 
 ## Inspect the editor gutter
 
 Change markers compare editor text with the staged version. Click a marker to inspect changes, stage them when available or revert them in the editor. Git: Toggle change markers in the editor controls markers and defaults to on.
 
-Git: Toggle blame for current note shows the cursor line's author, relative date and commit summary. Blame defaults to off.
+Git: Toggle blame for current note shows the cursor line's author, relative date and commit summary, or Not committed yet. Blame defaults to off.
 
 ## Related
 

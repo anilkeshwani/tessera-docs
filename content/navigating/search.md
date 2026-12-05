@@ -51,11 +51,11 @@ Operators accept groups, for example `task:(clean OR weigh)`. Version 0.1.0 has 
 
 Words ignore case and accents by default. Match case and Match accents change the pane's behavior. Regular expressions keep their source characters; enter them between slashes without a trailing flags suffix.
 
-Relevance is the default sort. File names and aliases receive more weight than body text, with headings, tags and properties also contributing. Name, modified-time and created-time sorts are available in both directions. Excluded files stay out of Search.
+Relevance is the default sort. File names and aliases receive more weight than body text, with headings, tags and properties also contributing. Name, modified-time and created-time sorts are available in both directions. Excluded files stay out of Search. Text search reads Markdown notes and canvases; other file types match by name and path only.
 
 ## Embed a query
 
-A fenced `query` block shows saved search results inside a note:
+A fenced `query` block runs its search when the note renders and lists up to 50 matching files, with up to five matching lines for each:
 
 ````markdown
 ```query

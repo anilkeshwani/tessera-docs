@@ -7,8 +7,8 @@ order: 3
 Each database view has a layout, displayed properties and its own options. Views appear as tabs below the database title.
 
 1. Open `Supplier register.base`.
-2. Use the plus after the view tabs to add a view.
-3. Choose Board and group it by `status`.
+2. Click the plus after the view tabs and choose Board.
+3. Choose Group in the toolbar and select `status`.
 4. Return to the Table tab to inspect the same notes as rows.
 
 ## Manage views
@@ -24,7 +24,7 @@ Click the active view tab for its menu. Rename, change layout, duplicate or dele
 
 ## Move board cards
 
-Dragging a card to another lane changes the grouped property. Grouping by `file.folder` moves the file. Formula, list and tag groups cannot change by dragging a card.
+Dragging a card to another lane changes the grouped property in that note. Grouping by `file.folder` moves the file. Cards grouped by a formula, a list, tags or a file property other than `file.folder` cannot move. Each lane shows 50 cards and loads more on request.
 
 ## Set gallery covers
 

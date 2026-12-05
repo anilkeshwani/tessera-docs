@@ -26,17 +26,17 @@ contact:
 
 ## Choose a value type
 
-Property types include Text, List, Number, Checkbox, Date, Date and time and Tags. The Tags type belongs to `tags`. Property types are shared by name across the vault. Changing a type in a database affects the same property in notes.
+Property types include Text, List, Number, Checkbox, Date, Date and time, Tags and Aliases. The Tags type is available only for `tags` and the Aliases type only for `aliases`. Property types are shared by name across the vault. Changing a type in a database affects the same property in notes.
 
 Settings, Editor, Properties in document chooses Visible, Hidden or Source. Source mode always lets you inspect the underlying text.
 
 ## Edit nested values
 
-Mappings and lists of mappings appear as collapsible groups. The editor supports adding, renaming, removing and reordering values, plus converting a value to a group and back. A path such as `contact.role` identifies a nested value.
+Mappings and lists of mappings appear as collapsible groups. The editor supports adding, renaming, removing and reordering values, plus converting a value to a group (Convert to group) and a group to text (Convert to text, which asks for confirmation and removes the group's contents). A path such as `contact.role` identifies a nested value.
 
 Run Properties view: show all properties to inspect names and counts across the vault. Its menu can rename or delete a property across notes, with a preview and undo.
 
-Property edits patch the changed part of frontmatter when possible. If a patch cannot be applied, Tessera serializes the frontmatter block again.
+Property edits patch the changed part of frontmatter when possible. If a patch cannot be applied, Tessera writes the whole frontmatter block again.
 
 ## Related
 
