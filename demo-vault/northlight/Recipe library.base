@@ -1,0 +1,49 @@
+filters:
+  and:
+    - file.inFolder("Recipes")
+    - type == "recipe"
+properties:
+  batch_kg:
+    displayName: Batch (kg)
+views:
+  - type: table
+    name: All recipes
+    order:
+      - file.name
+      - roast
+      - status
+      - batch_kg
+      - rating
+      - supplier
+      - created
+    sort:
+      - property: rating
+        direction: DESC
+    columnSize:
+      file.name: 220
+    summaries:
+      batch_kg: Sum
+      rating: Average
+    tessera:
+      columnTypes:
+        status: select
+        roast: select
+      optionColors:
+        status:
+          Approved: green
+          Tested: blue
+          Draft: gray
+          Reviewing: orange
+        roast:
+          Light: yellow
+          Medium: orange
+          Dark: brown
+  - type: kanban
+    name: By status
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - roast
+      - rating

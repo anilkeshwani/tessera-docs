@@ -1,0 +1,56 @@
+filters:
+  and:
+    - file.inFolder("Suppliers")
+    - file.ext == "md"
+properties:
+  price_per_kg:
+    displayName: Price per kg
+  last_order:
+    displayName: Last order
+views:
+  - type: table
+    name: All suppliers
+    order:
+      - file.name
+      - status
+      - country
+      - bags
+      - price_per_kg
+      - last_order
+      - contact
+    sort:
+      - property: bags
+        direction: DESC
+    columnSize:
+      file.name: 220
+      contact: 160
+    summaries:
+      bags: Sum
+      price_per_kg: Average
+    tessera:
+      columnTypes:
+        status: select
+      optionColors:
+        status:
+          Active: green
+          Reviewing: orange
+          Paused: gray
+  - type: table
+    name: Reviewing
+    filters:
+      and:
+        - status == "Reviewing"
+    order:
+      - file.name
+      - country
+      - bags
+      - last_order
+    sort:
+      - property: last_order
+        direction: DESC
+  - type: cards
+    name: Gallery
+    order:
+      - file.name
+      - status
+      - country
