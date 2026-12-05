@@ -43,7 +43,7 @@ updateTheme();
 document.querySelector("#copy-command").addEventListener("click", async () => {
   const status = document.querySelector("#copy-status");
   try {
-    await navigator.clipboard.writeText("xattr -cr /Applications/Tessera.app");
+    await navigator.clipboard.writeText(document.querySelector(".code-row code").textContent);
     status.textContent = "Copied to clipboard.";
   } catch {
     const range = document.createRange();
