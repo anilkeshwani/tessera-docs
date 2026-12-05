@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tessera social card</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: #f6f6f4;
+        color: #1f2024;
+        font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+        overflow: hidden;
+      }
+      .card {
+        position: relative;
+        height: 100%;
+        padding: 63px 75px;
+        border: 20px solid #efefec;
+      }
+      .brand {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .brand img {
+        width: 43px;
+        height: 43px;
+      }
+      h1 {
+        font-size: 118px;
+        letter-spacing: -9px;
+        line-height: 1;
+        margin: 64px 0 24px;
+        font-weight: 550;
+      }
+      h1 span {
+        color: #5031ca;
+      }
+      p {
+        font-size: 34px;
+        line-height: 1.3;
+        letter-spacing: -1px;
+        margin: 0;
+      }
+      .foot {
+        position: absolute;
+        bottom: 46px;
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #63656d;
+      }
+      .mosaic {
+        position: absolute;
+        right: 53px;
+        top: 119px;
+        width: 370px;
+        height: 370px;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 7px;
+        transform: rotate(-8deg);
+      }
+      .mosaic i {
+        background: #d8d1f5;
+        border-radius: 5px;
+      }
+      .mosaic i:nth-child(3n) {
+        background: #b0a2e7;
+      }
+      .mosaic i:nth-child(5n) {
+        background: #eeebf7;
+      }
+      .mosaic i:nth-child(7n + 1),
+      .mosaic i:nth-child(7n) {
+        opacity: 0.3;
+      }
+      .mosaic i:nth-child(-n + 7),
+      .mosaic i:nth-child(n + 43) {
+        opacity: 0.3;
+      }
+      .mosaic i:nth-child(1),
+      .mosaic i:nth-child(2),
+      .mosaic i:nth-child(6),
+      .mosaic i:nth-child(7),
+      .mosaic i:nth-child(8),
+      .mosaic i:nth-child(14),
+      .mosaic i:nth-child(36),
+      .mosaic i:nth-child(42),
+      .mosaic i:nth-child(43),
+      .mosaic i:nth-child(44),
+      .mosaic i:nth-child(48),
+      .mosaic i:nth-child(49) {
+        visibility: hidden;
+      }
+      .mosaic i:nth-child(25) {
+        background: #6951e1;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">
+        <img src="assets/icon.png" alt="" width="43" height="43" />Tessera
+      </div>
+      <h1>Tessera<span>.</span></h1>
+      <p>Notes in your<br />own files.</p>
+      <div class="foot">Markdown · macOS · Open source</div>
+      <div class="mosaic" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+        ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+        ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+        ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+        ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </main>
+  </body>
+</html>

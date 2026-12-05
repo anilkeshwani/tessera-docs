@@ -71,3 +71,29 @@ npx wrangler deploy
 ```
 
 Quartz's engine is vendored under `quartz/` with its MIT license in `QUARTZ_LICENSE.txt`. The footer credits [Quartz](https://quartz.jzhao.xyz/).
+
+## Product page and combined deployment
+
+The product page lives in `landing/`. It uses plain HTML, CSS and JavaScript with system fonts and local assets. The app icon comes from `quartz/static/icon.png`; the palette comes from the v0.1.0 app's `src/styles/tokens.css`. The page remembers its light or dark appearance in local storage. Downloads offer both Mac processor architectures.
+
+Build both parts from the repository root:
+
+```sh
+npm run build:site
+```
+
+`scripts/build-site.sh` replaces `dist/`, copies `landing/` into it and runs `npx quartz build -o dist/docs`. The product page occupies `dist/index.html`; Quartz occupies `dist/docs/`. The build adds relative redirects for the product page's short manual links when the corresponding pages live under `0.1/`. Existing short documentation paths take precedence.
+
+The proxy exposes the product page at `https://keshwani.io/projects/tessera/` and the manual at `https://keshwani.io/projects/tessera/docs/`. Set Quartz's `baseUrl` to `keshwani.io/projects/tessera/docs` before deployment. All navigation and asset references in the product page are relative; canonical and social metadata use the public URL. The deployment command for the combined site supersedes the standalone commands above:
+
+```sh
+npm run deploy
+```
+
+The command builds both parts and deploys the Cloudflare Worker with `assets.directory` set to `dist` in `wrangler.jsonc`. Preview the assembled output with a static server that resolves extensionless HTML paths, such as `npx serve dist`.
+
+### Product screenshots
+
+Place 16:10 PNG screenshots from the fictional Northlight vault under `landing/assets/shots/`. Each name takes a `-light.png` and `-dark.png` suffix: `hero`, `editor`, `graph`, `search`, `database`, `git` and `themes`. For example, `hero-light.png` pairs with `hero-dark.png`. The page loads the matching scheme and shows the image after it decodes. A missing image leaves the CSS illustration visible, so the image frame keeps its size. Below-the-fold images load lazily. Adding images requires no code changes; rebuild before deployment.
+
+`landing/assets/social.png` is the static 1200 by 630 social card. `landing/social-card.html` is its local rendering source and uses the same app icon and palette. Screenshot assets are the only planned large page resources; the page loads no third-party resources.
