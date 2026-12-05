@@ -56,26 +56,35 @@ export function freshProfile(name) {
 }
 
 /** Launches the packaged app on `vault`. `video` records the window at 1280x800; otherwise the content size is 1440x900. */
-export async function launch(vault, { video = null, scheme = 'light', width = 1440, height = 900 } = {}) {
+export async function launch(vault, { video = null, scheme = 'light', width = 1440, height = 900, startScreen = false, waitForAttachment = true } = {}) {
   const userData = freshProfile(`ud-${Date.now()}`);
   const env = { ...process.env, ...GIT_ENV, TESSERA_TEST_VAULT: vault };
+  if (startScreen) {
+    delete env.TESSERA_TEST_VAULT;
+    env.TESSERA_TEST_PICK_FOLDER = dirname(vault);
+  }
   const opts = { executablePath: BINARY, args: [`--user-data-dir=${userData}`], env, timeout: 90_000 };
   if (video) { mkdirSync(video, { recursive: true }); opts.recordVideo = { dir: video, size: { width, height } }; }
   const app = await _electron.launch(opts);
-  const page = await app.firstWindow();
-  await page.waitForSelector('.ws-root', { timeout: 60_000 });
-  await page.waitForFunction(() => !!window.__tessera);
-  await app.evaluate(({ BrowserWindow }, [w, h]) => { const win = BrowserWindow.getAllWindows()[0]; win.setPosition(0, 40); win.setContentSize(w, h); }, [width, height]);
-  await sleep(800);
-  // The metadata index builds in the background; wait until it resolves an attachment by name.
-  await page.waitForFunction(() => window.__tessera.metadata.resolve('roast-curve.png', 'x.md') !== null, null, { timeout: 60_000 });
-  await sleep(1500);
-  await page.emulateMedia({ colorScheme: scheme });
-  await setScheme(page, scheme);
-  page.setDefaultTimeout(15_000);
-  const errors = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  return { app, page, errors };
+  try {
+    const page = await app.firstWindow();
+    await page.waitForSelector(startScreen ? '.start' : '.ws-root', { timeout: 60_000 });
+    if (!startScreen) await page.waitForFunction(() => !!window.__tessera);
+    await app.evaluate(({ BrowserWindow }, [w, h]) => { const win = BrowserWindow.getAllWindows()[0]; win.setPosition(0, 40); win.setContentSize(w, h); }, [width, height]);
+    await sleep(800);
+    // The metadata index builds in the background; wait until it resolves an attachment by name.
+    if (!startScreen && waitForAttachment) await page.waitForFunction(() => window.__tessera.metadata.resolve('roast-curve.png', 'x.md') !== null, null, { timeout: 60_000 });
+    await sleep(1500);
+    await page.emulateMedia({ colorScheme: scheme });
+    if (!startScreen) await setScheme(page, scheme);
+    page.setDefaultTimeout(15_000);
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    return { app, page, errors };
+  } catch (error) {
+    await app.close();
+    throw error;
+  }
 }
 
 export async function setScheme(page, scheme) {

@@ -2,7 +2,23 @@
 
 Every image comes from the fictional Northlight vault. Screenshots in `content/0.1/media/` are 2880x1800 PNGs (1440x900 at device scale factor 2) from Tessera 0.1.0 and stay under 600 KB. Landing shots in `landing/assets/shots/` are 2880x1800 PNGs from a newer build in the Mosaic and Editorial skins and stay under 700 KB. Paths in the "Page" column are suggestions under `content/0.1/`.
 
-Tour videos: none delivered. Playwright `recordVideo` on the Electron app fails (see `scripts/README.md`), so `content/tour/media/` does not exist.
+Seven tour videos in `content/tour/media/` show Tessera 0.1.0 on a scratch Northlight vault. Each is a silent VP9 WebM at 1280x800 and 30 fps. The recordings use the default theme and light color scheme; the appearance stop previews Warm paper and returns to Default.
+
+## Tour videos (`content/tour/media/`)
+
+| File | Duration | Size (decimal MB) | Shows |
+| --- | --- | --- | --- |
+| `first-vault.webm` | 26.87 s | 0.426 MB | Create Northlight, add the recipes, suppliers and meetings folders, write Reading list and show Reveal in Finder in the context menu. |
+| `writing-and-linking.webm` | 29.93 s | 0.544 MB | Create Cedar supplier and Brew recipe, accept link completion, add an embed and edit the supplier through it. |
+| `finding-things.webm` | 23.00 s | 0.576 MB | Open Brew recipe with the switcher, search Northlight, a tag and a folder, find grind in the note and open the graph. |
+| `the-graph.webm` | 24.77 s | 0.852 MB | Hover and drag a node, unpin it, open the recipe and local graph, change depth and add a group query. |
+| `databases.webm` | 24.47 s | 0.703 MB | Add status and dose frontmatter, create Recipe tracker, filter recipes, show properties and change dose from 18 to 19 before inspecting source. |
+| `history-and-sync.webm` | 26.60 s | 1.346 MB | Stage and commit the tour notes, edit the recipe, inspect its diff, stage a hunk, inspect history and enable Sync to show its settings. |
+| `making-it-yours.webm` | 22.30 s | 0.949 MB | Extend Reading list, preview Warm paper, return to Default, change the accent and text font, search shortcuts and record Cmd+P for lookup. |
+
+All seven videos pass codec, dimensions, frame rate, duration and size checks. Five frames across each encoded file and screenshots at action checkpoints were visually inspected. See `scripts/README.md` for recording and verification commands.
+
+The first stop bypasses the native folder chooser with Tessera's test hook. It shows the Reveal in Finder menu item and dismisses the menu. The history stop uses the scratch vault's existing Git repository with a fictional author and empty email fields. Its Sync scene ends at Settings, Sync and the Set up sync button. Remote connections and native Finder windows stay outside the recordings. The shortcut scene records keys for lookup and preserves the existing binding.
 
 ## Manual screenshots (`content/0.1/media/`)
 
