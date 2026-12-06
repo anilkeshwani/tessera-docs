@@ -23,14 +23,13 @@ The ribbon has four parts, from top to bottom.
 
 | Part | Behavior |
 | --- | --- |
-| Toggle left sidebar | Collapses or expands the left sidebar |
 | View buttons | One button for each left sidebar view; the button of the view on show is highlighted |
 | Graph view | Opens the graph |
 | Manage | Opens a menu with Settings, Keyboard shortcuts, Themes, Command palette, Manage workspace layouts and Switch vault |
 
 Click a view button to show that view in the left sidebar. Click the button of the view already on show to collapse the sidebar. Source control shows the number of changed files on its button. A tooltip names each button and its shortcut. Press <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Home</kbd> or <kbd>End</kbd> to move between ribbon buttons once one has focus.
 
-Plugins can add further buttons below Graph view. Built-in actions such as Create new note and Open quick switcher are commands in the palette, not ribbon buttons.
+Plugins can add further buttons below Graph view. Drag a button to reorder it and right-click the ribbon to show or hide buttons; see [[navigating/ribbon|Ribbon]]. Built-in actions such as Create new note and Open quick switcher are commands in the palette, not ribbon buttons.
 
 ## Find a pane
 
@@ -38,7 +37,7 @@ Plugins can add further buttons below Graph view. Built-in actions such as Creat
 2. Open the command palette with <kbd>Cmd+Shift+P</kbd> in the Tessera keymap.
 3. Run Outline: show outline to reveal the Outline pane.
 
-Run Toggle left sidebar or Toggle right sidebar to change sidebar visibility. Settings, General controls Show ribbon, Show tab title bar and Show status bar. Toggle zen mode hides the surrounding interface and both sidebars; running the command again restores the sidebars that were open.
+Run Toggle left sidebar or Toggle right sidebar to change sidebar visibility. Toggle ribbon shows or hides the ribbon. Settings, General controls Show ribbon, Show tab title bar and Show status bar. Toggle zen mode hides the surrounding interface and both sidebars; running the command again restores the sidebars that were open.
 
 ## Related
 

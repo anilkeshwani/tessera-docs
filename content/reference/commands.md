@@ -86,6 +86,7 @@ The two file explorer commands `file-explorer:move-item-up` and `file-explorer:m
 | --- | --- | --- |
 | `app:toggle-left-sidebar` | Toggle left sidebar |  |
 | `app:toggle-right-sidebar` | Toggle right sidebar |  |
+| `app:toggle-ribbon` | Toggle ribbon |  |
 | `backlinks:open` | Backlinks: show backlinks pane |  |
 | `bookmarks:show` | Bookmarks: show bookmarks pane |  |
 | `footnotes:open` | Footnotes view: show footnotes |  |
