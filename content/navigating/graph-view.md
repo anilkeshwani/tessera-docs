@@ -18,7 +18,7 @@ Graph view draws notes as nodes and links as connections. A local graph focuses 
 
 ## Filter the graph
 
-The default graph shows existing notes and hides orphans. Graph settings provides a search query plus Tags, Attachments, Existing files only and Orphans controls. Groups pair search queries with colors and can be reordered.
+The default graph shows existing notes and hides orphans. Graph settings provides a search query plus Tags, Attachments, Existing files only and Orphans controls. Groups pair search queries with colors and can be reordered. The Canvases switch shows or hides canvases, which the graph draws as nodes linked to the notes their cards cite.
 
 Link types lists typed relationships with counts and visibility switches. Hiding a link type changes the drawing while keeping the layout positions.
 

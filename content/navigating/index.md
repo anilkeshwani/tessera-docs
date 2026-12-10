@@ -24,3 +24,4 @@ order: 3
 - [[navigating/graph-presets|Graph presets]]: Save graph settings under a name, set defaults and share presets as JSON.
 - [[navigating/calendar-pane|Calendar pane]]: Open or create periodic notes from a month grid in the right sidebar.
 - [[navigating/canvas|Canvas]]: Arrange text, note, media and web cards on a JSON Canvas board.
+- [[navigating/tasks-pane|Tasks pane]]: See the tasks of the whole vault in one pane, grouped and filtered, and change them in place.

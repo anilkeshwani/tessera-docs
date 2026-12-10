@@ -23,6 +23,7 @@ Every pane has one icon and Tessera shows it wherever the pane appears: as a but
 | All properties | Right sidebar | Three key and value rows without the sheet |
 | Footnotes | Right sidebar | Quotation lines |
 | Calendar | Right sidebar | Calendar |
+| Tasks | Right sidebar | A checklist with two check marks |
 | Local graph | Graph tab | Four nodes joined by lines to a filled center node |
 | Graph view | Ribbon and graph tab | Hollow nodes joined by lines |
 

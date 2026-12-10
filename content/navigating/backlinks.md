@@ -4,7 +4,7 @@ description: "Follow incoming links, inspect outgoing links and connect unlinked
 order: 13
 ---
 
-Backlinks lists notes that point to the active note. Outgoing links lists targets linked from the active note.
+Backlinks lists notes that point to the active note. Outgoing links lists targets linked from the active note. Backlinks also lists each [[navigating/canvas|canvas]] whose cards link to or embed the note, and each [[editing/diagrams|diagram]] with a shape that links to it.
 
 ![The backlinks pane listing 16 notes that link to House blend, with the matches highlighted.](../media/backlinks-pane.png)
 

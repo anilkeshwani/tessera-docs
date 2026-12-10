@@ -1,23 +1,23 @@
 ---
 title: "Built-in skins"
-description: "What Default, Editorial, Instrument and Mosaic change: fonts, layout options, accent presets and start screens."
+description: "What Mosaic, Vanilla, Editorial and Instrument change: fonts, layout options, accent presets and start screens."
 order: 2
 tags: [appearance, themes, skins]
 ---
 
-Tessera ships three skins, Editorial, Instrument and Mosaic, next to the plain themes. Default is the standard look. Each skin is a theme with a manifest that turns on layout options, so everything it changes can also be switched per option in Settings, Appearance, Layout. See [[appearance/skins|Skins]] for how options and overrides work. The skins appear in the Tessera group of the theme picker and define both light and dark schemes.
+Tessera ships three skins, Mosaic, Editorial and Instrument, next to the plain theme Vanilla. Mosaic is the default theme for new vaults. A vault with saved settings keeps the theme it had. Each skin is a theme with a manifest that turns on layout options, so everything it changes can also be switched per option in Settings, Appearance, Layout. See [[appearance/skins|Skins]] for how options and overrides work. The four appear in the Tessera group of the theme picker, with Vanilla after Mosaic, and define both light and dark schemes.
 
-| | Default | Editorial | Instrument | Mosaic |
+| | Mosaic (default) | Vanilla | Editorial | Instrument |
 | --- | --- | --- | --- | --- |
-| Look | Standard Tessera look | One sheet of warm paper | Flat panels, hairlines, amber signal | Rounded tiles on grout |
-| Note text | System font | Newsreader | Instrument Sans | Figtree |
-| Code | System monospace font | JetBrains Mono | Commit Mono | JetBrains Mono |
-| Layout options on | None (Graph mosaic is on in every theme) | Margin notes, Search results (Concordance), Recede while typing, Command palette (Index), Start screen (Title page), Graph nodes (Ring) | Focus tile, Status bar (Readout), Key legends, Rulers, Graph nodes (Square), Graph range rings, Start screen (Console) | Folder colors, Graph nodes (Square), Diff hunks (Cards), Start screen (Mosaic) |
-| Accent row name | Accent color | Ink | Signal color | Accent glaze |
+| Look | Rounded tiles on grout | Standard Tessera look | One sheet of warm paper | Flat panels, hairlines, amber signal |
+| Note text | Figtree | System font | Newsreader | Instrument Sans |
+| Code | JetBrains Mono | System monospace font | JetBrains Mono | Commit Mono |
+| Layout options on | Folder colors, Graph nodes (Square), Diff hunks (Cards), Start screen (Mosaic) | None (Graph mosaic is on in every theme) | Margin notes, Search results (Concordance), Recede while typing, Command palette (Index), Start screen (Title page), Graph nodes (Ring) | Focus tile, Status bar (Readout), Key legends, Rulers, Graph nodes (Square), Graph range rings, Start screen (Console) |
+| Accent row name | Accent glaze | Accent color | Ink | Signal color |
 
-## Default
+## Vanilla
 
-Default is the first card in the Tessera group of the theme picker. It sets no layout options except the Web and Mosaic toggle in the global graph, which every theme has. The accent row offers the eight stock colors.
+Vanilla is the original Tessera look: system fonts, softly rounded panels and a violet accent. It sets no layout options except the Web and Mosaic toggle in the global graph, which every theme has. The accent row offers the eight stock colors. A stored empty `appearance.themeName` selects Vanilla, and importing Obsidian settings selects Vanilla when Obsidian saved its plain theme.
 
 ## Editorial
 
@@ -46,7 +46,7 @@ Instrument pairs graphite and aluminum surfaces with an amber signal color, squa
 
 ## Mosaic
 
-Mosaic pairs porcelain tiles and celadon chrome with cobalt accents. Figtree carries the interface and notes, Bricolage Grotesque sets headings and JetBrains Mono sets code. Panes are rounded tiles with an 8 px gap.
+Mosaic is the default theme. It pairs porcelain tiles and celadon chrome with cobalt accents. Figtree carries the interface and notes, Bricolage Grotesque sets headings and JetBrains Mono sets code. Panes are rounded tiles with an 8 px gap.
 
 - Folder colors give each top-level folder one of nine colors that follows its notes into the explorer, tabs, lists, Git changes and the graph. The Layout section lists each folder with a select to assign it a color; see [[appearance/skins|Skins]].
 - Graph notes draw as squares. The global graph's Mosaic view settles the nodes into one patch of tiles per top-level folder, as in every theme; see [[navigating/graph-view|Graph view]].
@@ -57,12 +57,12 @@ Mosaic pairs porcelain tiles and celadon chrome with cobalt accents. Figtree car
 
 ## Change a skin
 
-Settings, Appearance, Fonts overrides a skin's fonts, the Layout rows override its options and the accent row overrides its accent. To change a skin's colors, copy its folder into the vault and edit it, as [[appearance/custom-themes|Custom themes]] describes. The copyable folders are in `docs/skins/` in the [Tessera repository](https://github.com/anilkeshwani/tessera/tree/main/docs/skins).
+Settings, Appearance, Fonts overrides a skin's fonts, the Layout rows override its options and the accent row overrides its accent. To change a skin's colors, copy its folder into the vault under a folder name and manifest name of your own and edit it, as [[appearance/custom-themes|Custom themes]] describes. The copyable folders are in `docs/skins/` in the [Tessera repository](https://github.com/anilkeshwani/tessera/tree/main/docs/skins).
 
 ## Related
 
 - [[appearance/skins|Skins]]
 - [[appearance/themes|Themes and colors]]
-- [[appearance/fonts|Fonts]]
+- [[appearance/fonts|Fonts and text]]
 
 [Feature source](https://github.com/anilkeshwani/tessera/blob/main/docs/SKINS.md)

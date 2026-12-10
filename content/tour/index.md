@@ -18,4 +18,4 @@ The tour visuals show Tessera 0.2.0 with the Mosaic skin.
 | [[tour/history-and-sync|History and sync]] | Review and record a roast change with Git. |
 | [[tour/making-it-yours|Making it yours]] | Adjust Mosaic and inspect a shortcut. |
 
-[[download|Install Tessera]] before starting. The [[getting-started/index|0.2.0 manual]] describes the public release.
+[[download|Install Tessera]] before starting. The [[getting-started/index|manual]] describes the public release.

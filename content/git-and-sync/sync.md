@@ -4,7 +4,7 @@ description: "Connect a vault to an HTTPS Git repository and control automatic s
 order: 7
 ---
 
-Sync keeps vault copies on different devices through a Git repository you choose. Tessera has no hosted sync server.
+Sync keeps vault copies on different devices through a Git repository you choose. Tessera has no hosted sync server. Sync is off in a [[getting-started/remote-vaults|remote vault]], because the vault's files already live on the server.
 
 ## Connect the first device
 

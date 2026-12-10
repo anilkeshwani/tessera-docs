@@ -29,8 +29,8 @@ Cards are grouped by family. Each built-in card says "Light and dark", "Dark onl
 
 | Group | Themes | Schemes |
 | --- | --- | --- |
-| Tessera | Default, Warm paper, High contrast, Soft dusk, Border | Light and dark |
-| Tessera | Editorial, Instrument, Mosaic (the skins) | Light and dark |
+| Tessera | Mosaic (the default), Vanilla, Warm paper, High contrast, Soft dusk, Border | Light and dark |
+| Tessera | Editorial, Instrument (skins, like Mosaic) | Light and dark |
 | Flexoki | Flexoki | Light and dark |
 | GitHub | GitHub | Light and dark |
 | GitHub | GitHub Dark Dimmed | Dark only |
@@ -40,7 +40,7 @@ Cards are grouped by family. Each built-in card says "Light and dark", "Dark onl
 | Your themes | Folders and files from `.tessera/themes` in the vault | Per theme |
 | From Obsidian config | Themes from `.obsidian/themes`, read-only | Per theme |
 
-Default is the standard Tessera look. The three skins are described in [[appearance/built-in-skins|Built-in skins]]. Vault themes carry a "Vault theme" badge. The picker has a Reload themes button and the desktop app adds Open themes folder. The command palette has the same two actions as "Themes: reload themes" and "Themes: open themes folder". See [[appearance/custom-themes|Custom themes]] to write your own.
+Mosaic is the default theme for new vaults and carries a "Default" badge. Vanilla is the plain Tessera look and follows Mosaic in the picker. A vault with saved settings keeps the theme it had. The three skins are described in [[appearance/built-in-skins|Built-in skins]]. Vault themes carry a "Vault theme" badge. The picker has a Reload themes button and the desktop app adds Open themes folder. The command palette has the same two actions as "Themes: reload themes" and "Themes: open themes folder". See [[appearance/custom-themes|Custom themes]] to write your own.
 
 ## Set light, dark or system
 
@@ -48,15 +48,15 @@ Base color scheme under Color has three buttons: Light, Dark and System. System 
 
 ## Set an accent
 
-The accent row sets the color of links, selection, focus rings and primary buttons. It is called "Accent color" unless the active theme gives it another name. Editorial calls it "Ink", Instrument "Signal color" and Mosaic "Accent glaze".
+The accent row sets the color of links, selection, focus rings and primary buttons. It is called "Accent color" unless the active theme gives it another name. Mosaic calls it "Accent glaze", Editorial "Ink" and Instrument "Signal color".
 
 The row holds these swatches, in order:
 
-1. A theme-default swatch, labeled "Theme". It follows the selected theme's own accent and is selected when no accent is set.
+1. A theme-default swatch, labeled "From theme". It follows the selected theme's own accent and is selected when no accent is set.
 2. A swatch for each named accent. With no theme presets, these are the eight stock colors: Violet, Blue, Teal, Green, Amber, Red, Pink and Slate. A theme that names its own presets replaces them; see [[appearance/built-in-skins|Built-in skins]].
 3. A swatch labeled "Custom" that opens a color picker for any color.
 
-Hover over a swatch to see its name. A reset button appears beside the row once an accent is set and the theme-default swatch clears it. Tessera keeps text readable by limiting the lightness of a chosen accent and by choosing dark or white text on accent-colored buttons. The swatch shows the color Tessera applies, which can differ slightly from the one you picked.
+Hover over a swatch to see its name. A reset button appears beside the row once an accent is set and the "From theme" swatch clears it. Tessera keeps text readable by limiting the lightness of a chosen accent and by choosing dark or white text on accent-colored buttons. The swatch shows the color Tessera applies, which can differ slightly from the one you picked.
 
 ## Related
 

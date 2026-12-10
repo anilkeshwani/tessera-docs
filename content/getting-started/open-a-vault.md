@@ -18,7 +18,9 @@ Open demo vault creates a sample vault in `~/Documents/Tessera` without asking f
 
 Choose Open folder as vault on the start screen and select your Markdown folder. Tessera lists opened vaults under Recent vaults. Select a vault there to reopen it.
 
-Run Switch vault to return to the start screen. In the Tessera keymap, press <kbd>Cmd+O</kbd>.
+To open a vault that lives on another machine, choose Open remote vault... on the start screen. [[getting-started/remote-vaults|Remote vaults]] describes the requirements and the steps.
+
+Run Switch vault to return to the start screen. In the Tessera keymap, press <kbd>Cmd+K Cmd+O</kbd>.
 
 ## Remove a recent entry
 
@@ -33,3 +35,4 @@ The same menu has Delete vault..., which asks for confirmation and then moves th
 
 - [[getting-started/first-note|Your first note]]
 - [[getting-started/existing-vault|Use an existing vault]]
+- [[getting-started/remote-vaults|Remote vaults]]

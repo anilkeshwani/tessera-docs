@@ -1,10 +1,10 @@
 ---
 title: "Command reference"
-description: "Built-in command IDs and names in Tessera 0.2.0, grouped by purpose."
+description: "Built-in command IDs and names in Tessera 0.6.0, grouped by purpose."
 order: 4
 ---
 
-The tables list built-in command IDs and their registered names in version 0.2.0. Availability depends on the platform, enabled features and active view. The Notes column marks commands that stay hidden from the palette but can still have shortcuts. Plugin commands depend on the plugins you install.
+The tables list built-in command IDs and their registered names in version 0.6.0. Availability depends on the platform, enabled features and active view. The Notes column marks commands that stay hidden from the palette but can still have shortcuts. Plugin commands depend on the plugins you install.
 
 On macOS, `app:reveal-in-finder` is named Reveal file in Finder. Other platforms name it Show file in the system file manager.
 
@@ -41,6 +41,7 @@ The two file explorer commands `file-explorer:move-item-up` and `file-explorer:m
 | `editor:follow-link-split` | Open link under cursor to the right |  |
 | `editor:go-to-heading` | Go to heading |  |
 | `editor:go-to-line` | Go to line |  |
+| `home:open` | Open home |  |
 | `random-note:open` | Random note: Open random note |  |
 | `switcher:open` | Open quick switcher |  |
 
@@ -56,10 +57,10 @@ The two file explorer commands `file-explorer:move-item-up` and `file-explorer:m
 | `app:select-keymap-preset` | Select keymap preset |  |
 | `command-palette:open` | Open command palette |  |
 | `obsidian-import:run` | Import settings from Obsidian |  |
-| `plugins:open-folder` | Plugins: open plugins folder |  |
+| `plugins:open-folder` | Plugins: open plugins folder | Desktop app only |
 | `plugins:reload` | Plugins: reload all plugins |  |
 | `snippets:new` | CSS snippets: new snippet |  |
-| `snippets:open-folder` | CSS snippets: open snippets folder |  |
+| `snippets:open-folder` | CSS snippets: open snippets folder | Desktop app only |
 | `snippets:reload` | CSS snippets: reload snippets |  |
 | `sync:activity` | Sync: Show activity |  |
 | `sync:file-history` | Sync: Show history of the current note |  |
@@ -67,7 +68,7 @@ The two file explorer commands `file-explorer:move-item-up` and `file-explorer:m
 | `sync:setup` | Sync: Set up or edit connection |  |
 | `theme:toggle` | Toggle light and dark theme |  |
 | `theme:use-system` | Use system theme |  |
-| `themes:open-folder` | Themes: open themes folder |  |
+| `themes:open-folder` | Themes: open themes folder | Desktop app only |
 | `themes:reload` | Themes: reload themes |  |
 
 ## Window
@@ -76,6 +77,7 @@ The two file explorer commands `file-explorer:move-item-up` and `file-explorer:m
 | --- | --- | --- |
 | `app:switch-vault` | Switch vault |  |
 | `app:toggle-zen-mode` | Toggle zen mode |  |
+| `remote:open-vault` | Open remote vault... | Desktop app only |
 | `window:reset-zoom` | Reset zoom |  |
 | `window:zoom-in` | Zoom in |  |
 | `window:zoom-out` | Zoom out |  |
@@ -85,8 +87,8 @@ The two file explorer commands `file-explorer:move-item-up` and `file-explorer:m
 | Command ID | Name | Notes |
 | --- | --- | --- |
 | `app:toggle-left-sidebar` | Toggle left sidebar |  |
-| `app:toggle-right-sidebar` | Toggle right sidebar |  |
 | `app:toggle-ribbon` | Toggle ribbon |  |
+| `app:toggle-right-sidebar` | Toggle right sidebar |  |
 | `backlinks:open` | Backlinks: show backlinks pane |  |
 | `bookmarks:show` | Bookmarks: show bookmarks pane |  |
 | `footnotes:open` | Footnotes view: show footnotes |  |
@@ -98,10 +100,11 @@ The two file explorer commands `file-explorer:move-item-up` and `file-explorer:m
 | `tags-view:merge-tags` | Tags: Merge tags... |  |
 | `tags-view:open` | Tags view: show tags |  |
 | `tags-view:rename-tag` | Tags: Rename tag... |  |
+| `tasks:open` | Tasks: open pane |  |
 
 ## Appearance
 
-Each toggle command switches one two-value layout option. Appearance: reset layout to theme default clears your layout overrides.
+Each toggle command switches one two-value layout option. Appearance: reset layout to theme settings clears your layout overrides.
 
 | Command ID | Name | Notes |
 | --- | --- | --- |
@@ -111,7 +114,7 @@ Each toggle command switches one two-value layout option. Appearance: reset layo
 | `appearance:layout-margin` | Appearance: toggle margin notes |  |
 | `appearance:layout-palette` | Appearance: toggle index command palette |  |
 | `appearance:layout-recede` | Appearance: toggle recede while typing |  |
-| `appearance:layout-reset` | Appearance: reset layout to theme default |  |
+| `appearance:layout-reset` | Appearance: reset layout to theme settings |  |
 | `appearance:layout-rulers` | Appearance: toggle rulers |  |
 | `appearance:layout-searchResults` | Appearance: toggle concordance search results |  |
 | `appearance:layout-statusBar` | Appearance: toggle status bar readout |  |
@@ -153,7 +156,10 @@ The weekly, monthly, quarterly and yearly commands open the matching periodic no
 | `daily-notes:open-today` | Daily notes: Open today's daily note |  |
 | `daily-notes:open-tomorrow` | Daily notes: Open tomorrow's daily note |  |
 | `daily-notes:open-yesterday` | Daily notes: Open yesterday's daily note |  |
+| `export:copy-html-source` | Copy as HTML source |  |
+| `export:copy-rich-text` | Copy as rich text |  |
 | `export:note-html` | Export: Download this note as HTML |  |
+| `export:note-html-toc` | Export: Download this note as HTML with contents |  |
 | `export:vault-zip` | Export: Download the vault as a ZIP file |  |
 | `file-recovery:open` | File recovery: Open snapshots |  |
 | `import:convert-links` | Importer: Convert links between Markdown and wikilink styles |  |
@@ -165,6 +171,24 @@ The weekly, monthly, quarterly and yearly commands open the matching periodic no
 | `note-composer:extract-heading` | Note composer: Extract current heading |  |
 | `note-composer:extract-selection` | Note composer: Extract current selection |  |
 | `note-composer:merge` | Note composer: Merge current note into another file |  |
+| `read-aloud:choose-voice` | Read aloud: choose voice |  |
+| `read-aloud:export-ratings` | Read aloud: export engine trial notes |  |
+| `read-aloud:faster` | Read aloud: speed up |  |
+| `read-aloud:go-to-note` | Read aloud: go to the note being read |  |
+| `read-aloud:measure-engines` | Read aloud: measure engines on this Mac | Desktop app only |
+| `read-aloud:next-sentence` | Read aloud: next sentence |  |
+| `read-aloud:previous-sentence` | Read aloud: previous sentence |  |
+| `read-aloud:rate-voice` | Read aloud: rate this voice |  |
+| `read-aloud:read-from-cursor` | Read aloud: read from cursor |  |
+| `read-aloud:read-from-here` | Read aloud: read from here | Hidden from the palette |
+| `read-aloud:read-note` | Read aloud: read note from the top |  |
+| `read-aloud:read-section` | Read aloud: read current section |  |
+| `read-aloud:read-section-here` | Read aloud: read this section | Hidden from the palette |
+| `read-aloud:read-selection` | Read aloud: read selection |  |
+| `read-aloud:slower` | Read aloud: slow down |  |
+| `read-aloud:stop` | Read aloud: stop |  |
+| `read-aloud:toggle` | Read aloud: play or pause |  |
+| `read-aloud:toggle-developer-options` | Read aloud: toggle developer options | Hidden from the palette |
 | `slides:start` | Slides: Start presentation |  |
 | `templates:insert` | Templates: Insert template |  |
 | `templates:insert-date` | Templates: Insert current date |  |
@@ -184,9 +208,169 @@ The weekly, monthly, quarterly and yearly commands open the matching periodic no
 
 | Command ID | Name | Notes |
 | --- | --- | --- |
+| `canvas:clear-selection` | Clear canvas selection |  |
 | `canvas:convert-to-file` | Convert card to file |  |
+| `canvas:delete` | Delete canvas selection |  |
+| `canvas:duplicate` | Duplicate canvas selection |  |
+| `canvas:group` | Group canvas selection |  |
 | `canvas:new` | Create new canvas |  |
+| `canvas:redo` | Redo canvas change |  |
+| `canvas:select-all` | Select all canvas cards |  |
+| `canvas:undo` | Undo canvas change |  |
+| `canvas:zoom-in` | Zoom canvas in |  |
+| `canvas:zoom-out` | Zoom canvas out |  |
 | `canvas:zoom-to-fit` | Zoom canvas to fit |  |
+| `canvas:zoom-to-selection` | Zoom canvas to selection |  |
+
+## Diagrams
+
+These commands act on the diagram tab that has focus, except Create new diagram, which works anywhere.
+
+| Command ID | Name | Notes |
+| --- | --- | --- |
+| `diagrams:add-to-scratchpad` | Diagram: add to scratchpad |  |
+| `diagrams:arrange-layout` | Arrange layout… |  |
+| `diagrams:autosize` | Diagram: autosize |  |
+| `diagrams:balloon-tree-layout` | Diagram: balloon tree layout |  |
+| `diagrams:bring-forward` | Diagram: bring forward |  |
+| `diagrams:bring-to-front` | Diagram: bring to front |  |
+| `diagrams:clear-anchors` | Diagram: clear anchors |  |
+| `diagrams:clear-default-style` | Diagram: clear default style |  |
+| `diagrams:clear-waypoints` | Diagram: clear waypoints |  |
+| `diagrams:collapse-expand` | Diagram: collapse expand |  |
+| `diagrams:compare-with-file` | Diagram: compare with file |  |
+| `diagrams:copy-as-image` | Diagram: copy as image |  |
+| `diagrams:copy-as-mermaid` | Diagram: copy as mermaid |  |
+| `diagrams:copy-as-svg` | Diagram: copy as svg |  |
+| `diagrams:copy-as-text` | Diagram: copy as text |  |
+| `diagrams:copy-data` | Diagram: copy data |  |
+| `diagrams:copy-size` | Diagram: copy size |  |
+| `diagrams:copy-style` | Diagram: copy style |  |
+| `diagrams:copy-text-style` | Diagram: copy text style |  |
+| `diagrams:custom-zoom` | Diagram: custom zoom |  |
+| `diagrams:delete` | Diagram: delete |  |
+| `diagrams:duplicate` | Diagram: duplicate |  |
+| `diagrams:edit-connection-points` | Diagram: edit connection points |  |
+| `diagrams:edit-data` | Diagram: edit data |  |
+| `diagrams:edit-geometry` | Diagram: edit geometry |  |
+| `diagrams:edit-label` | Diagram: edit label |  |
+| `diagrams:edit-layout` | Diagram: edit layout |  |
+| `diagrams:edit-link` | Diagram: edit link |  |
+| `diagrams:edit-outline` | Diagram: edit outline |  |
+| `diagrams:edit-shape` | Diagram: edit shape |  |
+| `diagrams:edit-source` | Diagram: edit source |  |
+| `diagrams:edit-style` | Diagram: edit style |  |
+| `diagrams:edit-tooltip` | Diagram: edit tooltip |  |
+| `diagrams:editor-settings` | Diagram: editor settings… |  |
+| `diagrams:enter-group` | Diagram: enter group |  |
+| `diagrams:exit-group` | Diagram: exit group |  |
+| `diagrams:explore` | Diagram: explore |  |
+| `diagrams:explore-mode` | Diagram: explore mode |  |
+| `diagrams:export` | Diagram: export |  |
+| `diagrams:export-again` | Diagram: export again with the last settings |  |
+| `diagrams:find` | Diagram: find |  |
+| `diagrams:fit-page` | Diagram: fit page |  |
+| `diagrams:fit-page-width` | Diagram: fit page width |  |
+| `diagrams:fit-two-pages` | Diagram: fit two pages |  |
+| `diagrams:flip-horizontal` | Diagram: flip horizontal |  |
+| `diagrams:flip-vertical` | Diagram: flip vertical |  |
+| `diagrams:focus-mode` | Diagram: focus mode |  |
+| `diagrams:focus-style-panel` | Diagram: focus the style panel |  |
+| `diagrams:format-painter` | Diagram: format painter |  |
+| `diagrams:formatted-text` | Diagram: formatted text |  |
+| `diagrams:group` | Diagram: group |  |
+| `diagrams:hand-tool` | Diagram: hand tool |  |
+| `diagrams:home-group` | Diagram: home group |  |
+| `diagrams:import-foreign` | Import Visio, Gliffy or Lucidchart file… |  |
+| `diagrams:insert-container` | Diagram: insert container |  |
+| `diagrams:insert-ellipse` | Diagram: insert ellipse |  |
+| `diagrams:insert-image` | Diagram: insert image |  |
+| `diagrams:insert-link` | Diagram: insert link |  |
+| `diagrams:insert-mermaid` | Insert from Mermaid… |  |
+| `diagrams:insert-note` | Diagram: insert note |  |
+| `diagrams:insert-rectangle` | Diagram: insert rectangle |  |
+| `diagrams:insert-rhombus` | Diagram: insert rhombus |  |
+| `diagrams:insert-table` | Diagram: insert table |  |
+| `diagrams:insert-template` | Diagram: insert template… |  |
+| `diagrams:insert-text` | Diagram: insert text |  |
+| `diagrams:lock-unlock` | Diagram: lock unlock |  |
+| `diagrams:mindmap-layout` | Diagram: mindmap layout |  |
+| `diagrams:new` | Create new diagram |  |
+| `diagrams:new-from-template` | Create diagram from template… |  |
+| `diagrams:new-library` | Diagram: new library |  |
+| `diagrams:open-library` | Diagram: open library |  |
+| `diagrams:page-animation` | Diagram: page animation |  |
+| `diagrams:page-setup` | Diagram: page setup… |  |
+| `diagrams:parallels-layout` | Diagram: parallels layout |  |
+| `diagrams:paste-data` | Diagram: paste data |  |
+| `diagrams:paste-size` | Diagram: paste size |  |
+| `diagrams:paste-style` | Diagram: paste style |  |
+| `diagrams:paste-text-style` | Diagram: paste text style |  |
+| `diagrams:present` | Diagram: present |  |
+| `diagrams:print` | Diagram: print or save as PDF… |  |
+| `diagrams:properties` | Diagram: properties |  |
+| `diagrams:read-only` | Diagram: read only |  |
+| `diagrams:redo` | Diagram: redo |  |
+| `diagrams:remove-format` | Diagram: remove format |  |
+| `diagrams:remove-from-group` | Diagram: remove from group |  |
+| `diagrams:reset-view` | Diagram: reset view |  |
+| `diagrams:reset-zoom` | Diagram: reset zoom |  |
+| `diagrams:rotate-edge` | Diagram: rotate edge |  |
+| `diagrams:route-around` | Route around shapes |  |
+| `diagrams:run-last-layout` | Diagram: run last layout |  |
+| `diagrams:run-layout` | Diagram: run layout |  |
+| `diagrams:save-copy` | Diagram: save a copy as… |  |
+| `diagrams:save-now` | Diagram: save now |  |
+| `diagrams:select-all` | Diagram: select all |  |
+| `diagrams:select-edges` | Diagram: select edges |  |
+| `diagrams:select-none` | Diagram: select none |  |
+| `diagrams:select-tool` | Diagram: select tool |  |
+| `diagrams:select-vertices` | Diagram: select vertices |  |
+| `diagrams:send-backward` | Diagram: send backward |  |
+| `diagrams:send-to-back` | Diagram: send to back |  |
+| `diagrams:set-as-default-style` | Diagram: set as default style |  |
+| `diagrams:shape-search` | Diagram: search shapes |  |
+| `diagrams:snap-to-grid` | Diagram: snap to grid |  |
+| `diagrams:style-rules` | Diagram: style rules |  |
+| `diagrams:swap` | Diagram: swap |  |
+| `diagrams:table-delete-column` | Diagram: table delete column |  |
+| `diagrams:table-delete-row` | Diagram: table delete row |  |
+| `diagrams:table-insert-column-after` | Diagram: table insert column after |  |
+| `diagrams:table-insert-column-before` | Diagram: table insert column before |  |
+| `diagrams:table-insert-row-after` | Diagram: table insert row after |  |
+| `diagrams:table-insert-row-before` | Diagram: table insert row before |  |
+| `diagrams:table-merge-cells` | Diagram: table merge cells |  |
+| `diagrams:table-unmerge-cells` | Diagram: table unmerge cells |  |
+| `diagrams:text-outline` | Diagram: text outline |  |
+| `diagrams:tidy-connectors` | Tidy connectors |  |
+| `diagrams:tidy-up` | Tidy up… |  |
+| `diagrams:toggle-bold` | Diagram: toggle bold |  |
+| `diagrams:toggle-connection-arrows` | Diagram: toggle connection arrows |  |
+| `diagrams:toggle-connection-points` | Diagram: toggle connection points |  |
+| `diagrams:toggle-grid` | Diagram: toggle grid |  |
+| `diagrams:toggle-guides` | Diagram: toggle guides |  |
+| `diagrams:toggle-italic` | Diagram: toggle italic |  |
+| `diagrams:toggle-layers` | Diagram: toggle layers |  |
+| `diagrams:toggle-library` | Diagram: toggle library |  |
+| `diagrams:toggle-minimap` | Diagram: toggle minimap |  |
+| `diagrams:toggle-page-view` | Diagram: toggle page view |  |
+| `diagrams:toggle-pages` | Diagram: toggle pages |  |
+| `diagrams:toggle-rail` | Diagram: toggle rail |  |
+| `diagrams:toggle-ruler` | Diagram: toggle ruler |  |
+| `diagrams:toggle-style-panel` | Diagram: toggle style panel |  |
+| `diagrams:toggle-tags` | Diagram: toggle tags |  |
+| `diagrams:toggle-text-panel` | Diagram: toggle Mermaid text panel |  |
+| `diagrams:toggle-tooltips` | Diagram: toggle tooltips |  |
+| `diagrams:toggle-underline` | Diagram: toggle underline |  |
+| `diagrams:turn` | Diagram: turn |  |
+| `diagrams:undo` | Diagram: undo |  |
+| `diagrams:ungroup` | Diagram: ungroup |  |
+| `diagrams:vertical-text` | Diagram: vertical text |  |
+| `diagrams:word-wrap` | Diagram: word wrap |  |
+| `diagrams:zoom-in` | Diagram: zoom in |  |
+| `diagrams:zoom-out` | Diagram: zoom out |  |
+| `diagrams:zoom-to-fit` | Diagram: zoom to fit |  |
+| `diagrams:zoom-to-selection` | Diagram: zoom to selection |  |
 
 ## Editor
 
@@ -236,6 +420,7 @@ The weekly, monthly, quarterly and yearly commands open the matching periodic no
 | `editor:set-mode-visual` | Editor: use visual editing |  |
 | `editor:set-paragraph` | Remove heading |  |
 | `editor:show-markdown-line` | Show Markdown for this line |  |
+| `editor:shrink-selection` | Shrink selection |  |
 | `editor:table-align-center` | Table: align center |  |
 | `editor:table-align-left` | Table: align left |  |
 | `editor:table-align-right` | Table: align right |  |
@@ -384,6 +569,52 @@ Only the desktop app registers these commands. Most of them hide from the palett
 | `graph:preset-previous` | Graph: previous preset |  |
 | `graph:preset-save` | Graph: save current settings as preset |  |
 | `graph:show-settings` | Graph view: Show graph settings |  |
+
+## PDF
+
+The PDF reader commands act on an open PDF tab. PDF: include PDFs in vault search (on or off) works without one.
+
+| Command ID | Name | Notes |
+| --- | --- | --- |
+| `pdf:copy-page-link` | PDF: copy link to current page |  |
+| `pdf:extract-highlights` | PDF: extract highlights to note |  |
+| `pdf:find` | PDF: find in document |  |
+| `pdf:redo` | PDF: redo annotation change |  |
+| `pdf:rotate-clockwise` | PDF: rotate clockwise |  |
+| `pdf:rotate-counterclockwise` | PDF: rotate counterclockwise |  |
+| `pdf:toggle-annotations` | PDF: toggle annotations |  |
+| `pdf:toggle-dark-pages` | PDF: toggle dark pages |  |
+| `pdf:toggle-pages` | PDF: toggle pages and contents |  |
+| `pdf:toggle-vault-search` | PDF: include PDFs in vault search (on or off) |  |
+| `pdf:undo` | PDF: undo annotation change |  |
+
+## Tasks
+
+Set due date, set scheduled date, set status, cycle priority and toggle done act on the task at the cursor. Tasks: open pane is listed under Sidebars and panes.
+
+| Command ID | Name | Notes |
+| --- | --- | --- |
+| `tasks:cycle-priority` | Tasks: cycle priority of current task |  |
+| `tasks:insert-query` | Tasks: insert task list block |  |
+| `tasks:set-due` | Tasks: set due date on current line |  |
+| `tasks:set-scheduled` | Tasks: set scheduled date on current line |  |
+| `tasks:set-status` | Tasks: set status of current task |  |
+| `tasks:show-missed` | Tasks: show missed reminders |  |
+| `tasks:toggle-done` | Tasks: toggle done |  |
+
+## Encryption
+
+Encrypt this note and Remove encryption from this note act on the current note. Unlock, Change password and Make a new recovery key act on the lock of the current file, or ask you to choose a locked folder or note.
+
+| Command ID | Name | Notes |
+| --- | --- | --- |
+| `encryption:change-password` | Encryption: Change password |  |
+| `encryption:encrypt-note` | Encryption: Encrypt this note |  |
+| `encryption:lock-all` | Encryption: Lock all |  |
+| `encryption:lock-folder` | Encryption: Lock a folder |  |
+| `encryption:new-recovery-key` | Encryption: Make a new recovery key |  |
+| `encryption:remove` | Encryption: Remove encryption from this note |  |
+| `encryption:unlock` | Encryption: Unlock |  |
 
 ## Tabs and panes
 

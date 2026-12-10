@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting and FAQ"
-description: "Resolve launch, file, search, rendering, plugin and Sync problems."
+description: "Resolve launch, file, search, rendering, plugin, Sync, reminder, PDF, remote vault and encryption problems."
 order: 10
 ---
 
@@ -18,7 +18,7 @@ Start with the affected file or feature and check the corresponding setting. Kee
 | A changed theme does not reload | Return focus to the window or run Themes: reload themes |
 | A CSS rule disappears | Check for imports or remote resource functions removed by the sanitizer |
 | Math shows Math error | Hover over the chip to inspect the TeX source and error |
-| A diagram stays code | Check the fenced language; Mermaid is the supported diagram renderer |
+| A diagram stays code | Check the fenced language; Mermaid is the supported diagram language in code blocks. Diagrams drawn in the diagram editor are `.drawio` files |
 | A plugin says Changed, needs review | Review its changed files, then use Approve and enable if you accept them |
 | Sync fails after a redirect | Use the final HTTPS repository address; check token access and expiration |
 | Browser Sync is unavailable | Configure an HTTPS CORS proxy that you control |
@@ -30,8 +30,16 @@ Start with the affected file or feature and check the corresponding setting. Kee
 | A periodic note name format is not saved | Read the status line under the File name format field in Settings, Periodic notes; Tessera saves a format only when every period gets a unique name |
 | Find and replace skips a note | Tessera skips a note that changed after the preview, so the replace never overwrites newer edits. Use Undo replace in the search pane to restore the last run |
 | A code block has an italic language label | The label marks a detected language and is never written to the note; add an explicit language tag or turn off Detect language of untagged code blocks under Settings, Editor |
-| A skin layout option looks wrong | Choose Reset layout to theme default in Settings, Appearance, Layout to clear your overrides |
+| A skin layout option looks wrong | Choose Reset layout to theme settings in Settings, Appearance, Layout to clear your overrides |
 | Another app's mobile edits do not appear | Return Tessera to the foreground so it can rescan |
+| A reminder does not appear | Reminders fire only while Tessera is open. Check that Reminders is on in Settings, Tasks and that the system allows notifications for Tessera; reminders missed while it was closed collect in the "missed" entry in the status bar |
+| A PDF does not open | Tessera cannot open a PDF that is protected with a password. A damaged or truncated file shows "This file is damaged or is not a PDF" |
+| Text inside a PDF is missing from search | Include PDFs in vault search is off by default; turn it on in Settings, PDF reader. Files over 50 MB are skipped |
+| PDF annotations are missing in another PDF reader | Tessera stores annotations in a Markdown note beside the PDF and never changes the PDF file. The note is `Name.annotations.md` |
+| A note or folder shows as locked and will not open | Enter the password at the unlock prompt, or choose Use the recovery key. Locks close after the idle time in Settings, Encryption. In the mobile app and in remote vaults, locked items cannot be unlocked |
+| A file in a locked folder shows a warning sign | Another app or a sync tool put a plain file there. Choose Encrypt now in its menu |
+| A remote vault shows "Folder not found" | The folder on the host is gone, moved or on a disk that is not mounted. Open the offline copy, remove the vault from the list (this deletes the offline copy and any changes not saved to the server) or cancel. Saved changes reach the server when the folder is back |
+| An `obsidian://` link opens Obsidian, not Tessera | Turn on Open Obsidian links in Tessera in Settings, Files and links, Links from other apps. The setting exists in the installed macOS app only |
 
 ## Recover a Northlight recipe
 
@@ -54,3 +62,5 @@ Closing a tab leaves the file in the vault. Removing a recent vault entry leaves
 - [[reference/keyboard-shortcuts|Keyboard shortcuts]]
 - [[git-and-sync/conflicts|Conflicts]]
 - [[getting-started/install-macos|Install on macOS]]
+- [[getting-started/remote-vaults|Remote vaults]]
+- [[editing/encrypted-notes|Encrypted notes and locked folders]]

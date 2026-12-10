@@ -5,7 +5,7 @@ order: 5
 tags: [appearance, themes, skins]
 ---
 
-A skin is a theme folder whose `manifest.json` carries a Tessera-only `tessera` block. The block can turn on layout options, ask for bundled fonts, declare which color schemes the stylesheet defines and name accent presets. The stylesheet itself sets colors, fonts and sizes through CSS variables, as any [[appearance/custom-themes|custom theme]] does. Tessera ships three skins: Editorial, Instrument and Mosaic, described on [[appearance/built-in-skins|Built-in skins]].
+A skin is a theme folder whose `manifest.json` carries a Tessera-only `tessera` block. The block can turn on layout options, ask for bundled fonts, declare which color schemes the stylesheet defines and name accent presets. The stylesheet itself sets colors, fonts and sizes through CSS variables, as any [[appearance/custom-themes|custom theme]] does. Tessera ships three skins: Mosaic (the default theme), Editorial and Instrument, described on [[appearance/built-in-skins|Built-in skins]].
 
 ## The tessera block
 
@@ -41,7 +41,7 @@ Tessera ignores the `tessera` block for themes from `.obsidian/themes`, so those
 
 ## Layout options
 
-Every option has a fixed list of values. The first value is the default for an omitted option and gives the look without the option. Every option works with every theme, including the default theme and Obsidian themes. The table gives each row's name in Settings, Appearance, Layout.
+Every option has a fixed list of values. The first value is the default for an omitted option and gives the look without the option. Every option works with every theme, including Vanilla and Obsidian themes. The table gives each row's name in Settings, Appearance, Layout.
 
 | Setting | Manifest key | Values | What the non-default value does |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ The ribbon keeps the same size and controls in every skin. Turn off Show ribbon 
 
 ## Override a layout option
 
-Settings, Appearance, Layout has one row per option. Each select starts at "Default" followed by the active theme's value, for example "Default (notes)". Any other choice is your override and wins over every theme. A reset button appears beside an overridden row and returns it to the theme default, so a later change of theme carries through. "Reset layout to theme default" at the bottom of the section clears every override.
+Settings, Appearance, Layout has one row per option. Each select starts at "Theme setting" followed by the active theme's value, for example "Theme setting (notes)". Any other choice is your override and wins over every theme. A reset button appears beside an overridden row and returns it to the theme setting, so a later change of theme carries through. "Reset layout to theme settings" at the bottom of the section clears every override.
 
 Overrides are stored in `.tessera/settings.json` under `appearance.layout` and also apply to Obsidian themes.
 
@@ -83,7 +83,7 @@ The command palette toggles the options that have two values:
 | Appearance: toggle key legends | Key legends |
 | Appearance: toggle rulers | Rulers |
 | Appearance: toggle folder colors | Folder colors |
-| Appearance: reset layout to theme default | Clears all overrides |
+| Appearance: reset layout to theme settings | Clears all overrides |
 
 A toggle stores an override only when the result differs from the theme's own value.
 
@@ -95,7 +95,7 @@ When Folder colors is on, a "Colors by folder" row appears at the bottom of the 
 
 The start screen is the screen shown when no vault is open. It follows the Start screen option: `standard` is the default screen, `title-page` sets it like a book, `mosaic` draws a thumbnail of each vault and `console` splits it into a gridded brand half with a readout row and a column of vaults and actions.
 
-Before any vault opens, Tessera has no vault theme to read. It uses the layout from the last session and the colors and bundled fonts of the last active built-in theme. Tessera stores only the built-in theme's ID and loads its stylesheet from the app bundle. Vault themes and themes from `.obsidian/themes` supply no start-screen colors or fonts. Once a vault opens, that vault's theme replaces the start screen's.
+Before any vault opens, Tessera has no vault theme to read. It uses the layout from the last session and the colors and bundled fonts of the last active built-in theme, and starts in Mosaic on first launch. Tessera stores only the built-in theme's ID. Mosaic's styles are available at first paint and other built-in themes load their stylesheet from the app bundle. Vault themes and themes from `.obsidian/themes` use Vanilla colors and fonts on the start screen. Once a vault opens, that vault's theme replaces the start screen's.
 
 ## Recent commits strip
 

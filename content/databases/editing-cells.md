@@ -52,7 +52,7 @@ Click a page name or the Peek button that appears when the pointer is over a row
 
 Press <kbd>Cmd+Z</kbd> while focus is in the database or its side peek to undo a saved property edit. Press <kbd>Cmd+Shift+Z</kbd> to redo it. The menu beside New offers Undo cell edit and Redo cell edit. On Windows and Linux, use <kbd>Ctrl</kbd> in place of <kbd>Cmd</kbd>.
 
-A paste, range clear or bulk property edit is one undo step. A focused text field uses its own text undo. History belongs to the open database view session. Undo preserves frontmatter spacing, comments and line endings and refuses to overwrite a note that changed afterward or disappeared. File renames and moves are outside property history.
+A paste, range clear, bulk property edit, group move or calendar drag is one undo step. [[databases/filters-sorts-and-groups|Filters and sorting]] covers group moves and [[databases/calendar-layout|Calendar layout]] covers calendar drags. A focused text field uses its own text undo. History belongs to the open database view session. Undo preserves frontmatter spacing, comments and line endings and refuses to overwrite a note that changed afterward or disappeared. File renames and moves are outside property history.
 
 ## Related
 

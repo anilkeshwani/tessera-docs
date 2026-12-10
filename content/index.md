@@ -3,7 +3,7 @@ title: "Tessera"
 description: "A notes app for folders of Markdown files, with links, a graph, databases and Git."
 ---
 
-Tessera 0.2.0 is a notes app for folders of Markdown files you own.
+Tessera 0.6.0 is a notes app for folders of Markdown files you own.
 
 [[download|Download for macOS]] · [[getting-started/index|Read the manual]] · [[tour/index|Take the tour]]
 
@@ -42,7 +42,7 @@ The global graph connects notes across your vault. A local graph follows links a
 
 ## Work with properties
 
-Databases show table, board, gallery and list views over note properties. Editing a cell writes to the note's YAML frontmatter. A `.base` file stores the view configuration.
+Databases show table, board, gallery, list and calendar views over note properties. Editing a cell writes to the note's YAML frontmatter. A `.base` file stores the view configuration.
 
 [[tour/databases|Build a recipe tracker]]
 
@@ -52,9 +52,21 @@ The macOS app uses system Git for Source control, diffs and commit history. Stag
 
 [[tour/history-and-sync|Record a checkpoint]]
 
+## Plan and read
+
+Tasks carry due dates, repeat rules and reminders, and the Tasks pane lists them across the vault. The PDF reader keeps your highlights in a Markdown note beside the file. Diagrams open in an editor inside the vault, and read aloud speaks a note with a voice on your device.
+
+[[editing/tasks|Date a task]] · [[editing/pdf-reader|Annotate a PDF]] · [[editing/diagrams|Draw a diagram]] · [[editing/read-aloud|Listen to a note]]
+
+## Open a vault on a server
+
+The macOS app opens a vault on another machine over SSH and edits the files in place. Notes and folders can be encrypted with a password; that feature is experimental.
+
+[[getting-started/remote-vaults|Open a remote vault]] · [[editing/encrypted-notes|Read the limits of encryption]]
+
 ## Choose your workspace
 
-Light and dark modes, built-in themes, bundled fonts and CSS snippets shape your workspace. Choose Default, Editorial, Instrument or Mosaic, then adjust the layout options.
+Light and dark modes, built-in themes, bundled fonts and CSS snippets shape your workspace. Choose Mosaic, Editorial, Instrument or Vanilla, then adjust the layout options.
 
 [[tour/making-it-yours|Adjust appearance and keys]]
 
@@ -66,4 +78,4 @@ The 0.1.0 benchmark report measured a first note rendered in **378 ms median** f
 
 [[how-its-built/performance|Read the measurements and limits]]
 
-[0.2.0 feature source](https://github.com/anilkeshwani/tessera/blob/main/docs/FEATURE_LIST.md) · [Benchmark report](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/PERFORMANCE_FINDINGS.md)
+[0.6.0 feature source](https://github.com/anilkeshwani/tessera/blob/main/docs/FEATURE_LIST.md) · [Benchmark report](https://github.com/anilkeshwani/tessera/blob/v0.1.0/docs/PERFORMANCE_FINDINGS.md)

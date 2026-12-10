@@ -8,7 +8,7 @@ A vault is a folder of Markdown notes and attachments. Tessera reads compatible 
 
 ## Supported files
 
-| Format or feature | Status in 0.2.0 |
+| Format or feature | Status in 0.6.0 |
 | --- | --- |
 | Markdown notes | Read and write plain Markdown |
 | Wikilinks and Markdown links | Supported, including aliases and heading or block targets |
@@ -16,12 +16,13 @@ A vault is a folder of Markdown notes and attachments. Tessera reads compatible 
 | Note, heading and block embeds | Supported, with in-place editing for note content |
 | YAML frontmatter | Supported, including nested property editing |
 | Typed links | An inline field such as `supports:: [[Claim]]` stays plain Markdown that other tools read as an ordinary link |
-| Tasks, callouts, footnotes and comments | Supported |
+| Tasks, callouts, footnotes and comments | Supported; task dates, priorities, repeats and reminders are fields on the task line, in the emoji form or the inline `[key:: value]` form |
 | Tables | Pipe tables edit in place; a line break in a cell is written as `<br>` |
 | TeX math | KaTeX rendering; supported syntax follows that engine |
 | Mermaid diagrams | Rendered from fenced Mermaid blocks |
 | Code blocks | Syntax colors for tagged blocks; untagged blocks get a detected language label that is never written to the note |
-| Images, audio, video and PDF | View or play according to platform codec support |
+| Images, audio, video and PDF | View or play according to platform codec support; PDFs open in Tessera's reader |
+| Diagrams | `.drawio` and `.dio` files, plus `.drawio.xml`, `.drawio.svg` and `.drawio.png`, open in the diagram editor and save back in the same form |
 | JSON Canvas | Text, file, link and group cards with edges |
 | Bases `.base` format | Table, Board, Gallery and List views |
 
@@ -38,6 +39,11 @@ These features read or write ordinary files. Each row names what stays in the no
 | Table layout | Column widths and the sticky-column choice live in `.tessera/settings.json`, not in the note. |
 | Skins | A theme folder with `theme.css` and an optional `manifest.json` whose `tessera` block only Tessera reads. |
 | Graph presets | Saved graph option sets in `.tessera/graph-presets.json`. |
+| Tasks | Fields on the task's own line in the note. Which form Tessera writes for new fields and the reminder settings live in `.tessera/settings.json`. |
+| PDF annotations | A Markdown note beside the PDF: `Papers/Paper.pdf` gets `Papers/Paper.annotations.md`. Its frontmatter links to the PDF, and each annotation is a block with a one-line HTML comment that carries its data. The PDF file is never changed. |
+| Diagrams | A `.drawio` file in the vault. The shape library scratchpad is `.tessera/diagrams/scratchpad.drawiolib`. |
+| Encrypted notes and locked folders | An encrypted note `Plans.md.age` replaces `Plans.md` and keeps the hidden files `.Plans.md.age.tessera-lock` and `.Plans.md.age.tessera-key.age` beside it. A locked folder holds a `.tessera-lock` file and a `.tessera-key.age` file and encrypts every file inside as `.age`. The `age` command-line tool decrypts these files. |
+| Remote vaults | The notes stay on the host. A killed server can leave temporary files named `.<name>.tessera-tmp-<8 hex>` in vault folders; Tessera removes ones older than an hour. When a save collides with a server change, Tessera keeps the server's version beside the note as a conflict copy. |
 
 ## Partial support and gaps
 
@@ -45,11 +51,11 @@ These features read or write ordinary files. Each row names what stays in the no
 | --- | --- |
 | Third-party themes and snippets | Common variables map to Tessera; selectors for another app's markup may have no effect |
 | Canvas embeds | Show plain card text and labels; linked note files do not render their full contents in the preview |
-| Database layouts | Calendar and map layouts are outside the release |
-| PDF | Viewing is supported; annotation is outside the release |
+| Database layouts | A Calendar view uses a custom `calendar` view type; keep a Table view in the same `.base` file for apps that have no Calendar layout |
+| PDF | Annotations live in the Markdown note beside the PDF, so other PDF readers do not show them; freehand ink, text boxes and stamps are outside the release |
 | PDF export | Uses the system print dialog |
 | Plugins | Tessera API version 1; Obsidian plugins do not run |
-| Diagrams beyond Mermaid | Unsupported diagram languages remain code |
+| Diagram languages | Mermaid blocks render; other diagram languages in fenced blocks remain code. Diagrams drawn in the diagram editor are `.drawio` files |
 | Collaboration | No real-time collaboration feature |
 | Hosted services | No Tessera-hosted Sync or publishing service |
 
@@ -68,6 +74,7 @@ These features read or write ordinary files. Each row names what stays in the no
 | `.tessera/workspaces.json` | Named saved layouts |
 | `.tessera/themes/` | Vault themes and skins, as a `.css` file or a folder with `theme.css` and an optional `manifest.json` |
 | `.tessera/snippets/` | Vault CSS snippets |
+| `.tessera/diagrams/scratchpad.drawiolib` | The diagram editor's scratchpad shape library |
 | `.tessera/plugins/` | Tessera plugins and their data |
 | `.trash/` | Deleted files when vault trash is selected |
 | `.git/` | Git history and device-specific Sync state when used |
@@ -91,3 +98,5 @@ Editing a note, moving a file, changing a property or applying link conversion c
 - [[navigating/display-titles|Display titles]]
 - [[appearance/skins|Skins]]
 - [[reference/privacy-and-network|Privacy and network]]
+- [[editing/pdf-reader|PDF reader]]
+- [[editing/encrypted-notes|Encrypted notes and locked folders]]

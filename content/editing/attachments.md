@@ -55,7 +55,7 @@ When the move finishes, a dialog titled Note and attachments moved offers Undo m
 
 Use `![[Attachments/Roast.jpg]]` for an image or `![[Attachments/Roast.jpg|320]]` to set a width. A size such as `320x200` sets both dimensions. Audio and video embeds provide playback controls where the platform supports their codecs.
 
-Use `![[Attachments/Grinder.pdf#page=2&height=500]]` to show a PDF page at a chosen height. Tessera provides viewing, without PDF annotation.
+Use `![[Attachments/Grinder.pdf#page=2&height=500]]` to show a PDF page at a chosen height. A PDF opens in Tessera's own reader, which also annotates it. See [[editing/pdf-reader|PDF reader]] for page, area and annotation embeds.
 
 ## Keep copies and remote loads distinct
 
@@ -65,6 +65,7 @@ Deleting an embed from a note leaves its attachment file in the vault. To find a
 
 - [[editing/attachment-manager|Attachment manager]]
 - [[editing/embeds|Embeds]]
+- [[editing/pdf-reader|PDF reader]]
 - [[reference/privacy-and-network|Privacy and network]]
 - [[git-and-sync/sync|Sync]]
 

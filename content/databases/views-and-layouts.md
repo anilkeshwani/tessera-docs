@@ -1,6 +1,6 @@
 ---
 title: "Views and layouts"
-description: "Use Table, Board, Gallery and List views in a database."
+description: "Use Table, Board, Calendar, Gallery and List views in a database."
 order: 3
 ---
 
@@ -27,6 +27,7 @@ In the view strip, <kbd>Left</kbd> and <kbd>Right</kbd> move between views, incl
 | --- | --- | --- |
 | Table | `table` | Rows and property columns with a calculation footer |
 | Board | `kanban` | Lanes based on a group property |
+| Calendar | `calendar` | Notes on a month grid, week or day timeline or agenda, placed by a date property |
 | Gallery | `cards` | Cards with optional covers |
 | List | `list` | One line per note with trailing properties |
 
@@ -43,9 +44,17 @@ Every layout opens a note the same way.
 
 On Windows and Linux, use <kbd>Ctrl</kbd> and <kbd>Ctrl+Alt</kbd>. [[databases/side-peek|Side peek]] describes the peek itself.
 
+## Use the Calendar layout
+
+Calendar places each note on the day in a date property. [[databases/calendar-layout|Calendar layout]] covers its modes, options and dragging to reschedule.
+
 ## Move board cards
 
 Dragging a card to another lane changes the grouped property in that note. Grouping by `file.folder` moves the file. Cards grouped by a formula, a list, tags or a file property other than `file.folder` cannot move. Each lane shows 50 cards and loads more on request.
+
+Cards show their date properties as dates. <kbd>Cmd</kbd>-click selects individual cards and <kbd>Shift</kbd>-click selects a range. Dragging a selected card moves the whole selection together. On a board, <kbd>Cmd</kbd>-click selects a card instead of opening a tab.
+
+Click a lane title to collapse the lane to a strip that still accepts drops. The lane menu has Collapse lane or Expand lane, Hide lane, Move lane left, Move lane right, Rename lane, Work-in-progress limit and more. Board options has Show hidden lanes and sets the card order to Manual or View sort.
 
 ![A database grouped into board columns.](../media/database-board-view.png)
 
@@ -61,6 +70,7 @@ Drag a header to reorder columns or its edge to resize. Double-click the edge to
 
 ## Related
 
+- [[databases/calendar-layout|Calendar layout]]
 - [[databases/editing-cells|Editing cells]]
 - [[databases/filters-sorts-and-groups|Filters sorts and groups]]
 - [[databases/database-format|Database format]]

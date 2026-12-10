@@ -28,3 +28,8 @@ order: 2
 - [[editing/slides|Slides]]: Present a Markdown note as slides separated by horizontal rules.
 - [[editing/audio-recording|Audio recording]]: Record microphone audio and save it as a vault attachment.
 - [[editing/web-viewer|Web viewer]]: Open a web address in a tab and save its link to a note.
+- [[editing/tasks|Task dates, repeats and reminders]]: Give a task dates, a priority, a repeat rule and a reminder, and list tasks with a query block.
+- [[editing/pdf-reader|PDF reader]]: Read a PDF, annotate it into a Markdown note beside the file and link to a page or passage.
+- [[editing/diagrams|Diagrams]]: Draw and edit diagram files, embed them in notes and link shapes to notes.
+- [[editing/read-aloud|Read aloud]]: Listen to a note, a section or a selection with a voice that runs on your device.
+- [[editing/encrypted-notes|Encrypted notes and locked folders]]: Encrypt a note or lock a folder with a password. The feature is experimental.

@@ -5,7 +5,7 @@ order: 3
 tags: [appearance, fonts]
 ---
 
-Settings, Appearance controls separate fonts for the interface, note text and code. Each role starts at System default, so the theme or the system supplies its font.
+Settings, Appearance controls separate fonts for the interface, note text and code. Each role starts at System default, so the theme or the system supplies its font. Under Mosaic, the default theme, that means Figtree for the interface and notes and JetBrains Mono for code. Vanilla uses the system fonts.
 
 1. Open Settings, Appearance.
 2. Under Fonts, choose Source Serif 4 for Text font.

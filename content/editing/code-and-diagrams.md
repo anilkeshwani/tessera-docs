@@ -79,7 +79,7 @@ Blocks longer than 100,000 characters skip detection and Reading view and HTML e
 
 ## Draw diagrams
 
-Mermaid loads when a note first needs it and reports invalid diagram syntax inside the note. PlantUML, Graphviz, D2 and other unsupported diagram languages remain code with a Diagram type not supported label. Tessera does not run a fenced code block as a program.
+Mermaid loads when a note first needs it and reports invalid diagram syntax inside the note. PlantUML, Graphviz, D2 and other unsupported diagram languages remain code with a Diagram type not supported label. Tessera does not run a fenced code block as a program. To draw a diagram by hand, with shapes, connectors and pages in a `.drawio` file, see [[editing/diagrams|Diagrams]].
 
 ## Change the colors
 
@@ -90,5 +90,6 @@ Themes set syntax colors through `--syntax-*` custom properties and the block ba
 - [[editing/math|Math]]
 - [[editing/markdown|Markdown basics]]
 - [[editing/visual-editing|Visual editing]]
+- [[editing/diagrams|Diagrams]]
 
 [Feature source](https://github.com/anilkeshwani/tessera/blob/main/docs/CODE_HIGHLIGHTING.md)

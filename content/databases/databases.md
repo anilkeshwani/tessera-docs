@@ -16,9 +16,9 @@ For Northlight, a supplier database can show the status and bag count from each 
 
 ## Choose a layout
 
-Table shows rows and columns, Board groups cards into lanes, Gallery shows cards with optional images and List shows compact lines. A database can contain several named views with different layouts.
+Table shows rows and columns, Board groups cards into lanes, Calendar places notes on dates, Gallery shows cards with optional images and List shows compact lines. A database can contain several named views with different layouts. [[databases/calendar-layout|Calendar layout]] covers the Calendar.
 
-Tessera has these four layouts. A calendar layout is not built. A database configuration does not copy the underlying note data into a separate store.
+A database configuration does not copy the underlying note data into a separate store.
 
 ## Open a row
 
@@ -32,5 +32,6 @@ The New button creates a note that matches the view's filters. A view can also n
 
 - [[databases/create-a-database|Create a database]]
 - [[databases/views-and-layouts|Views and layouts]]
+- [[databases/calendar-layout|Calendar layout]]
 - [[databases/side-peek|Side peek]]
 - [[editing/properties|Properties]]

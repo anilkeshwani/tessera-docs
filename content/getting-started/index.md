@@ -16,3 +16,5 @@ The macOS app is the main platform for this manual. Android, iOS and web builds 
 - [[getting-started/first-note|Your first note]]: Create a Markdown note, rename it and connect it to another note.
 - [[getting-started/existing-vault|Use an existing vault]]: Open Markdown files as a vault and choose whether to import existing settings.
 - [[getting-started/import-and-export|Import and export]]: Copy Markdown folders, convert links and export notes or vault files.
+- [[getting-started/home|Home]]: Start from recent notes, bookmarks and quick actions when no tab is open.
+- [[getting-started/remote-vaults|Remote vaults]]: Open a vault that lives on another machine over SSH.

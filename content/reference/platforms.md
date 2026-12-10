@@ -4,7 +4,7 @@ description: "Read the release status and storage limits for macOS, Android, iOS
 order: 8
 ---
 
-Tessera 0.2.0 focuses on the macOS app. The source also contains Android, iOS and web builds with the status below. The source is public under the MIT license.
+Tessera 0.6.0 focuses on the macOS app. The source also contains Android, iOS and web builds with the status below. The source is public under the MIT license.
 
 | Platform | Release status | Vault storage |
 | --- | --- | --- |
@@ -13,9 +13,21 @@ Tessera 0.2.0 focuses on the macOS app. The source also contains Android, iOS an
 | iOS | Partial; development paused and build unverified | App Documents, visible through Files under On My iPhone, Tessera |
 | Web/PWA | Built; development paused | Browser origin-private file system |
 
+## Feature availability
+
+| Feature | Where it is available |
+| --- | --- |
+| Remote vaults | macOS app only |
+| Links from other apps (`obsidian://`) | Installed macOS app only; the setting is disabled elsewhere |
+| Source control with native Git | macOS app only |
+| Encryption | Local vaults in the macOS app and in the browser. In the mobile app and in remote vaults, locked notes and folders show as locked and cannot be unlocked or created. Marked experimental |
+| Read aloud | System voices where the platform offers them; the browser build hides engines that need the desktop app. The voice lab trial and the native text menu entries are macOS app only |
+| Task reminders | Fire only while Tessera is open. The macOS app shows system notifications with Done and Snooze buttons; a browser shows a browser notification; a device that cannot show notifications shows the reminder inside Tessera |
+| Diagrams | Draw and edit in the macOS app and the web build; printing is in the desktop app. The web build opens a diagram only online or from the browser cache in a new session |
+
 ## Use macOS folders
 
-The desktop app watches the selected vault folder. Changes from a text editor or folder sync tool can appear in open vaults. Native Git requires the system Git program and belongs to this shell only.
+The desktop app watches the selected vault folder. Changes from a text editor or folder sync tool can appear in open vaults. Native Git requires the system Git program and belongs to this shell only. A remote vault opens a folder on another machine over SSH and keeps no copy of the whole vault on the Mac; see [[getting-started/remote-vaults|Remote vaults]].
 
 For Northlight, keep a complete folder backup before moving the vault between storage providers.
 
@@ -42,3 +54,5 @@ The phone layout uses drawers and a mobile editing toolbar. It does not display 
 - [[getting-started/install-macos|Install on macOS]]
 - [[git-and-sync/sync|Sync]]
 - [[getting-started/import-and-export|Import and export]]
+- [[getting-started/remote-vaults|Remote vaults]]
+- [[reference/privacy-and-network|Privacy and network]]

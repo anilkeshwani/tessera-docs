@@ -1,12 +1,12 @@
 ---
 title: "Tessera keymap"
-description: "All built-in command bindings for the Tessera preset, resolved for macOS, Windows and Linux in Tessera 0.2.0."
+description: "All built-in command bindings for the Tessera preset, resolved for macOS, Windows and Linux in Tessera 0.6.0."
 order: 2
 ---
 
-The Tessera preset is the default keymap. It includes two-step chords. These tables resolve the 0.2.0 keymap rules for each platform before user overrides. Unbound commands appear with no key.
+The Tessera preset is the default keymap. It includes two-step chords. These tables resolve the 0.6.0 keymap rules for each platform before user overrides. Commands without a binding show Unbound.
 
-Read each condition literally: `editorTextFocus` means the text editor has focus, `visualEditorTextFocus` means text in a visual editing surface has focus, `searchPanelFocus` means its find panel has focus and `activeViewType` identifies the active view. A blank condition means the binding is global. `!` means negation, `&&` means both conditions and `||` means either condition. Default chords that start with <kbd>Cmd+K</kbd> carry `!visualEditorTextFocus` because <kbd>Cmd+K</kbd> opens the link popover in visual editing text.
+Read each condition literally: `editorTextFocus` means the text editor has focus, `visualEditorTextFocus` means text in a visual editing surface has focus, `searchPanelFocus` means its find panel has focus and `activeViewType` identifies the active view. `editorFocus` means focus is inside an editor. `explorerFocus`, `canvasFocus` and `diagramFocus` mean focus is in the file explorer, a canvas or a diagram. A blank condition means the binding is global. `!` means negation, `&&` means both conditions and `||` means either condition. Default chords that start with <kbd>Cmd+K</kbd> carry `!visualEditorTextFocus` because <kbd>Cmd+K</kbd> opens the link popover in visual editing text.
 
 ## File explorer
 
@@ -38,9 +38,10 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Open link under cursor in new tab (`editor:follow-link-new-tab`) | <kbd>Option+Cmd+Enter</kbd> | <kbd>Ctrl+Alt+Enter</kbd> | <kbd>Ctrl+Alt+Enter</kbd> | `editorTextFocus` |
 | Open link under cursor to the right (`editor:follow-link-split`) | <kbd>Cmd+K</kbd> then <kbd>F12</kbd> | <kbd>Ctrl+K</kbd> then <kbd>F12</kbd> | <kbd>Ctrl+K</kbd> then <kbd>F12</kbd> | `(editorTextFocus) && !visualEditorTextFocus` |
 | Go to heading (`editor:go-to-heading`) | <kbd>Shift+Cmd+O</kbd> | <kbd>Ctrl+Shift+O</kbd> | <kbd>Ctrl+Shift+O</kbd> | `activeViewType == 'markdown'` |
-| Go to line (`editor:go-to-line`) | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> | `activeViewType == 'markdown'` |
+| Go to line (`editor:go-to-line`) | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> | `activeViewType == 'markdown' && !canvasFocus && !diagramFocus` |
+| Open home (`home:open`) | Unbound | Unbound | Unbound |  |
 | Random note: Open random note (`random-note:open`) | Unbound | Unbound | Unbound |  |
-| Open quick switcher (`switcher:open`) | <kbd>Cmd+P</kbd> | <kbd>Ctrl+P</kbd> | <kbd>Ctrl+P</kbd> |  |
+| Open quick switcher (`switcher:open`) | <kbd>Cmd+O</kbd><br /><kbd>Cmd+P</kbd> | <kbd>Ctrl+O</kbd><br /><kbd>Ctrl+P</kbd> | <kbd>Ctrl+O</kbd><br /><kbd>Ctrl+P</kbd> |  |
 
 ## General
 
@@ -72,8 +73,9 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 
 | Command | macOS | Windows | Linux | When |
 | --- | --- | --- | --- | --- |
-| Switch vault (`app:switch-vault`) | <kbd>Cmd+O</kbd> | <kbd>Ctrl+O</kbd> | <kbd>Ctrl+O</kbd> |  |
+| Switch vault (`app:switch-vault`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+O</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+O</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+O</kbd> | `!visualEditorTextFocus` |
 | Toggle zen mode (`app:toggle-zen-mode`) | <kbd>Cmd+K</kbd> then <kbd>Z</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Z</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Z</kbd> | `!visualEditorTextFocus` |
+| Open remote vault... (`remote:open-vault`) | Unbound | Unbound | Unbound |  |
 | Reset zoom (`window:reset-zoom`) | <kbd>Cmd+0</kbd> | <kbd>Ctrl+0</kbd> | <kbd>Ctrl+0</kbd> |  |
 | Zoom in (`window:zoom-in`) | <kbd>Cmd+=</kbd><br /><kbd>Shift+Cmd+=</kbd> | <kbd>Ctrl+=</kbd><br /><kbd>Ctrl+Shift+=</kbd> | <kbd>Ctrl+=</kbd><br /><kbd>Ctrl+Shift+=</kbd> |  |
 | Zoom out (`window:zoom-out`) | <kbd>Cmd+-</kbd> | <kbd>Ctrl+-</kbd> | <kbd>Ctrl+-</kbd> |  |
@@ -84,6 +86,7 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | --- | --- | --- | --- | --- |
 | Toggle left sidebar (`app:toggle-left-sidebar`) | <kbd>Cmd+B</kbd> | <kbd>Ctrl+B</kbd> | <kbd>Ctrl+B</kbd> | `!editorTextFocus` |
 | Toggle left sidebar (`app:toggle-left-sidebar`) | <kbd>Cmd+K</kbd> then <kbd>Cmd+B</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+B</kbd> | <kbd>Ctrl+K</kbd> then <kbd>Ctrl+B</kbd> | `!visualEditorTextFocus` |
+| Toggle ribbon (`app:toggle-ribbon`) | Unbound | Unbound | Unbound |  |
 | Toggle right sidebar (`app:toggle-right-sidebar`) | <kbd>Option+Cmd+B</kbd> | <kbd>Ctrl+Alt+B</kbd> | <kbd>Ctrl+Alt+B</kbd> |  |
 | Backlinks: show backlinks pane (`backlinks:open`) | <kbd>Shift+Cmd+B</kbd> | <kbd>Ctrl+Shift+B</kbd> | <kbd>Ctrl+Shift+B</kbd> |  |
 | Bookmarks: show bookmarks pane (`bookmarks:show`) | Unbound | Unbound | Unbound |  |
@@ -96,6 +99,7 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Tags: Merge tags... (`tags-view:merge-tags`) | Unbound | Unbound | Unbound |  |
 | Tags view: show tags (`tags-view:open`) | Unbound | Unbound | Unbound |  |
 | Tags: Rename tag... (`tags-view:rename-tag`) | Unbound | Unbound | Unbound |  |
+| Tasks: open pane (`tasks:open`) | Unbound | Unbound | Unbound |  |
 
 ## Appearance
 
@@ -107,7 +111,7 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Appearance: toggle margin notes (`appearance:layout-margin`) | Unbound | Unbound | Unbound |  |
 | Appearance: toggle index command palette (`appearance:layout-palette`) | Unbound | Unbound | Unbound |  |
 | Appearance: toggle recede while typing (`appearance:layout-recede`) | Unbound | Unbound | Unbound |  |
-| Appearance: reset layout to theme default (`appearance:layout-reset`) | Unbound | Unbound | Unbound |  |
+| Appearance: reset layout to theme settings (`appearance:layout-reset`) | Unbound | Unbound | Unbound |  |
 | Appearance: toggle rulers (`appearance:layout-rulers`) | Unbound | Unbound | Unbound |  |
 | Appearance: toggle concordance search results (`appearance:layout-searchResults`) | Unbound | Unbound | Unbound |  |
 | Appearance: toggle status bar readout (`appearance:layout-statusBar`) | Unbound | Unbound | Unbound |  |
@@ -147,7 +151,10 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Daily notes: Open today's daily note (`daily-notes:open-today`) | <kbd>Cmd+K</kbd> then <kbd>D</kbd> | <kbd>Ctrl+K</kbd> then <kbd>D</kbd> | <kbd>Ctrl+K</kbd> then <kbd>D</kbd> | `!visualEditorTextFocus` |
 | Daily notes: Open tomorrow's daily note (`daily-notes:open-tomorrow`) | Unbound | Unbound | Unbound |  |
 | Daily notes: Open yesterday's daily note (`daily-notes:open-yesterday`) | Unbound | Unbound | Unbound |  |
+| Copy as HTML source (`export:copy-html-source`) | Unbound | Unbound | Unbound |  |
+| Copy as rich text (`export:copy-rich-text`) | Unbound | Unbound | Unbound |  |
 | Export: Download this note as HTML (`export:note-html`) | Unbound | Unbound | Unbound |  |
+| Export: Download this note as HTML with contents (`export:note-html-toc`) | Unbound | Unbound | Unbound |  |
 | Export: Download the vault as a ZIP file (`export:vault-zip`) | Unbound | Unbound | Unbound |  |
 | File recovery: Open snapshots (`file-recovery:open`) | Unbound | Unbound | Unbound |  |
 | Importer: Convert links between Markdown and wikilink styles (`import:convert-links`) | Unbound | Unbound | Unbound |  |
@@ -159,6 +166,24 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Note composer: Extract current heading (`note-composer:extract-heading`) | Unbound | Unbound | Unbound |  |
 | Note composer: Extract current selection (`note-composer:extract-selection`) | Unbound | Unbound | Unbound |  |
 | Note composer: Merge current note into another file (`note-composer:merge`) | Unbound | Unbound | Unbound |  |
+| Read aloud: choose voice (`read-aloud:choose-voice`) | Unbound | Unbound | Unbound |  |
+| Read aloud: export engine trial notes (`read-aloud:export-ratings`) | Unbound | Unbound | Unbound |  |
+| Read aloud: speed up (`read-aloud:faster`) | Unbound | Unbound | Unbound |  |
+| Read aloud: go to the note being read (`read-aloud:go-to-note`) | Unbound | Unbound | Unbound |  |
+| Read aloud: measure engines on this Mac (`read-aloud:measure-engines`) | Unbound | Unbound | Unbound |  |
+| Read aloud: next sentence (`read-aloud:next-sentence`) | Unbound | Unbound | Unbound |  |
+| Read aloud: previous sentence (`read-aloud:previous-sentence`) | Unbound | Unbound | Unbound |  |
+| Read aloud: rate this voice (`read-aloud:rate-voice`) | Unbound | Unbound | Unbound |  |
+| Read aloud: read from cursor (`read-aloud:read-from-cursor`) | Unbound | Unbound | Unbound |  |
+| Read aloud: read from here (`read-aloud:read-from-here`) | Unbound | Unbound | Unbound |  |
+| Read aloud: read note from the top (`read-aloud:read-note`) | Unbound | Unbound | Unbound |  |
+| Read aloud: read current section (`read-aloud:read-section`) | Unbound | Unbound | Unbound |  |
+| Read aloud: read this section (`read-aloud:read-section-here`) | Unbound | Unbound | Unbound |  |
+| Read aloud: read selection (`read-aloud:read-selection`) | Unbound | Unbound | Unbound |  |
+| Read aloud: slow down (`read-aloud:slower`) | Unbound | Unbound | Unbound |  |
+| Read aloud: stop (`read-aloud:stop`) | Unbound | Unbound | Unbound |  |
+| Read aloud: play or pause (`read-aloud:toggle`) | <kbd>Cmd+K</kbd> then <kbd>A</kbd> | <kbd>Ctrl+K</kbd> then <kbd>A</kbd> | <kbd>Ctrl+K</kbd> then <kbd>A</kbd> | `!visualEditorTextFocus` |
+| Read aloud: toggle developer options (`read-aloud:toggle-developer-options`) | Unbound | Unbound | Unbound |  |
 | Slides: Start presentation (`slides:start`) | Unbound | Unbound | Unbound |  |
 | Templates: Insert template (`templates:insert`) | <kbd>Cmd+K</kbd> then <kbd>T</kbd> | <kbd>Ctrl+K</kbd> then <kbd>T</kbd> | <kbd>Ctrl+K</kbd> then <kbd>T</kbd> | `(editorTextFocus) && !visualEditorTextFocus` |
 | Templates: Insert current date (`templates:insert-date`) | Unbound | Unbound | Unbound |  |
@@ -178,9 +203,167 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 
 | Command | macOS | Windows | Linux | When |
 | --- | --- | --- | --- | --- |
+| Clear canvas selection (`canvas:clear-selection`) | <kbd>Esc</kbd> | <kbd>Esc</kbd> | <kbd>Esc</kbd> | `canvasFocus` |
 | Convert card to file (`canvas:convert-to-file`) | Unbound | Unbound | Unbound |  |
+| Delete canvas selection (`canvas:delete`) | <kbd>Delete</kbd><br /><kbd>Backspace</kbd> | <kbd>Delete</kbd><br /><kbd>Backspace</kbd> | <kbd>Delete</kbd><br /><kbd>Backspace</kbd> | `canvasFocus` |
+| Duplicate canvas selection (`canvas:duplicate`) | <kbd>Cmd+D</kbd> | <kbd>Ctrl+D</kbd> | <kbd>Ctrl+D</kbd> | `canvasFocus` |
+| Group canvas selection (`canvas:group`) | <kbd>Cmd+G</kbd> | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> | `canvasFocus` |
 | Create new canvas (`canvas:new`) | <kbd>Cmd+K</kbd> then <kbd>C</kbd> | <kbd>Ctrl+K</kbd> then <kbd>C</kbd> | <kbd>Ctrl+K</kbd> then <kbd>C</kbd> | `!visualEditorTextFocus` |
-| Zoom canvas to fit (`canvas:zoom-to-fit`) | Unbound | Unbound | Unbound |  |
+| Redo canvas change (`canvas:redo`) | <kbd>Shift+Cmd+Z</kbd><br /><kbd>Cmd+Y</kbd> | <kbd>Ctrl+Shift+Z</kbd><br /><kbd>Ctrl+Y</kbd> | <kbd>Ctrl+Shift+Z</kbd><br /><kbd>Ctrl+Y</kbd> | `canvasFocus` |
+| Select all canvas cards (`canvas:select-all`) | <kbd>Cmd+A</kbd> | <kbd>Ctrl+A</kbd> | <kbd>Ctrl+A</kbd> | `canvasFocus` |
+| Undo canvas change (`canvas:undo`) | <kbd>Cmd+Z</kbd> | <kbd>Ctrl+Z</kbd> | <kbd>Ctrl+Z</kbd> | `canvasFocus` |
+| Zoom canvas in (`canvas:zoom-in`) | <kbd>=</kbd><br /><kbd>Shift+=</kbd> | <kbd>=</kbd><br /><kbd>Shift+=</kbd> | <kbd>=</kbd><br /><kbd>Shift+=</kbd> | `canvasFocus` |
+| Zoom canvas out (`canvas:zoom-out`) | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> | `canvasFocus` |
+| Zoom canvas to fit (`canvas:zoom-to-fit`) | <kbd>Shift+1</kbd> | <kbd>Shift+1</kbd> | <kbd>Shift+1</kbd> | `canvasFocus` |
+| Zoom canvas to selection (`canvas:zoom-to-selection`) | <kbd>Shift+2</kbd> | <kbd>Shift+2</kbd> | <kbd>Shift+2</kbd> | `canvasFocus` |
+
+## Diagrams
+
+| Command | macOS | Windows | Linux | When |
+| --- | --- | --- | --- | --- |
+| Diagram: add to scratchpad (`diagrams:add-to-scratchpad`) | Unbound | Unbound | Unbound |  |
+| Arrange layout… (`diagrams:arrange-layout`) | Unbound | Unbound | Unbound |  |
+| Diagram: autosize (`diagrams:autosize`) | Unbound | Unbound | Unbound |  |
+| Diagram: balloon tree layout (`diagrams:balloon-tree-layout`) | Unbound | Unbound | Unbound |  |
+| Diagram: bring forward (`diagrams:bring-forward`) | <kbd>Cmd+]</kbd> | <kbd>Ctrl+]</kbd> | <kbd>Ctrl+]</kbd> | `diagramFocus` |
+| Diagram: bring to front (`diagrams:bring-to-front`) | <kbd>Shift+Option+Cmd+]</kbd> | <kbd>Ctrl+Shift+Alt+]</kbd> | <kbd>Ctrl+Shift+Alt+]</kbd> | `diagramFocus` |
+| Diagram: clear anchors (`diagrams:clear-anchors`) | Unbound | Unbound | Unbound |  |
+| Diagram: clear default style (`diagrams:clear-default-style`) | Unbound | Unbound | Unbound |  |
+| Diagram: clear waypoints (`diagrams:clear-waypoints`) | Unbound | Unbound | Unbound |  |
+| Diagram: collapse expand (`diagrams:collapse-expand`) | Unbound | Unbound | Unbound |  |
+| Diagram: compare with file (`diagrams:compare-with-file`) | Unbound | Unbound | Unbound |  |
+| Diagram: copy as image (`diagrams:copy-as-image`) | Unbound | Unbound | Unbound |  |
+| Diagram: copy as mermaid (`diagrams:copy-as-mermaid`) | Unbound | Unbound | Unbound |  |
+| Diagram: copy as svg (`diagrams:copy-as-svg`) | Unbound | Unbound | Unbound |  |
+| Diagram: copy as text (`diagrams:copy-as-text`) | Unbound | Unbound | Unbound |  |
+| Diagram: copy data (`diagrams:copy-data`) | Unbound | Unbound | Unbound |  |
+| Diagram: copy size (`diagrams:copy-size`) | Unbound | Unbound | Unbound |  |
+| Diagram: copy style (`diagrams:copy-style`) | <kbd>Option+Cmd+C</kbd> | <kbd>Ctrl+Alt+C</kbd> | <kbd>Ctrl+Alt+C</kbd> | `diagramFocus` |
+| Diagram: copy text style (`diagrams:copy-text-style`) | <kbd>Shift+Option+Cmd+C</kbd> | <kbd>Ctrl+Shift+Alt+C</kbd> | <kbd>Ctrl+Shift+Alt+C</kbd> | `diagramFocus` |
+| Diagram: custom zoom (`diagrams:custom-zoom`) | Unbound | Unbound | Unbound |  |
+| Diagram: delete (`diagrams:delete`) | <kbd>Delete</kbd><br /><kbd>Backspace</kbd> | <kbd>Delete</kbd><br /><kbd>Backspace</kbd> | <kbd>Delete</kbd><br /><kbd>Backspace</kbd> | `diagramFocus` |
+| Diagram: duplicate (`diagrams:duplicate`) | <kbd>Cmd+D</kbd> | <kbd>Ctrl+D</kbd> | <kbd>Ctrl+D</kbd> | `diagramFocus` |
+| Diagram: edit connection points (`diagrams:edit-connection-points`) | Unbound | Unbound | Unbound |  |
+| Diagram: edit data (`diagrams:edit-data`) | <kbd>Option+Cmd+M</kbd> | <kbd>Ctrl+Alt+M</kbd> | <kbd>Ctrl+Alt+M</kbd> | `diagramFocus` |
+| Diagram: edit geometry (`diagrams:edit-geometry`) | <kbd>Shift+Option+Cmd+M</kbd> | <kbd>Ctrl+Shift+Alt+M</kbd> | <kbd>Ctrl+Shift+Alt+M</kbd> | `diagramFocus` |
+| Diagram: edit label (`diagrams:edit-label`) | Unbound | Unbound | Unbound |  |
+| Diagram: edit layout (`diagrams:edit-layout`) | Unbound | Unbound | Unbound |  |
+| Diagram: edit link (`diagrams:edit-link`) | <kbd>Shift+Option+L</kbd> | <kbd>Shift+Alt+L</kbd> | <kbd>Shift+Alt+L</kbd> | `diagramFocus` |
+| Diagram: edit outline (`diagrams:edit-outline`) | Unbound | Unbound | Unbound |  |
+| Diagram: edit shape (`diagrams:edit-shape`) | Unbound | Unbound | Unbound |  |
+| Diagram: edit source (`diagrams:edit-source`) | Unbound | Unbound | Unbound |  |
+| Diagram: edit style (`diagrams:edit-style`) | <kbd>Option+Cmd+E</kbd> | <kbd>Ctrl+Alt+E</kbd> | <kbd>Ctrl+Alt+E</kbd> | `diagramFocus` |
+| Diagram: edit tooltip (`diagrams:edit-tooltip`) | Unbound | Unbound | Unbound |  |
+| Diagram: editor settings… (`diagrams:editor-settings`) | Unbound | Unbound | Unbound |  |
+| Diagram: enter group (`diagrams:enter-group`) | <kbd>Shift+Cmd+End</kbd> | <kbd>Ctrl+Shift+End</kbd> | <kbd>Ctrl+Shift+End</kbd> | `diagramFocus` |
+| Diagram: exit group (`diagrams:exit-group`) | <kbd>Shift+Cmd+Home</kbd> | <kbd>Ctrl+Shift+Home</kbd> | <kbd>Ctrl+Shift+Home</kbd> | `diagramFocus` |
+| Diagram: explore (`diagrams:explore`) | Unbound | Unbound | Unbound |  |
+| Diagram: explore mode (`diagrams:explore-mode`) | Unbound | Unbound | Unbound |  |
+| Diagram: export (`diagrams:export`) | Unbound | Unbound | Unbound |  |
+| Diagram: export again with the last settings (`diagrams:export-again`) | Unbound | Unbound | Unbound |  |
+| Diagram: find (`diagrams:find`) | <kbd>Cmd+F</kbd> | <kbd>Ctrl+F</kbd> | <kbd>Ctrl+F</kbd> | `diagramFocus` |
+| Diagram: fit page (`diagrams:fit-page`) | Unbound | Unbound | Unbound |  |
+| Diagram: fit page width (`diagrams:fit-page-width`) | Unbound | Unbound | Unbound |  |
+| Diagram: fit two pages (`diagrams:fit-two-pages`) | Unbound | Unbound | Unbound |  |
+| Diagram: flip horizontal (`diagrams:flip-horizontal`) | Unbound | Unbound | Unbound |  |
+| Diagram: flip vertical (`diagrams:flip-vertical`) | Unbound | Unbound | Unbound |  |
+| Diagram: focus mode (`diagrams:focus-mode`) | Unbound | Unbound | Unbound |  |
+| Diagram: focus the style panel (`diagrams:focus-style-panel`) | Unbound | Unbound | Unbound |  |
+| Diagram: format painter (`diagrams:format-painter`) | Unbound | Unbound | Unbound |  |
+| Diagram: formatted text (`diagrams:formatted-text`) | Unbound | Unbound | Unbound |  |
+| Diagram: group (`diagrams:group`) | <kbd>Cmd+G</kbd> | <kbd>Ctrl+G</kbd> | <kbd>Ctrl+G</kbd> | `diagramFocus` |
+| Diagram: hand tool (`diagrams:hand-tool`) | <kbd>H</kbd> | <kbd>H</kbd> | <kbd>H</kbd> | `diagramFocus` |
+| Diagram: home group (`diagrams:home-group`) | <kbd>Cmd+Home</kbd> | <kbd>Ctrl+Home</kbd> | <kbd>Ctrl+Home</kbd> | `diagramFocus` |
+| Import Visio, Gliffy or Lucidchart file… (`diagrams:import-foreign`) | Unbound | Unbound | Unbound |  |
+| Diagram: insert container (`diagrams:insert-container`) | Unbound | Unbound | Unbound |  |
+| Diagram: insert ellipse (`diagrams:insert-ellipse`) | <kbd>O</kbd> | <kbd>O</kbd> | <kbd>O</kbd> | `diagramFocus` |
+| Diagram: insert image (`diagrams:insert-image`) | Unbound | Unbound | Unbound |  |
+| Diagram: insert link (`diagrams:insert-link`) | Unbound | Unbound | Unbound |  |
+| Insert from Mermaid… (`diagrams:insert-mermaid`) | Unbound | Unbound | Unbound |  |
+| Diagram: insert note (`diagrams:insert-note`) | <kbd>N</kbd> | <kbd>N</kbd> | <kbd>N</kbd> | `diagramFocus` |
+| Diagram: insert rectangle (`diagrams:insert-rectangle`) | <kbd>R</kbd> | <kbd>R</kbd> | <kbd>R</kbd> | `diagramFocus` |
+| Diagram: insert rhombus (`diagrams:insert-rhombus`) | Unbound | Unbound | Unbound |  |
+| Diagram: insert table (`diagrams:insert-table`) | Unbound | Unbound | Unbound |  |
+| Diagram: insert template… (`diagrams:insert-template`) | Unbound | Unbound | Unbound |  |
+| Diagram: insert text (`diagrams:insert-text`) | <kbd>T</kbd> | <kbd>T</kbd> | <kbd>T</kbd> | `diagramFocus` |
+| Diagram: lock unlock (`diagrams:lock-unlock`) | <kbd>Cmd+L</kbd> | <kbd>Ctrl+L</kbd> | <kbd>Ctrl+L</kbd> | `diagramFocus` |
+| Diagram: mindmap layout (`diagrams:mindmap-layout`) | Unbound | Unbound | Unbound |  |
+| Create new diagram (`diagrams:new`) | <kbd>Cmd+K</kbd> then <kbd>N</kbd> | <kbd>Ctrl+K</kbd> then <kbd>N</kbd> | <kbd>Ctrl+K</kbd> then <kbd>N</kbd> | `!visualEditorTextFocus` |
+| Create diagram from template… (`diagrams:new-from-template`) | Unbound | Unbound | Unbound |  |
+| Diagram: new library (`diagrams:new-library`) | Unbound | Unbound | Unbound |  |
+| Diagram: open library (`diagrams:open-library`) | Unbound | Unbound | Unbound |  |
+| Diagram: page animation (`diagrams:page-animation`) | Unbound | Unbound | Unbound |  |
+| Diagram: page setup… (`diagrams:page-setup`) | Unbound | Unbound | Unbound |  |
+| Diagram: parallels layout (`diagrams:parallels-layout`) | Unbound | Unbound | Unbound |  |
+| Diagram: paste data (`diagrams:paste-data`) | Unbound | Unbound | Unbound |  |
+| Diagram: paste size (`diagrams:paste-size`) | Unbound | Unbound | Unbound |  |
+| Diagram: paste style (`diagrams:paste-style`) | <kbd>Option+Cmd+V</kbd> | <kbd>Ctrl+Alt+V</kbd> | <kbd>Ctrl+Alt+V</kbd> | `diagramFocus` |
+| Diagram: paste text style (`diagrams:paste-text-style`) | <kbd>Shift+Option+Cmd+V</kbd> | <kbd>Ctrl+Shift+Alt+V</kbd> | <kbd>Ctrl+Shift+Alt+V</kbd> | `diagramFocus` |
+| Diagram: present (`diagrams:present`) | <kbd>Option+Cmd+Enter</kbd> | <kbd>Ctrl+Alt+Enter</kbd> | <kbd>Ctrl+Alt+Enter</kbd> | `diagramFocus` |
+| Diagram: print or save as PDF… (`diagrams:print`) | <kbd>Option+Cmd+P</kbd> | <kbd>Ctrl+Alt+P</kbd> | <kbd>Ctrl+Alt+P</kbd> | `diagramFocus` |
+| Diagram: properties (`diagrams:properties`) | Unbound | Unbound | Unbound |  |
+| Diagram: read only (`diagrams:read-only`) | Unbound | Unbound | Unbound |  |
+| Diagram: redo (`diagrams:redo`) | <kbd>Shift+Cmd+Z</kbd><br /><kbd>Cmd+Y</kbd> | <kbd>Ctrl+Shift+Z</kbd><br /><kbd>Ctrl+Y</kbd> | <kbd>Ctrl+Shift+Z</kbd><br /><kbd>Ctrl+Y</kbd> | `diagramFocus` |
+| Diagram: remove format (`diagrams:remove-format`) | Unbound | Unbound | Unbound |  |
+| Diagram: remove from group (`diagrams:remove-from-group`) | Unbound | Unbound | Unbound |  |
+| Diagram: reset view (`diagrams:reset-view`) | Unbound | Unbound | Unbound |  |
+| Diagram: reset zoom (`diagrams:reset-zoom`) | <kbd>Shift+0</kbd> | <kbd>Shift+0</kbd> | <kbd>Shift+0</kbd> | `diagramFocus` |
+| Diagram: rotate edge (`diagrams:rotate-edge`) | Unbound | Unbound | Unbound |  |
+| Route around shapes (`diagrams:route-around`) | Unbound | Unbound | Unbound |  |
+| Diagram: run last layout (`diagrams:run-last-layout`) | Unbound | Unbound | Unbound |  |
+| Diagram: run layout (`diagrams:run-layout`) | Unbound | Unbound | Unbound |  |
+| Diagram: save a copy as… (`diagrams:save-copy`) | Unbound | Unbound | Unbound |  |
+| Diagram: save now (`diagrams:save-now`) | <kbd>Cmd+S</kbd> | <kbd>Ctrl+S</kbd> | <kbd>Ctrl+S</kbd> | `diagramFocus` |
+| Diagram: select all (`diagrams:select-all`) | <kbd>Cmd+A</kbd> | <kbd>Ctrl+A</kbd> | <kbd>Ctrl+A</kbd> | `diagramFocus` |
+| Diagram: select edges (`diagrams:select-edges`) | <kbd>Shift+Option+Cmd+E</kbd> | <kbd>Ctrl+Shift+Alt+E</kbd> | <kbd>Ctrl+Shift+Alt+E</kbd> | `diagramFocus` |
+| Diagram: select none (`diagrams:select-none`) | <kbd>Shift+Cmd+A</kbd> | <kbd>Ctrl+Shift+A</kbd> | <kbd>Ctrl+Shift+A</kbd> | `diagramFocus` |
+| Diagram: select tool (`diagrams:select-tool`) | <kbd>V</kbd> | <kbd>V</kbd> | <kbd>V</kbd> | `diagramFocus` |
+| Diagram: select vertices (`diagrams:select-vertices`) | <kbd>Shift+Cmd+I</kbd> | <kbd>Ctrl+Shift+I</kbd> | <kbd>Ctrl+Shift+I</kbd> | `diagramFocus` |
+| Diagram: send backward (`diagrams:send-backward`) | <kbd>Cmd+[</kbd> | <kbd>Ctrl+[</kbd> | <kbd>Ctrl+[</kbd> | `diagramFocus` |
+| Diagram: send to back (`diagrams:send-to-back`) | <kbd>Shift+Option+Cmd+[</kbd> | <kbd>Ctrl+Shift+Alt+[</kbd> | <kbd>Ctrl+Shift+Alt+[</kbd> | `diagramFocus` |
+| Diagram: set as default style (`diagrams:set-as-default-style`) | Unbound | Unbound | Unbound |  |
+| Diagram: search shapes (`diagrams:shape-search`) | Unbound | Unbound | Unbound |  |
+| Diagram: snap to grid (`diagrams:snap-to-grid`) | Unbound | Unbound | Unbound |  |
+| Diagram: style rules (`diagrams:style-rules`) | Unbound | Unbound | Unbound |  |
+| Diagram: swap (`diagrams:swap`) | Unbound | Unbound | Unbound |  |
+| Diagram: table delete column (`diagrams:table-delete-column`) | Unbound | Unbound | Unbound |  |
+| Diagram: table delete row (`diagrams:table-delete-row`) | Unbound | Unbound | Unbound |  |
+| Diagram: table insert column after (`diagrams:table-insert-column-after`) | Unbound | Unbound | Unbound |  |
+| Diagram: table insert column before (`diagrams:table-insert-column-before`) | Unbound | Unbound | Unbound |  |
+| Diagram: table insert row after (`diagrams:table-insert-row-after`) | Unbound | Unbound | Unbound |  |
+| Diagram: table insert row before (`diagrams:table-insert-row-before`) | Unbound | Unbound | Unbound |  |
+| Diagram: table merge cells (`diagrams:table-merge-cells`) | Unbound | Unbound | Unbound |  |
+| Diagram: table unmerge cells (`diagrams:table-unmerge-cells`) | Unbound | Unbound | Unbound |  |
+| Diagram: text outline (`diagrams:text-outline`) | Unbound | Unbound | Unbound |  |
+| Tidy connectors (`diagrams:tidy-connectors`) | Unbound | Unbound | Unbound |  |
+| Tidy up… (`diagrams:tidy-up`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle bold (`diagrams:toggle-bold`) | <kbd>Shift+Option+Cmd+B</kbd> | <kbd>Ctrl+Shift+Alt+B</kbd> | <kbd>Ctrl+Shift+Alt+B</kbd> | `diagramFocus` |
+| Diagram: toggle connection arrows (`diagrams:toggle-connection-arrows`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle connection points (`diagrams:toggle-connection-points`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle grid (`diagrams:toggle-grid`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle guides (`diagrams:toggle-guides`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle italic (`diagrams:toggle-italic`) | <kbd>Cmd+I</kbd> | <kbd>Ctrl+I</kbd> | <kbd>Ctrl+I</kbd> | `diagramFocus` |
+| Diagram: toggle layers (`diagrams:toggle-layers`) | <kbd>Shift+Cmd+L</kbd> | <kbd>Ctrl+Shift+L</kbd> | <kbd>Ctrl+Shift+L</kbd> | `diagramFocus` |
+| Diagram: toggle library (`diagrams:toggle-library`) | <kbd>Shift+Cmd+K</kbd> | <kbd>Ctrl+Shift+K</kbd> | <kbd>Ctrl+Shift+K</kbd> | `diagramFocus` |
+| Diagram: toggle minimap (`diagrams:toggle-minimap`) | <kbd>Shift+Cmd+M</kbd> | <kbd>Ctrl+Shift+M</kbd> | <kbd>Ctrl+Shift+M</kbd> | `diagramFocus` |
+| Diagram: toggle page view (`diagrams:toggle-page-view`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle pages (`diagrams:toggle-pages`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle rail (`diagrams:toggle-rail`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle ruler (`diagrams:toggle-ruler`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle style panel (`diagrams:toggle-style-panel`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle tags (`diagrams:toggle-tags`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle Mermaid text panel (`diagrams:toggle-text-panel`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle tooltips (`diagrams:toggle-tooltips`) | Unbound | Unbound | Unbound |  |
+| Diagram: toggle underline (`diagrams:toggle-underline`) | <kbd>Cmd+U</kbd> | <kbd>Ctrl+U</kbd> | <kbd>Ctrl+U</kbd> | `diagramFocus` |
+| Diagram: turn (`diagrams:turn`) | <kbd>Option+Cmd+R</kbd> | <kbd>Ctrl+Alt+R</kbd> | <kbd>Ctrl+Alt+R</kbd> | `diagramFocus` |
+| Diagram: undo (`diagrams:undo`) | <kbd>Cmd+Z</kbd> | <kbd>Ctrl+Z</kbd> | <kbd>Ctrl+Z</kbd> | `diagramFocus` |
+| Diagram: ungroup (`diagrams:ungroup`) | <kbd>Shift+Cmd+U</kbd> | <kbd>Ctrl+Shift+U</kbd> | <kbd>Ctrl+Shift+U</kbd> | `diagramFocus` |
+| Diagram: vertical text (`diagrams:vertical-text`) | Unbound | Unbound | Unbound |  |
+| Diagram: word wrap (`diagrams:word-wrap`) | Unbound | Unbound | Unbound |  |
+| Diagram: zoom in (`diagrams:zoom-in`) | <kbd>=</kbd> | <kbd>=</kbd> | <kbd>=</kbd> | `diagramFocus` |
+| Diagram: zoom out (`diagrams:zoom-out`) | <kbd>-</kbd> | <kbd>-</kbd> | <kbd>-</kbd> | `diagramFocus` |
+| Diagram: zoom to fit (`diagrams:zoom-to-fit`) | <kbd>Shift+1</kbd> | <kbd>Shift+1</kbd> | <kbd>Shift+1</kbd> | `diagramFocus` |
+| Diagram: zoom to selection (`diagrams:zoom-to-selection`) | <kbd>Shift+2</kbd> | <kbd>Shift+2</kbd> | <kbd>Shift+2</kbd> | `diagramFocus` |
 
 ## Editor
 
@@ -231,6 +414,7 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Editor: use visual editing (`editor:set-mode-visual`) | Unbound | Unbound | Unbound |  |
 | Remove heading (`editor:set-paragraph`) | <kbd>Option+Cmd+0</kbd> | <kbd>Ctrl+Alt+0</kbd> | <kbd>Ctrl+Alt+0</kbd> | `editorTextFocus` |
 | Show Markdown for this line (`editor:show-markdown-line`) | Unbound | Unbound | Unbound |  |
+| Shrink selection (`editor:shrink-selection`) | <kbd>Ctrl+Shift+Cmd+Left</kbd> | <kbd>Shift+Alt+Left</kbd> | <kbd>Shift+Alt+Left</kbd> | `editorTextFocus` |
 | Table: align center (`editor:table-align-center`) | Unbound | Unbound | Unbound |  |
 | Table: align left (`editor:table-align-left`) | Unbound | Unbound | Unbound |  |
 | Table: align right (`editor:table-align-right`) | Unbound | Unbound | Unbound |  |
@@ -282,8 +466,8 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 
 | Command | macOS | Windows | Linux | When |
 | --- | --- | --- | --- | --- |
-| Search current file (`editor:find`) | <kbd>Cmd+F</kbd> | <kbd>Ctrl+F</kbd> | <kbd>Ctrl+F</kbd> |  |
-| Find next (`editor:find-next`) | <kbd>Cmd+G</kbd> | <kbd>F3</kbd> | <kbd>F3</kbd> | `editorFocus \|\| activeViewType == 'markdown'` |
+| Search current file (`editor:find`) | <kbd>Cmd+F</kbd> | <kbd>Ctrl+F</kbd> | <kbd>Ctrl+F</kbd> | `!diagramFocus` |
+| Find next (`editor:find-next`) | <kbd>Cmd+G</kbd> | <kbd>F3</kbd> | <kbd>F3</kbd> | `editorFocus \|\| (activeViewType == 'markdown' && !canvasFocus && !diagramFocus)` |
 | Find previous (`editor:find-previous`) | <kbd>Shift+Cmd+G</kbd> | <kbd>Shift+F3</kbd> | <kbd>Shift+F3</kbd> | `editorFocus \|\| activeViewType == 'markdown'` |
 | Find: select all matches (`editor:find-select-all`) | <kbd>Option+Enter</kbd> | <kbd>Alt+Enter</kbd> | <kbd>Alt+Enter</kbd> | `searchPanelFocus` |
 | Find: toggle match case (`editor:find-toggle-case`) | <kbd>Option+Cmd+C</kbd> | <kbd>Alt+C</kbd> | <kbd>Alt+C</kbd> | `searchPanelFocus` |
@@ -377,6 +561,46 @@ Read each condition literally: `editorTextFocus` means the text editor has focus
 | Graph: previous preset (`graph:preset-previous`) | Unbound | Unbound | Unbound |  |
 | Graph: save current settings as preset (`graph:preset-save`) | Unbound | Unbound | Unbound |  |
 | Graph view: Show graph settings (`graph:show-settings`) | Unbound | Unbound | Unbound |  |
+
+## PDF
+
+| Command | macOS | Windows | Linux | When |
+| --- | --- | --- | --- | --- |
+| PDF: copy link to current page (`pdf:copy-page-link`) | Unbound | Unbound | Unbound |  |
+| PDF: extract highlights to note (`pdf:extract-highlights`) | Unbound | Unbound | Unbound |  |
+| PDF: find in document (`pdf:find`) | Unbound | Unbound | Unbound |  |
+| PDF: redo annotation change (`pdf:redo`) | Unbound | Unbound | Unbound |  |
+| PDF: rotate clockwise (`pdf:rotate-clockwise`) | Unbound | Unbound | Unbound |  |
+| PDF: rotate counterclockwise (`pdf:rotate-counterclockwise`) | Unbound | Unbound | Unbound |  |
+| PDF: toggle annotations (`pdf:toggle-annotations`) | Unbound | Unbound | Unbound |  |
+| PDF: toggle dark pages (`pdf:toggle-dark-pages`) | Unbound | Unbound | Unbound |  |
+| PDF: toggle pages and contents (`pdf:toggle-pages`) | Unbound | Unbound | Unbound |  |
+| PDF: include PDFs in vault search (on or off) (`pdf:toggle-vault-search`) | Unbound | Unbound | Unbound |  |
+| PDF: undo annotation change (`pdf:undo`) | Unbound | Unbound | Unbound |  |
+
+## Tasks
+
+| Command | macOS | Windows | Linux | When |
+| --- | --- | --- | --- | --- |
+| Tasks: cycle priority of current task (`tasks:cycle-priority`) | Unbound | Unbound | Unbound |  |
+| Tasks: insert task list block (`tasks:insert-query`) | Unbound | Unbound | Unbound |  |
+| Tasks: set due date on current line (`tasks:set-due`) | Unbound | Unbound | Unbound |  |
+| Tasks: set scheduled date on current line (`tasks:set-scheduled`) | Unbound | Unbound | Unbound |  |
+| Tasks: set status of current task (`tasks:set-status`) | Unbound | Unbound | Unbound |  |
+| Tasks: show missed reminders (`tasks:show-missed`) | Unbound | Unbound | Unbound |  |
+| Tasks: toggle done (`tasks:toggle-done`) | Unbound | Unbound | Unbound |  |
+
+## Encryption
+
+| Command | macOS | Windows | Linux | When |
+| --- | --- | --- | --- | --- |
+| Encryption: Change password (`encryption:change-password`) | Unbound | Unbound | Unbound |  |
+| Encryption: Encrypt this note (`encryption:encrypt-note`) | Unbound | Unbound | Unbound |  |
+| Encryption: Lock all (`encryption:lock-all`) | Unbound | Unbound | Unbound |  |
+| Encryption: Lock a folder (`encryption:lock-folder`) | Unbound | Unbound | Unbound |  |
+| Encryption: Make a new recovery key (`encryption:new-recovery-key`) | Unbound | Unbound | Unbound |  |
+| Encryption: Remove encryption from this note (`encryption:remove`) | Unbound | Unbound | Unbound |  |
+| Encryption: Unlock (`encryption:unlock`) | Unbound | Unbound | Unbound |  |
 
 ## Tabs and panes
 

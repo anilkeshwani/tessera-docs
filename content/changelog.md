@@ -11,11 +11,11 @@ Tessera 0.6.0 adds five features: tasks with repeats and reminders, a PDF reader
 
 | Change | Behavior |
 | --- | --- |
-| Tasks | Every checkbox is a task with a due date, priority, repeat rule and reminder stored on its own line. The Tasks pane groups and filters tasks, and a `tasks` code block runs a query inside a note. Reminders arrive as system notifications while Tessera is running. |
-| PDF reader | PDFs open in Tessera's reader with text selection, find, an outline and page links. Highlights, underlines, strikethroughs, rectangles and notes are saved in a Markdown note beside the PDF, and the PDF file is never changed. A setting adds PDF text to vault search. |
-| Diagrams | `.drawio` files open in a diagram editor with a toolbar, shape library, style panel, layers and pages. Diagrams embed in notes and export to SVG, PNG and PDF. Two versions of a diagram can be compared shape by shape, and a shape can link to a note. |
-| Read aloud | Tessera reads a note, a section, a selection or the text from the cursor with the system voices and highlights the sentence being spoken. Nothing is sent to the network. |
-| Encrypted notes and locked folders | A note can be protected with a password and a folder can be locked. Files are encrypted on disk in the `age` format, and setup shows a recovery key first. This feature is experimental: keep a backup of anything you encrypt. |
+| [[editing/tasks|Tasks]] | Every checkbox is a task with a due date, priority, repeat rule and reminder stored on its own line. The Tasks pane groups and filters tasks, and a `tasks` code block runs a query inside a note. Reminders arrive as system notifications while Tessera is running. |
+| [[editing/pdf-reader|PDF reader]] | PDFs open in Tessera's reader with text selection, find, an outline and page links. Highlights, underlines, strikethroughs, rectangles and notes are saved in a Markdown note beside the PDF, and the PDF file is never changed. A setting adds PDF text to vault search. |
+| [[editing/diagrams|Diagrams]] | `.drawio` files open in a diagram editor with a toolbar, shape library, style panel, layers and pages. Diagrams embed in notes and export to SVG, PNG and PDF. Two versions of a diagram can be compared shape by shape, and a shape can link to a note. |
+| [[editing/read-aloud|Read aloud]] | Tessera reads a note, a section, a selection or the text from the cursor with the system voices and highlights the sentence being spoken. Nothing is sent to the network. |
+| [[editing/encrypted-notes|Encrypted notes and locked folders]] | A note can be protected with a password and a folder can be locked. Files are encrypted on disk in the `age` format, and setup shows a recovery key first. This feature is experimental: keep a backup of anything you encrypt. |
 
 The "Vim key bindings" switch in Settings is removed. It never enabled Vim editing.
 
@@ -47,7 +47,7 @@ Tessera 0.4.0 opens a vault that lives on another machine, over SSH. The macOS a
 
 | Change | Behavior |
 | --- | --- |
-| Open remote vault | Enter a host as `user@host` or an alias from `~/.ssh/config`, browse the server's folders and open one as a vault. Tessera runs your own `ssh` and never asks for a password. |
+| [[getting-started/remote-vaults|Open remote vault]] | Enter a host as `user@host` or an alias from `~/.ssh/config`, browse the server's folders and open one as a vault. Tessera runs your own `ssh` and never asks for a password. |
 | Server requirements | The server needs Node 20 or later, and Git 2.31 or later for Git features. The first connection installs a small server program in your home folder there. It runs only while a vault is open and opens no port. |
 | Features | Notes, links, search, the graph, canvases, databases and Source Control work as they do in a local vault. Commits, pulls and pushes run on the server. |
 | Saving | A save never overwrites a change made on the server. Tessera merges the server's change into the note, and keeps the server's version as a conflict copy when both sides changed the same lines. |
@@ -63,9 +63,9 @@ Tessera 0.3.0 adds a Home page, a Tasks pane with due dates, a database calendar
 
 | Change | Behavior |
 | --- | --- |
-| Home | Home opens in a vault with no tabs to restore and when you close the last tab. It lists recent notes, recently edited notes and bookmarks beside quick actions. Settings, General, Empty workspace can keep the workspace blank instead. |
-| Tasks pane | The pane lists every task in the vault, grouped by due date. Live preview renders custom task statuses such as `[-]` and `[!]` as checkboxes. |
-| Database calendar | The Calendar layout shows notes on a month grid, a week or day timeline or an agenda. Drag an entry to reschedule it. |
+| [[getting-started/home|Home]] | Home opens in a vault with no tabs to restore and when you close the last tab. It lists recent notes, recently edited notes and bookmarks beside quick actions. Settings, General, Empty workspace can keep the workspace blank instead. |
+| [[navigating/tasks-pane|Tasks pane]] | The pane lists every task in the vault, grouped by due date. Live preview renders custom task statuses such as `[-]` and `[!]` as checkboxes. |
+| [[databases/calendar-layout|Database calendar]] | The Calendar layout shows notes on a month grid, a week or day timeline or an agenda. Drag an entry to reschedule it. |
 | Database groups | In a grouped Table, List or Gallery, drag a row or card onto another group to change its group. Boards show dates on cards and move several selected cards together. |
 | Canvas | Links inside [[navigating/canvas|canvas]] cards appear in backlinks and the graph, and renaming a note rewrites them. Canvas keys are commands you can rebind. |
 | Links and export | `obsidian://` and `tessera://` links in notes open notes, searches and daily notes. Copy as rich text pastes a note with its formatting into other apps, and HTML export adds heading anchors and a table of contents. |

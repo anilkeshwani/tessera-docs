@@ -1,14 +1,14 @@
 ---
 title: "Settings reference"
-description: "Settings by tab with the defaults used in Tessera 0.2.0."
+description: "Settings by tab with the defaults used in Tessera 0.6.0."
 order: 5
 ---
 
-Settings apply to the open vault unless a row says that the choice belongs to the device. Open settings with <kbd>Cmd+,</kbd> in the Tessera keymap. The tables give untouched defaults for version 0.2.0; an import or an existing settings file can change the values you see. The Settings window has a search box that filters the rows of every tab.
+Settings apply to the open vault unless a row says that the choice belongs to the device. Open settings with <kbd>Cmd+,</kbd> in the Tessera keymap. The tables give untouched defaults for version 0.6.0; an import or an existing settings file can change the values you see. The Settings window has a search box that filters the rows of every tab.
 
 Tessera saves general preferences in `.tessera/settings.json`. Property types and keybindings have separate files. Feature changes require reopening the vault.
 
-The tabs appear in this order. The first group has no heading: General, Editor, Files and links, Appearance, CSS snippets, Keyboard shortcuts and Import from Obsidian. The Features group lists Feature toggles, then the tabs of the features that are on: Periodic notes, Templates, Unique note creator, Note composer and File recovery. The Plugins and sync group lists Plugins and Sync. Themes live inside the Appearance tab. Most rows show a reset button while their value differs from the default.
+The tabs appear in this order. The first group has no heading: General, Editor, Files and links, Appearance, CSS snippets, Keyboard shortcuts, Import from Obsidian and Encryption. The Features group lists Feature toggles, then the tabs of the features that are on: Periodic notes, Templates, Tasks, Unique note creator, Note composer, Read aloud, File recovery and PDF reader. The Plugins and sync group lists Plugins and Sync. Themes live inside the Appearance tab. Most rows show a reset button while their value differs from the default.
 
 ## General
 
@@ -18,6 +18,7 @@ The Window block, then a read-only About block.
 
 | Setting | Default | Purpose or stored value |
 | --- | --- | --- |
+| Empty workspace | Home | Choose Home or Nothing for what shows when no tab is open; `appearance.emptyWorkspace` (`home`, `none`) |
 | Show ribbon | On | Show the column of action icons at the far left; `appearance.showRibbon` |
 | Show tab title bar | On | Show navigation and title above each tab; `appearance.showTabTitleBar` |
 | Show status bar | On | Show word count, indexing progress and sync state along the bottom; `appearance.showStatusBar` |
@@ -45,7 +46,6 @@ The Window block, then a read-only About block.
 | Show relative dates | Off | Show today, yesterday and nearby days within a week; hover shows the full date; `editor.relativeDates` |
 | Spellcheck | On | Underline misspelled words while you type; `editor.spellcheck` |
 | Strict line breaks | Off | When on, ignore single line breaks in Reading view; `editor.strictLineBreaks` |
-| Vim key bindings | Off | Stored switch; this release has no implemented Vim editing keymap; `editor.vimMode` |
 
 ### Display
 
@@ -135,6 +135,14 @@ The Window block, then a read-only About block.
 | Confirm before deleting | On | Ask before deleting files or folders; `files.confirmDelete` |
 | Deleted files | Move to system trash | Also offers Move to .trash in the vault and Delete permanently; `files.trash` (`system`, `vault`, `permanent`) |
 
+### Links from other apps
+
+This heading appears only in the installed macOS app.
+
+| Setting | Default | Purpose or stored value |
+| --- | --- | --- |
+| Open Obsidian links in Tessera | Off | Make Tessera the macOS handler for `obsidian://` links from other apps, such as the Obsidian Web Clipper; Obsidian does not receive them while this is on, and Tessera asks before a link writes to a vault; the row is disabled outside the installed app; kept by the app on this device, not in the vault |
+
 ## Appearance
 
 The tab has the headings Color, Theme, Layout, Text and Fonts.
@@ -144,13 +152,13 @@ The tab has the headings Color, Theme, Layout, Text and Fonts.
 | Setting | Default | Purpose or stored value |
 | --- | --- | --- |
 | Base color scheme | System | Choose Light, Dark or System; a theme with a single scheme sets the scheme; `appearance.theme` (`light`, `dark`, `system`) |
-| Accent color | Theme default | Choose Theme, a named swatch (Violet, Blue, Teal, Green, Amber, Red, Pink or Slate) or Custom; the active theme can rename the row and supply its own swatches; `appearance.accent` (empty) |
+| Accent color | From the theme | Choose From theme, a named swatch (Violet, Blue, Teal, Green, Amber, Red, Pink or Slate) or Custom; the active theme can rename the row and supply its own swatches; `appearance.accent` (empty) |
 
 ### Theme
 
 | Setting | Default | Purpose or stored value |
 | --- | --- | --- |
-| Theme | Default | Choose a theme card; hovering a card previews it and a click keeps it; `appearance.themeName` (empty for Default) |
+| Theme | Mosaic | Choose a theme card; hovering a card previews it and a click keeps it; Vanilla is the plain theme; `appearance.themeName` (`builtin:` plus the theme ID for built-in themes; empty for Vanilla) |
 | Reload themes | Action | Reload theme files from the vault |
 | Open themes folder | Action | Shown where the app can open folders |
 
@@ -174,7 +182,7 @@ The tab has the headings Color, Theme, Layout, Text and Fonts.
 
 ### Layout rows
 
-The Layout heading of the Appearance tab has one select for each layout option. Each select offers Default (the active theme's value) and every explicit value. Picking a value stores it in `appearance.layout.<option>` and wins over the theme. Picking Default removes the override. A theme can set any option in its manifest, so a theme change carries through to every row you left on Default. Reset layout to theme default clears all overrides.
+The Layout heading of the Appearance tab has one select for each layout option. Each select offers Theme setting (the active theme's value) and every explicit value. Picking a value stores it in `appearance.layout.<option>` and wins over the theme. Picking Theme setting removes the override. A theme can set any option in its manifest, so a theme change carries through to every row you left on Theme setting. Reset layout to theme settings clears all overrides.
 
 | Setting | Choices | Default without a theme |
 | --- | --- | --- |
@@ -194,7 +202,7 @@ The Layout heading of the Appearance tab has one select for each layout option. 
 | Start screen | Standard, Title page, Mosaic, Console | Standard |
 | Sidebar vibrancy | Off, Sidebar | Off (macOS desktop app only) |
 
-The Folder colors row, when on, adds a Colors by folder list under the Layout rows. It shows each top-level folder with a select of nine colors (Cobalt, Celadon, Verdigris, Ochre, Oxblood, Aubergine, Slate, Rose and Sienna) and a button that returns the folder to an automatic color. A choice pins the folder to that color and is stored in `data["folder-colors"]`. The built-in Mosaic skin turns Folder colors on.
+The Folder colors row, when on, adds a Colors by folder list under the Layout rows. It shows each top-level folder with a select of nine colors (Cobalt, Celadon, Verdigris, Ochre, Oxblood, Aubergine, Slate, Rose and Sienna) and a button that returns the folder to an automatic color. A choice pins the folder to that color and is stored in `data["folder-colors"]`. The Mosaic theme, the default, turns Folder colors on.
 
 ## CSS snippets
 
@@ -219,6 +227,18 @@ The Folder colors row, when on, adds a Colors by folder list under the Layout ro
 | --- | --- | --- |
 | Import settings | Action | Read supported `.obsidian/` files and apply them to Tessera; the source files stay unchanged |
 
+## Encryption
+
+Encryption is experimental. The tab is not tied to a feature toggle. The settings apply to this vault and are stored in `data.encryption`.
+
+| Setting | Default | Purpose or stored value |
+| --- | --- | --- |
+| Lock after inactivity | 15 minutes | Lock every unlocked folder and note after this long without typing or clicking; choices are 1 minute, 5 minutes, 15 minutes, 1 hour and Never; `idleMinutes` |
+| Lock when the computer sleeps | On | Also lock when the window stays hidden for the time above; `lockOnSleep` |
+| Hide file names in new locked folders | Off | Give files random names on disk, so a folder reveals only how many files it holds and their sizes; `hideNames` |
+
+Under the heading Locked folders and notes, each lock has a row with its file count and the buttons Change password and Lock or Unlock. The tab ends with a note that encrypted files use the open `age` format and the experimental notice. See [[editing/encrypted-notes|Encrypted notes and locked folders]].
+
 ## Feature toggles
 
 Each row has the feature name and an on and off switch. Changes apply after you reopen the vault. The list shows these optional features in this order.
@@ -233,10 +253,12 @@ Each row has the feature name and an on and off switch. Changes apply after you 
 | Outgoing links | On | `features["outgoing-links"]` |
 | Tags view | On | `features["tags-view"]` |
 | Outline | On | `features["outline"]` |
+| Tasks | On | `features["tasks"]` |
 | Properties view | On | `features["properties-view"]` |
 | Footnotes view | On | `features["footnotes-view"]` |
 | Graph view | On | `features["graph"]` |
 | Canvas | On | `features["canvas"]` |
+| Diagrams | On | `features["diagrams"]` |
 | Databases | On | `features["bases"]` |
 | Periodic notes | On | `features["daily-notes"]` |
 | Templates | On | `features["templates"]` |
@@ -247,12 +269,13 @@ Each row has the feature name and an on and off switch. Changes apply after you 
 | Workspaces | Off | `features["workspaces"]` |
 | Slides | On | `features["slides"]` |
 | Audio recorder | Off | `features["audio-recorder"]` |
+| Read aloud | On | `features["read-aloud"]` |
 | Web viewer | Off | `features["web-viewer"]` |
 | Import and export | On | `features["import-export"]` |
 | URI handling | On | `features["uri"]` |
 | Sync | Off | `features["sync"]` |
 
-Source control exists in the desktop app only. Always-on shell and customization components are outside the optional feature list. Periodic notes uses the feature ID `daily-notes`.
+Source control exists in the desktop app only. Always-on components are outside the optional feature list: Home, the PDF reader, Encryption, Plugins, CSS snippets, themes and the Obsidian settings import. Periodic notes uses the feature ID `daily-notes`.
 
 ## Periodic notes
 
@@ -297,6 +320,36 @@ The Template variables block lists `{{title}}`, `{{time}}`, `{{date}}`, `{{start
 | Add folder rule | No rules | Each rule has an enable switch, Folder and subfolders, Template, move up and down and delete; the most specific folder rule wins and, for one folder, the first enabled rule; `templates.rules` |
 | Try a new-note path | `Projects/Example.md` | Check which rule a path would use; not stored |
 
+## Tasks
+
+The tab appears while the Tasks feature is on. Settings are stored in `data.tasks`. See [[editing/tasks|Task dates, repeats and reminders]].
+
+### Writing tasks
+
+| Setting | Default | Purpose or stored value |
+| --- | --- | --- |
+| Field style | Emoji | Choose Emoji (`📅 2026-12-24`) or Inline fields (`[due:: 2026-12-24]`) for fields Tessera adds; fields already in a line keep their style; `format` (`emoji`, `dataview`) |
+| Add the done date | On | Write today's date when a task with a date, repeat, priority or other field is completed or cancelled; `stampDone` |
+| Date plain checklist items too | Off | Also add the done date to checklist items that have no task fields; `stampPlain` |
+| Date suggestions | `@` | Characters that open suggestions for dates, times, repeats and priorities on a task line; up to three characters; empty turns suggestions off; `trigger` |
+| Show chips in live preview | On | Show dates, repeats and priorities as small labels until the cursor enters the line; `chips` |
+
+### Repeating tasks
+
+| Setting | Default | Purpose or stored value |
+| --- | --- | --- |
+| Next task goes | Above the completed task | Also offers Below the completed task; `placement` (`above`, `below`) |
+| Skip past dates | Off | When a late repeating task is completed, give the next one a date after today; rules that end in "when done" always count from today; `skipPast` |
+
+### Reminders
+
+| Setting | Default | Purpose or stored value |
+| --- | --- | --- |
+| Reminders | On | Show reminders as notifications; they fire while Tessera is open, and reminders missed while it was closed collect in a list in the status bar; nothing is sent over the network; `reminders` |
+| Default time | 09:00 | Time for reminders that name a day without a time; `defaultTime` |
+| Remind about every due task | Off | Also remind at the default time on the day each open task is due, without a reminder field; `remindAllDue` |
+| Test notification | Action | Send shows a sample reminder now; shown where the device can show notifications |
+
 ## Unique note creator
 
 | Setting | Default | Purpose or stored value |
@@ -313,6 +366,32 @@ The Template variables block lists `{{title}}`, `{{time}}`, `{{date}}`, `{{start
 | Template for extracted text | `{{content}}` | Variables are `{{content}}`, `{{fromTitle}}`, `{{newTitle}}` and `{{date}}` or `{{date:FORMAT}}`; `data.noteComposer.template` |
 | Confirm before merging | On | Show how many notes link to the note that is merged away; `data.noteComposer.confirmMerge` |
 
+## Read aloud
+
+The tab appears while the Read aloud feature is on. Settings are stored in `data["read-aloud"]`. See [[editing/read-aloud|Read aloud]].
+
+| Setting | Default | Purpose or stored value |
+| --- | --- | --- |
+| Engine | System voices | The voices installed on the device; the list can show more engines in the desktop app |
+| Voice | First voice of the engine | Switching voice while reading restarts the current sentence; `voices` |
+| Speed | 1x | Choices run from 0.75x to 3x; faster speeds keep the voice's pitch; `rate` |
+| Volume | 100% | Relative to the system volume, in steps of 5%; `volume` |
+| Expand numbers and abbreviations | On | Say `$4.2M` as 4.2 million dollars and `Q3` as Q three before the voice reads it; `normalize` |
+| Highlight the sentence | On | Mark the sentence being read in reading view and in the editor; `highlight` |
+| Follow the reading position | On | Scroll the note along; scrolling by hand pauses this until you choose Back to reading position; `followScroll` |
+| Tables | Automatic | Automatic reads tables of up to 8 rows and 5 columns row by row and announces larger ones; also Read row by row and Skip; `prep.tables` |
+| Read code blocks | Off | Off announces each block, for example "Code block, Python, 12 lines"; `prep.readCode` |
+| Read math | Off | Off says "equation" in place of each formula; `prep.readMath` |
+| Read footnotes | Off | Read footnote text where it is written; footnote numbers are never read; `prep.readFootnotes` |
+| Say "Section" before headings | Off | `prep.headingCue` |
+| Say "done" or "to do" before tasks | Off | `prep.taskCues` |
+| Read the title property first | Off | `prep.frontmatterTitle` |
+| Skip web clipping leftovers | On | Drop share buttons, navigation lists and photo credits that clipped articles carry; `prep.clipperCleanup` |
+| Rate voices while listening | Off | Add a star button to the player for rating voices; ratings stay on this device until you export them; `trial` |
+| Export ratings | Action | Export as note creates a note with a summary per voice |
+
+The macOS desktop app also shows a Voice lab trial block for trying other voices from a folder you supply. It is a trial and not needed for normal use.
+
 ## File recovery
 
 | Setting | Default | Purpose or stored value |
@@ -320,6 +399,14 @@ The Template variables block lists `{{title}}`, `{{time}}`, `{{date}}`, `{{start
 | Snapshot interval | 5 minutes | Minutes between snapshots of one note while you edit it; `data.fileRecovery.intervalMinutes` |
 | Keep history | 7 days | Days to keep snapshots; `data.fileRecovery.keepDays` |
 | Clear history | Action | Delete every snapshot of the vault after confirmation; snapshots live in this device's browser storage, not in the vault |
+
+## PDF reader
+
+The tab is always present. See [[editing/pdf-reader|PDF reader]].
+
+| Setting | Default | Purpose or stored value |
+| --- | --- | --- |
+| Include PDFs in vault search | Off | Extract the text of every PDF in the background and add it to search results, one line per page; files over 50 MB are skipped and text stops at 500,000 characters per file; `data.pdf.indexText` |
 
 ## Plugins
 
@@ -366,6 +453,21 @@ Two commands store a preference in `data.git`. They run from the command palette
 | Change markers in the editor | On | `data.git.gutter`; toggle with Git: Toggle change markers in the editor |
 | Blame for current note | Off | `data.git.blame`; toggle with Git: Toggle blame for current note |
 
+## Diagrams
+
+Diagrams have no Settings tab. The command palette entry "Diagram: editor settings..." opens the Editor settings dialog while a diagram is open. The choices apply to every diagram in the vault and are stored in `data["diagrams:view"]`. See [[editing/diagrams|Diagrams]].
+
+| Setting | Default | Purpose or stored value |
+| --- | --- | --- |
+| Units | Pixels (px) | Units for rulers and measurements; also points, inches, millimeters, centimeters and meters; `units` |
+| Zoom with mouse wheel | Off | Zoom when you turn the wheel without a modifier key; `zoomWheel` |
+| Animations | On | Animate editor transitions; `animations` |
+| Guides | On | Show alignment guides while moving shapes; `guides` |
+| Connection arrows | On | Show arrows for adding a connector to a shape; `connectionArrows` |
+| Connection points | On | Show anchors where connectors can attach; `connectionPoints` |
+| Tooltips | On | Show notes when you hover over a shape or connector; `tooltips` |
+| Ruler | Off | Show rulers along the edges of the canvas; `ruler` |
+
 ## Graph settings
 
 Graph options belong to the Graph settings pane, which edits the active graph tab. Global and local graphs keep separate options in `data.graph`. The pane has the sections Presets, Filters, Local graph, Groups, Link types, Display, Forces and Actions. The Presets section appears when the graph tab supports presets. A graph holds at most 64 groups.
@@ -375,6 +477,8 @@ Graph options belong to the Graph settings pane, which edits the active graph ta
 | Search | `""` | `""` |
 | Tags | Off | Off |
 | Attachments | Off | Off |
+| Canvases | On | On |
+| Diagrams | On | On |
 | Existing files only | On | On |
 | Orphans | Off | Off |
 | Groups | `[]` | `[]` |
@@ -400,6 +504,8 @@ The Actions section has the buttons Animate, Unpin all and Restore defaults.
 - [[reference/keyboard-shortcuts|Keyboard shortcuts]]
 - [[appearance/themes|Themes]]
 - [[git-and-sync/sync|Sync]]
+- [[editing/tasks|Task dates, repeats and reminders]]
+- [[editing/read-aloud|Read aloud]]
 - [[navigating/graph-view|Graph view]]
 
 [Default settings](https://github.com/anilkeshwani/tessera/blob/main/src/core/settings.ts) · [Settings tabs](https://github.com/anilkeshwani/tessera/blob/main/src/features/core/settings/index.tsx)

@@ -23,7 +23,7 @@ Without a view name, `![[Supplier register.base]]` uses the first view. A fenced
 | `properties` | Property configuration, including `displayName` |
 | `summaries` | Custom summary expressions |
 | `views` | List of named views |
-| `views[].type` | `table`, `kanban`, `cards` or `list` |
+| `views[].type` | `table`, `kanban`, `calendar`, `cards` or `list` |
 | `views[].order` | Displayed property IDs in order |
 | `views[].sort` | Ordered property and direction rules |
 | `views[].groupBy` | Group property and direction |
@@ -36,7 +36,9 @@ Filters can be expressions or groups under `and`, `or` or `not`. A `not` group r
 
 ## Preserve app-specific options
 
-Tessera patches the previous YAML when saving so comments, unknown keys and ordering can survive. Tessera-specific display data lives under each view's `tessera` key: `template`, `columnTypes`, `wrap`, `numberFormat`, `optionColors` and `collapsed`.
+Tessera patches the previous YAML when saving so comments, unknown keys and ordering can survive. Tessera-specific display data lives under each view's `tessera` key: `template`, `columnTypes`, `wrap`, `numberFormat`, `optionColors`, `collapsed`, `board` and `calendar`. `board` holds the group property, card order, lane settings and work-in-progress limits. `calendar` holds the date and end-date properties, entry properties, color property, week settings, mode and visible period.
+
+A Calendar view uses the custom `calendar` type, and Tessera keeps other custom type identifiers and their settings when it saves the file. Keep a Table view in the same file to view and edit the notes in another app that has no Calendar layout.
 
 Nested property IDs use dot paths such as `note.contact.role`. Escape a literal dot or backslash in a key with a backslash. A literal top-level key wins when it has the same spelling as a nested path.
 

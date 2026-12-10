@@ -13,6 +13,8 @@ Source control uses the system `git` program in the macOS app. It reviews change
 3. Run Git: Open source control.
 4. If the vault has no repository, choose Initialize repository.
 
+In a [[getting-started/remote-vaults|remote vault]], commits, pulls and pushes run on the server with the server's Git and its credentials. Git worktree changes are off there.
+
 ## Read the pane
 
 Source control shows the branch and ahead/behind counts. Files appear under Merge changes, Staged changes and Changes. A partly staged file can appear in both change groups.
