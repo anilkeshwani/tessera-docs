@@ -31,7 +31,7 @@ A new empty diagram shows three cards: add a shape, grow it with the hover arrow
 | Part | What it does |
 | --- | --- |
 | Tool rail | Floats at the left edge with Select, Hand, Shapes, Rectangle, Ellipse, Text, Note, Container, Table and Format painter. Each tooltip shows the key bound to the tool. |
-| Shape library | Opens with Shapes in the rail or <kbd>Cmd+Shift+K</kbd>. Search shapes, keep Favorites and Recent, browse the draw.io palettes and the shapes already used in this diagram, and create or open your own library files. A scratchpad holds selections you add to it. |
+| Shape library | Opens with Shapes in the rail or <kbd>Cmd+Shift+K</kbd>. Search shapes, keep Favorites and Recent, browse the built-in shape palettes and the shapes already used in this diagram, and create or open your own library files. A scratchpad holds selections you add to it. |
 | Style panel | Shows the options for the selected shapes or connectors: colors, fonts, line styles, arrowheads, arrangement and links. Run Diagram: focus the style panel to move into it. |
 | Pages | The page strip along the bottom lists the pages of the file. Add a page with the plus button. Double-click a tab or use its context menu to rename, duplicate, move or delete a page. The last page cannot be deleted. |
 | Layers | Opens with <kbd>Cmd+Shift+L</kbd>. Add, rename, hide, lock and reorder layers and move the selection to another layer. |
@@ -52,7 +52,7 @@ A template starts a diagram or adds to one.
 - Run Create diagram from template to make a new file from a template.
 - Run Diagram: insert template to add a template to the open diagram.
 
-The chooser has a search box and a category list. Tessera's own templates are a flowchart with decisions, a software architecture, a swimlane process, a Kanban board, an entity relationship model and a roadmap timeline. The chooser also lists the stock draw.io templates when the build includes them. Templates load from the app itself with no network request.
+The chooser has a search box and a category list. Tessera's own templates are a flowchart with decisions, a software architecture, a swimlane process, a Kanban board, an entity relationship model and a roadmap timeline. The chooser also lists the stock templates of the engine when the build includes them. Templates load from the app itself with no network request.
 
 ## Embed a diagram in a note
 

@@ -38,7 +38,7 @@ With Settings, Files and links, "Open Obsidian links in Tessera" on, macOS hands
 - The PDF reader gets the file's bytes from the vault and makes no network request. JavaScript inside a PDF does not run. Annotations go into a Markdown note beside the PDF; the PDF file is never changed. The option to include PDFs in vault search is off by default and extracts text on the device.
 - Diagrams are drawn by an engine that ships inside the app. It runs in a sandboxed frame that has no network access and no access to the app's storage, and it never loads anything from the web. A link on a shape opens only after you act on it in the frame.
 - Read aloud speaks with voices on the device. No note text leaves the computer, audio is not written to disk and Tessera bundles no model. The voice lab trial in the macOS app runs each engine in a helper process with networking denied.
-- Encryption runs locally and sends nothing anywhere. Encrypted notes stay out of the search index and every cache. Encrypted files travel through Git and Sync as ciphertext. The password hint is stored unencrypted next to the note, and file names stay readable unless you choose Hide file names for a folder.
+- Encryption runs locally and sends nothing anywhere. Search does not index the content of encrypted notes, and the stores Tessera keeps hold only ciphertext. Encrypted files travel through Git and Sync as ciphertext. The password hint is stored unencrypted next to the note, and file names stay readable unless you choose Hide file names for a folder.
 
 ## Store Sync credentials
 
