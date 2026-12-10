@@ -5,6 +5,75 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.6.0
+
+Tessera 0.6.0 adds five features: tasks with repeats and reminders, a PDF reader with annotations, a diagram editor, read aloud and encrypted notes.
+
+| Change | Behavior |
+| --- | --- |
+| Tasks | Every checkbox is a task with a due date, priority, repeat rule and reminder stored on its own line. The Tasks pane groups and filters tasks, and a `tasks` code block runs a query inside a note. Reminders arrive as system notifications while Tessera is running. |
+| PDF reader | PDFs open in Tessera's reader with text selection, find, an outline and page links. Highlights, underlines, strikethroughs, rectangles and notes are saved in a Markdown note beside the PDF, and the PDF file is never changed. A setting adds PDF text to vault search. |
+| Diagrams | `.drawio` files open in a diagram editor with a toolbar, shape library, style panel, layers and pages. Diagrams embed in notes and export to SVG, PNG and PDF. Two versions of a diagram can be compared shape by shape, and a shape can link to a note. |
+| Read aloud | Tessera reads a note, a section, a selection or the text from the cursor with the system voices and highlights the sentence being spoken. Nothing is sent to the network. |
+| Encrypted notes and locked folders | A note can be protected with a password and a folder can be locked. Files are encrypted on disk in the `age` format, and setup shows a recovery key first. This feature is experimental: keep a backup of anything you encrypt. |
+
+The "Vim key bindings" switch in Settings is removed. It never enabled Vim editing.
+
+Reminders need Tessera to be running. PDFs have no free-hand drawing. Vaults on a remote host and in the mobile app show locked items as locked and cannot create or open them.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.6.0.md)
+
+## 0.5.0
+
+Tessera 0.5.0 follows `obsidian://` links that other apps open, so the Obsidian Web Clipper, Shortcuts and launchers can save into a Tessera vault.
+
+The setting "Open Obsidian links in Tessera" under Settings, Files and links makes Tessera the macOS handler for `obsidian://` links. It is off until you turn it on. The `open`, `new`, `search` and `daily` actions work from outside the app under the `obsidian://` and `tessera://` schemes, and a link reaches the vault it names. See [[reference/note-uris|Note URIs]].
+
+Tessera asks before a link creates or changes a note. The question names the note, the vault and the number of characters, and it opens with the focus on Cancel.
+
+The `heading`, `spacing`, `paneType`, `x-success` and `x-error` parameters are ignored, and the `unique` action is not supported. A link has to name the vault by its name.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.5.0.md)
+
+## 0.4.1
+
+Tessera 0.4.1 fixes how a remote vault behaves when its folder is deleted, moved or on a disk that is not mounted. Opening such a vault shows "Folder not found" with the choice to open the offline copy, remove the vault or cancel. A vault that loses its folder while open says so within about two seconds, keeps the notes you have opened and saves your changes to the server when the folder is back.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.4.1.md)
+
+## 0.4.0
+
+Tessera 0.4.0 opens a vault that lives on another machine, over SSH. The macOS app edits the files in place on the server and keeps no copy of the vault on your computer.
+
+| Change | Behavior |
+| --- | --- |
+| Open remote vault | Enter a host as `user@host` or an alias from `~/.ssh/config`, browse the server's folders and open one as a vault. Tessera runs your own `ssh` and never asks for a password. |
+| Server requirements | The server needs Node 20 or later, and Git 2.31 or later for Git features. The first connection installs a small server program in your home folder there. It runs only while a vault is open and opens no port. |
+| Features | Notes, links, search, the graph, canvases, databases and Source Control work as they do in a local vault. Commits, pulls and pushes run on the server. |
+| Saving | A save never overwrites a change made on the server. Tessera merges the server's change into the note, and keeps the server's version as a conflict copy when both sides changed the same lines. |
+| Offline | Notes you have opened stay readable when the connection drops. Edits to notes are kept on your computer and saved when the connection returns. |
+
+Built-in sync, the system trash and Reveal in Finder are off for remote vaults. Canvas and database edits made offline are lost if you quit the app while still offline. Remote vaults are in the macOS app only.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.4.0.md)
+
+## 0.3.0
+
+Tessera 0.3.0 adds a Home page, a Tasks pane with due dates, a database calendar and drag between database groups. Canvas cards take part in links, and Mosaic is the default theme.
+
+| Change | Behavior |
+| --- | --- |
+| Home | Home opens in a vault with no tabs to restore and when you close the last tab. It lists recent notes, recently edited notes and bookmarks beside quick actions. Settings, General, Empty workspace can keep the workspace blank instead. |
+| Tasks pane | The pane lists every task in the vault, grouped by due date. Live preview renders custom task statuses such as `[-]` and `[!]` as checkboxes. |
+| Database calendar | The Calendar layout shows notes on a month grid, a week or day timeline or an agenda. Drag an entry to reschedule it. |
+| Database groups | In a grouped Table, List or Gallery, drag a row or card onto another group to change its group. Boards show dates on cards and move several selected cards together. |
+| Canvas | Links inside [[navigating/canvas|canvas]] cards appear in backlinks and the graph, and renaming a note rewrites them. Canvas keys are commands you can rebind. |
+| Links and export | `obsidian://` and `tessera://` links in notes open notes, searches and daily notes. Copy as rich text pastes a note with its formatting into other apps, and HTML export adds heading anchors and a table of contents. |
+
+Mosaic is the default theme for new vaults and the plain theme is renamed Vanilla. A vault with saved settings keeps its theme. <kbd>Cmd+O</kbd> opens the quick switcher, and Switch vault moves to <kbd>Cmd+K Cmd+O</kbd>.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.3.0.md)
+
 ## 0.2.2
 
 Tessera 0.2.2 makes the ribbon customizable. Drag view buttons, Graph view and plugin actions into any order, or move the focused button with <kbd>Option+Up</kbd> and <kbd>Option+Down</kbd>. Right-click the ribbon to show or hide buttons, reset it or hide it. The Toggle left sidebar button is hidden by default and sits above Manage when shown. Toggle ribbon in the command palette and the View menu shows a hidden ribbon again. See [[navigating/ribbon|Ribbon]].
@@ -63,7 +132,7 @@ Title edits use the shared editor buffer to preserve unsaved text. Attachment-mo
 
 macOS downloads include checksums and build attestations. Tessera uses the MIT license.
 
-[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.2.0.md) · [[download|Download Tessera 0.2.2]]
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.2.0.md) · [[download|Download the latest release]]
 
 ## 0.1.0 (2026-12-04)
 
