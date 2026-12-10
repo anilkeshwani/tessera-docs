@@ -21,7 +21,7 @@ Open Calendar options to set these.
 | --- | --- |
 | Date property | The property that gives an entry its day, or its start. Date and Date and time properties, file creation and modification times and formulas that return a date are available. |
 | End date | An optional property that makes the entry a span from the date to the end |
-| Color by | The property that colors entries |
+| Color by | The property that colors entries. The default is the note's folder, so entries take their folder's color. Calendar color gives every entry the same color. |
 | Week starts on | App setting, Monday, Sunday, Saturday or System locale. "App setting" follows the sidebar calendar settings. |
 | Show weekends | Clear it to hide Saturday and Sunday |
 | Show week numbers | Adds week numbers |
@@ -66,7 +66,7 @@ Drag an entry onto another day to move it. In a multi-day span, both ends shift 
 
 To resize a span, drag either edge of its bar. On the Week and Day time grids, drag the bottom edge of a timed entry. Resizing a date-only value keeps it date-only, and a timestamp keeps its format.
 
-Some drops change nothing: one that would put the end before the start, and one at a time that does not exist because of a clock change. A notice explains why when a drag is refused. Dragging needs a Markdown note, a writable database and a note property that holds a single date. File times, formulas and lists of dates are read-only.
+Some drops change nothing: one that would put the end before the start, and one at a time that does not exist because of a clock change. Dropping a timed entry at a time that does not exist because of a clock change shows "This time does not exist on that day in your time zone." Dropping a span so that its end falls before its start shows "The end date must follow the start date." A drag that cannot start shows a notice when you press on the entry: "Only Markdown notes can be rescheduled." (also shown in a read-only database), "Calendar edits require a single date per property.", "The end date is read-only." or "<property> is read-only." for a file time or formula. Dragging needs a Markdown note, a writable database and a note property that holds a single date. File times, formulas and lists of dates are read-only.
 
 ## Undo a drag
 

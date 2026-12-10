@@ -24,7 +24,9 @@ Press <kbd>Cmd+K A</kbd> (Windows and Linux: <kbd>Ctrl+K A</kbd>) to play or pau
 
 ## Where it is available
 
-Read aloud uses the speech voices the platform already has. The macOS app and the web app in a browser that offers on-device voices read with the system voices. If no on-device voice is installed, a notice says so and nothing is read. Voices that the system marks as network voices are left out of the list.
+Read aloud uses the speech voices the platform already has. The macOS app, the web app and the iOS and Android apps read through the speech synthesis of the app's web view or browser, which hands over the voices installed on the device. The iOS and Android apps add no voices of their own, so whether reading works there depends on the voices the device exposes. Voices that the system marks as network voices are left out of the list.
+
+When the device has no on-device voice, nothing is read. A browser that offers speech synthesis but no installed voice leaves the player paused with "Press play to try again. Could not start System voices: No on-device voices are installed." A browser without speech synthesis shows the notice "No speech engine is available here. This browser has no on-device voices."
 
 ## The player
 

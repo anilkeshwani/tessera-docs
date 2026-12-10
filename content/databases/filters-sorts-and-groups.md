@@ -39,13 +39,13 @@ Sort rules apply in order. Drag rules in Sort to change priority. Group uses one
 
 ## Move rows between groups
 
-In a grouped Table, List or Gallery, drag the grip on a row or card onto another group's header or contents to change its group. Collapsed group headers accept drops. Press <kbd>Escape</kbd> to cancel a drag.
+In a grouped Table, List or Gallery, drag the grip on a row or card onto another group's header or contents to change its group. The grip is a small handle on each row or card. With a mouse it shows when you point at the row or card or move focus into it, and on a touch screen it is always visible. Collapsed group headers accept drops. Press <kbd>Escape</kbd> to cancel a drag.
 
 The drop writes the new value to the note's group property, and the view's sort decides where the note appears in its new group. Dropping on the group it came from changes nothing. Dropping on the None group clears a single-value property.
 
 In a Table, select rows with their checkboxes and drag the grip on a selected row to move the whole selection.
 
-To move without dragging, focus a row or card, press <kbd>Shift+F10</kbd> or the context menu key and choose "Move to group", then pick the destination. Click the grip for the same menu. A group made from a formula, a file property or a list such as tags cannot change, and neither can a read-only database. A notice explains the refusal. <kbd>Cmd+Z</kbd> undoes the move as one step ([[databases/editing-cells|Edit database cells]]).
+To move without dragging, focus a row or card, press <kbd>Shift+F10</kbd> or the context menu key and choose "Move to group", then pick the destination. Click the grip for the same menu. A group made from a formula, a file property or a list such as tags cannot change, and neither can a read-only database. While you drag, the label that follows the pointer shows the reason, and dropping shows it as a notice. The reasons read "This database is read-only", "A formula group cannot be changed", "A file property cannot be changed by moving between groups", "A group based on a list of values cannot be changed" and "Only notes with an editable group property can move between groups". In the Move to group menu the reason appears as a disabled item. <kbd>Cmd+Z</kbd> undoes the move as one step ([[databases/editing-cells|Edit database cells]]).
 
 ## Search visible rows
 

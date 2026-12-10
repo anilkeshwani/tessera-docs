@@ -18,7 +18,7 @@ On the server:
 - Node 20 or later. If the server's default `node` is missing or older, enter the path of a newer one under Advanced in the open dialog.
 - Git 2.31 or later for Source Control. Without Git, or with an older one, notes still open and save, and the Git features report that Git is missing.
 
-The first connection installs a small server program under `~/.local/state/tessera-server` in your home folder on the server. It runs only while a vault is open and opens no port.
+The first connection installs a small server program under `~/.local/state/tessera-server` in your home folder on the server, or under `tessera-server` in the folder that the server's `XDG_STATE_HOME` variable names when it is set. It runs only while a vault is open and opens no port.
 
 ## Open a remote vault
 
@@ -63,7 +63,7 @@ If the server keeps refusing a save, the note stays unsaved, a notice says so, a
 
 ## Working offline
 
-When the connection drops, notes you have opened stay readable. Notes you have not opened are not available. Edits go to a journal on your Mac and are saved to the server when the connection returns, also after you quit and restart the app. The status bar counts the changes that wait, and the panel splits the count into notes and settings. Tessera reconnects on its own and shows "Offline, reconnecting" meanwhile.
+When the connection drops, notes you have opened stay readable. Notes you have not opened are not available. Edits go to a journal on your Mac and are saved to the server when the connection returns, also after you quit and restart the app. The status bar counts the changes that wait, and the panel splits the count into notes and settings. Tessera reconnects on its own and shows "Offline, reconnecting" meanwhile. It tries again after 1, 2, 4 and 8 seconds, then every 15 seconds, and never gives up. After a connection that stayed up for 30 seconds, the next loss starts again at 1 second. Reconnect in the panel tries at once, and so do waking the Mac from sleep and a network change. Tessera stops retrying and shows Failed only when the server refuses the vault or speaks a protocol version that the app cannot use, which Reconnect also retries.
 
 If you changed a note offline and someone changed it on the server too, the same merge and conflict copy rules apply when the journal is saved.
 
@@ -77,7 +77,7 @@ When you open a vault whose folder is gone, the dialog Folder not found offers t
 - Remove from list removes the vault. If an offline copy exists, Tessera asks first, because removing deletes that copy with any changes that were not saved to the server. Nothing changes on the server.
 - Cancel closes the dialog.
 
-When the folder goes missing while the vault is open, the status bar and panel read Folder missing and a Folder not found dialog appears within a few seconds. Keep working offline continues on the copy on your Mac. Try again looks for the folder again. Close vault returns to the start screen. Notes you have not opened are not available, and your changes are saved to the server when the folder is back.
+When the folder goes missing while the vault is open, the status bar and panel read Folder missing and a Folder not found dialog appears. The server checks the vault folder every 2 seconds, so the dialog follows the loss within about that time. Keep working offline continues on the copy on your Mac. Try again looks for the folder again. Close vault returns to the start screen. Notes you have not opened are not available, and your changes are saved to the server when the folder is back.
 
 When the folder returns, the dialog closes, a notice says the folder is available again and Tessera saves the waiting changes. Reconnect in the panel and returning to the window also look for the folder.
 

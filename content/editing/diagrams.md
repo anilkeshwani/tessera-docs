@@ -16,7 +16,7 @@ The editor opens these file types and saves each back in the same form.
 | `.drawio.xml` | A diagram file with an XML extension. |
 | `.drawio.svg`, `.drawio.png` | An image that keeps the diagram inside it, so other apps show a picture and the editor opens the diagram. |
 
-Opening a file never writes to it. A change marks the tab as unsaved and saves shortly after you stop editing. When the file changes on disk while you have no edits, the editor reloads it. When you do have edits, Tessera keeps the outside version as a conflict copy. A file the editor cannot read opens read-only with Reload and Open as text, and nothing is saved until it opens.
+Opening a file never writes to it. A change marks the tab as unsaved and saves half a second later. While you drag or pan, the save waits until the pointer is up and the view has been still for about 0.8 seconds, and never longer than 10 seconds after the first unsaved change. When the file changes on disk while you have no edits, the editor reloads it. When you do have edits, your version stays open and is saved, and the outside version is kept beside it as a conflict copy named like `Roast flow (conflict 2026-12-03 1405).drawio`, with a notice that names it. A file the editor cannot read opens read-only with Reload and Open as text, and nothing is saved until it opens.
 
 ## Create a diagram
 
@@ -52,7 +52,7 @@ A template starts a diagram or adds to one.
 - Run Create diagram from template to make a new file from a template.
 - Run Diagram: insert template to add a template to the open diagram.
 
-The chooser has a search box and a category list. Tessera's own templates are a flowchart with decisions, a software architecture, a swimlane process, a Kanban board, an entity relationship model and a roadmap timeline. The chooser also lists the stock templates of the engine when the build includes them. Templates load from the app itself with no network request.
+The chooser has a search box and a category list. Tessera's own templates are a flowchart with decisions, a software architecture, a swimlane process, a Kanban board, an entity relationship model and a roadmap timeline. The chooser also lists the stock templates that ship with the engine, grouped by category, with a credit to JGraph (CC BY 4.0) at the bottom. Templates load from the app itself with no network request.
 
 ## Embed a diagram in a note
 
@@ -108,7 +108,7 @@ Print or save as PDF in the File menu has its own dialog with Pages, Fit, Paper 
 A diagram diff shows two read-only canvases side by side with a list of changes. It matches pages and shapes by id and reports additions, removals, relabeled shapes, restyles, reconnections, regrouping and layout changes.
 
 - Run Diagram: compare with file to compare the open diagram with another diagram in the vault.
-- In Source control or the commit history, open a diagram file to see its diagram diff. Git: Open changes of current file opens the same view. In a diff that covers several files, choose Open diagram diff beside a diagram.
+- In Source control or the commit history, open a `.drawio` or `.dio` file to see its diagram diff. Git: Open changes of current file opens the same view. In a diff that covers several files, choose Open diagram diff beside a diagram. A `.drawio.svg`, `.drawio.png` or `.drawio.xml` file shows the text diff, and so does any file when the Diagrams feature is off.
 
 Both canvases pan and zoom together. Removed shapes are outlined on the old side, added shapes on the new side and changed shapes on both. Select a row in the list to reveal its shape on both sides. <kbd>F7</kbd> and <kbd>Shift+F7</kbd> step to the next and previous change. Show moves draws a dashed arrow from a moved shape's old position to its new one. Hide layout changes hides moves, resizes, reroutes and restacking and counts what it hides.
 
@@ -134,7 +134,7 @@ Run Diagram: copy as mermaid. It writes the selection, or the current page when 
 
 ### Mermaid text panel
 
-Diagram: toggle Mermaid text panel (View, Mermaid text) shows the current page as Mermaid text that edits the drawing. Applying the text relabels shapes and connectors and adds new ones in one undo step. It never removes, moves or restyles anything, so delete a line's shape on the canvas instead. After you edit the canvas, the panel keeps your text and asks you to reload it.
+Diagram: toggle Mermaid text panel (View, Mermaid text) shows the current page as Mermaid flowchart text. Edit the text, then choose Apply or press <kbd>Cmd+Enter</kbd>. Nothing changes in the drawing until you apply. Applying relabels shapes and connectors and adds new shapes and connectors in one undo step, and the panel says what it will do (for example "Will add 1 shape and relabel 2"). A line that would remove a shape or connector, reconnect a connector, change a shape's form, move a shape to another subgraph, change the flowchart direction or add a subgraph is refused with a message that names the line, so make those changes on the canvas. If the drawing changes while you have unapplied text, the panel keeps your text and offers Reload text, which discards it. With no unapplied text, the panel refreshes by itself.
 
 ## Import other formats
 
@@ -142,7 +142,7 @@ Run Import Visio, Gliffy or Lucidchart file and choose a `.vsdx`, `.vssx`, `.vsd
 
 ## Keys while a diagram has focus
 
-Tessera's keymap sees each key first. The editor passes on only the keys that the keymap claims, so the arrow keys, Delete and Backspace inside a label, and copy and paste stay with the editor. Tessera's own keys for the sidebar, search, backlinks and the file explorer keep working inside a diagram. A few draw.io shortcuts moved to a nearby key for that reason. Single-letter keys work only while the canvas has focus and not while you edit a label.
+Tessera's keymap sees each key first. The editor passes on only the keys that the keymap claims, so the arrow keys, Delete and Backspace inside a label, and copy and paste stay with the editor. Tessera's own keys for the sidebar, search, backlinks and the file explorer keep working inside a diagram. A few of the engine's shortcuts moved to a nearby key for that reason. Single-letter keys work only while the canvas has focus and not while you edit a label.
 
 | Action | Key |
 | --- | --- |
@@ -168,7 +168,7 @@ Keys and links that come from inside the editor act only right after you did som
 ## Limits
 
 - The engine runs in a sandboxed frame with no network access. The frame cannot reach the app's storage, open windows or load anything from the web, and it cleans labels of scripts and remote content.
-- The web build can open a diagram offline only if the browser still has the engine in its cache. A new session that starts offline cannot open a diagram. The desktop app carries the engine and has no such limit.
+- The web build's service worker does not store the engine, so a diagram opens offline only while the browser's own HTTP cache still holds the engine files. The desktop app carries the engine and has no such limit.
 - The editor checks a file before it opens: up to 32 MB of text, 32 MB after decompression and 50,000 cells. A larger file shows Open anyway and Open as text.
 - Real-time collaboration, cloud storage, plugins and free-hand drawing are not part of the editor.
 - PlantUML import is not included.

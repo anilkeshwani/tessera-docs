@@ -33,7 +33,7 @@ Run Toggle bullet list, Toggle numbered list or Toggle checklist to change a lin
 
 Any single character inside the brackets makes a task. Live preview, Visual mode and Reading view draw each as a checkbox: a space is unchecked and every other character is checked. The Tasks feature names these characters: `/` In progress, `x` Done, `-` Cancelled, `>` Deferred, `!` Important and `?` Question. It treats every status except Done and Cancelled as open. Right-click a checkbox to choose a status from a menu. [[editing/tasks|Task dates, repeats and reminders]] describes the statuses in full.
 
-Clicking a checkbox in Live preview or Visual mode turns an unchecked task into a done one and any other status back into an open one. Search supports `task:`, `task-todo:` and `task-done:`.
+Clicking a checkbox in Live preview or Visual mode turns an unchecked task into a done one and any other status back into an open one. Search supports `task:`, `task-todo:` and `task-done:`. `task-todo:` matches only tasks with an empty checkbox (`[ ]`), and `task-done:` matches every other status, including in progress, deferred and cancelled tasks.
 
 ## Related
 

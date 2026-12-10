@@ -42,8 +42,8 @@ Search finds vault notes by their text and metadata. Run Search: search in all f
 | `block:` | Terms in one parsed block |
 | `section:` | Terms in one heading section |
 | `task:` | Task text |
-| `task-todo:` | Open task text |
-| `task-done:` | Completed task text |
+| `task-todo:` | Text of tasks whose checkbox is empty (`[ ]`) |
+| `task-done:` | Text of tasks with any other status character, such as `x`, `-` or `/` |
 | `match-case:`, `ignore-case:` | Override case matching for the enclosed term |
 | `match-accents:`, `ignore-accents:` | Override accent matching for the enclosed term |
 | `linktype:` | Notes with an outgoing link of a given type |
@@ -53,7 +53,7 @@ Operators accept groups, for example `task:(clean OR weigh)`. The two link type 
 
 ## Find notes by link type
 
-A typed link names a relationship, such as `supplier:: [[Harbor coffee]]` (see [[editing/typed-links|Typed links]]). `linktype:` finds notes that contain a typed link, and `backlinktype:` finds notes that are the target of one.
+A typed link names a relationship, such as `supplier:: [[Harbor coffee]]` (see [[editing/typed-links|Typed links]]). `linktype:` finds notes that contain a typed link, and `backlinktype:` finds notes that are the target of one. A target is matched by note name, so two notes with the same name in different folders both match.
 
 | Query | Meaning |
 | --- | --- |
@@ -62,6 +62,7 @@ A typed link names a relationship, such as `supplier:: [[Harbor coffee]]` (see [
 | `linktype:*` | Notes with a typed link of any type |
 | `linktype:supplier:[[Harbor coffee]]` | Outgoing `supplier` links to that note; a quoted name or a bare name also works |
 | `backlinktype:supplier` | Notes that another note links to with the type `supplier` |
+| `backlinktype:supplier:[[Harbor coffee]]` | Only the note `Harbor coffee`, and only when a typed `supplier` link points at it. To list the notes that link there, use `linktype:supplier:[[Harbor coffee]]`. |
 | `-linktype:*` | Notes with no typed link |
 
 Types ignore case and accents. A link type test reads link data only, so it combines with text terms, for example `linktype:supplier roast`.

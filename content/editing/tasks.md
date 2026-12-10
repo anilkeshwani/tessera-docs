@@ -14,7 +14,7 @@ Every Markdown checkbox in the vault is a task. Dates, a priority, a repeat rule
 
 ## Task fields
 
-A field is an emoji followed by a value, or an inline field in square brackets. Tessera reads both forms on any line.
+A field is an emoji followed by a value, or an inline field in square brackets or parentheses. Tessera reads all of these on any line, so `[due:: 2026-12-24]` and `(due:: 2026-12-24)` both count. It writes the square-bracket form.
 
 | Field | Emoji form | Inline form |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Run Tasks: set due date on current line to open the picker for the task under th
 
 ### Chips in Live preview
 
-In Live preview each field of a task shows as a small chip until the cursor enters the line, which shows the source as usual. A chip shows a date as Today, Tomorrow or a short date. An overdue due date and today's due date have their own color. A repeat rule shows as a short label such as Weekly, and a rule Tessera cannot read is marked as invalid. A chip is a single unit, so the arrow keys step over it. Clicking a date, repeat or reminder chip opens the date picker. Clicking a priority chip opens a priority menu. Settings, Tasks, Show chips in live preview turns chips off. Reading view shows fields as plain text.
+In Live preview and Visual mode each field of a task shows as a small chip until the cursor enters the line, which shows the source as usual. A chip shows a date as Today, Tomorrow or a short date. An overdue due date and today's due date have their own color. A repeat rule shows as a short label such as Weekly, and a rule Tessera cannot read is marked as invalid. A chip is a single unit, so the arrow keys step over it. Clicking a date, repeat or reminder chip opens the date picker. Clicking a priority chip opens a priority menu. Settings, Tasks, Show chips in live preview turns chips off. Reading view shows fields as plain text.
 
 ### Commands
 

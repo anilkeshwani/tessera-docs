@@ -50,7 +50,7 @@ The colors are yellow, green, blue, pink, purple and red, on keys <kbd>1</kbd> t
 
 Click an annotation to open its popover. It holds the color, the style (highlight, underline or strike through), Copy link to annotation, Delete and an Add a note field that takes any Markdown. <kbd>Enter</kbd> on a selected annotation opens its note, and <kbd>Delete</kbd> removes it. <kbd>Cmd+Z</kbd> and <kbd>Shift+Cmd+Z</kbd> undo and redo annotation changes. <kbd>Esc</kbd> closes the popover, then the find bar, then the selection.
 
-The annotations panel (the Annotations button, or <kbd>]</kbd>) lists every annotation by page and filters by color. Its Linked notes tab lists the notes that link to this PDF and the page each link points at. Annotations that are already inside the PDF file show under "In the PDF file". Tessera draws and lists them but does not change them.
+The annotations panel (the Annotations button, or <kbd>]</kbd>) lists every annotation by page and filters by color. Its Linked notes tab lists the notes that link to this PDF and the page each link points at. Right-click a row for Copy link, Copy quote and Delete. Copy quote puts the annotation's quoted text on the clipboard and is off for an annotation that has no quote. Annotations that are already inside the PDF file show under "In the PDF file". Tessera draws and lists them but does not change them.
 
 Extract to note writes a new note named `Grinder manual highlights` beside the PDF. It holds every quote and note in page order, each with a link back to its annotation.
 
@@ -99,7 +99,7 @@ Links to a PDF use the ordinary link syntax with a subpath. Join keys with `&`.
 | `[[Grinder manual.pdf#page=3&rect=70,300,520,480]]` | Page 3 scrolled to that area |
 | `[label](Grinder%20manual.pdf#page=3)` | Page 3, as a Markdown link |
 
-Unknown keys are ignored, so a link written by another tool still opens the right page. To copy a link, press <kbd>L</kbd> with text selected for a passage, use Copy link to annotation in the popover, or run PDF: copy link to current page from the command palette. Paste it into a note.
+Unknown keys are ignored, so a link written by another tool still opens the right page. A bare number after the `#`, as in `Grinder manual.pdf#3`, is a page. The `chars` range counts characters in the page's text, and its end must be larger than its start, otherwise the range is ignored. A link stores only the offsets, not the quoted words, so after you replace the PDF with another version the range selects whatever text now sits at those offsets. Annotations are different: Tessera finds them again by their quote. A range that starts after the end of the page's text selects nothing and shows no message. The reader then scrolls to the `rect` area when the link has one, and to the top of the page otherwise. A range that runs past the end of the text selects the part that exists. To copy a link, press <kbd>L</kbd> with text selected for a passage, use Copy link to annotation in the popover, or run PDF: copy link to current page from the command palette. Paste it into a note.
 
 ## Embed a page or an area
 
@@ -130,7 +130,7 @@ A link inside a PDF to another page of the same PDF scrolls the reader there. A 
 
 ## Settings
 
-Settings, PDF reader has one option, Include PDFs in vault search. The reader's other choices (zoom, page layout, dark pages and rotation) are in the toolbar and the zoom menu. Reader commands appear in the command palette under "PDF:" once a PDF has been opened.
+The PDF reader is a core feature, so it has no switch under Settings, Feature toggles. Settings, PDF reader has one option, Include PDFs in vault search. The reader's other choices (zoom, page layout, dark pages and rotation) are in the toolbar and the zoom menu. Reader commands appear in the command palette under "PDF:" once a PDF has been opened.
 
 ## What is not built
 

@@ -29,6 +29,19 @@ Manual sections live directly under `content/`. Keep their front matter `order` 
 
 When a release ships, update the documented version, verify feature changes against that release's source and update the changelog and download links. Build the site and run both checks below.
 
+## Regenerate the reference pages
+
+`content/reference/commands.md`, `tessera-keymap.md` and `obsidian-keymap.md` are generated from the app's source, so a hand edit is lost at the next run. Run the generator when a release adds, renames or removes a command or changes a default key, after the Tessera checkout is at the release.
+
+```sh
+node scripts/generate-reference-pages.cjs --tessera ../tessera --out "$TMPDIR/reference-pages"
+diff -r "$TMPDIR/reference-pages" content/reference
+```
+
+`--tessera` is the Tessera checkout, which the script only reads. `--out` is the folder that receives the three pages and a `counts.json` with the command and binding counts. Review the diff, then copy the three pages into `content/reference/`. The generator reads the current pages for their introductions, section order and Related links, so write new prose in the pages and new command groups in the script. `--pages` points at another folder of current pages and `--version` overrides the version from `quartz/release.ts`.
+
+The scripts transpile the app's TypeScript in memory and need the `typescript` package. They load it from this repository's `node_modules` (`npm ci` installs it) and fall back to the Tessera checkout's `node_modules`. Nothing is installed globally. `scripts/list-tessera-commands.cjs` prints the command list that the generator uses (`node scripts/list-tessera-commands.cjs ../tessera`), and `scripts/load-tessera-typescript.cjs` is the shared loader. With the Tessera checkout at the documented release, the generator reproduces the committed pages byte for byte.
+
 ## Tour videos
 
 The tour has no video embeds until media files exist. Planned filenames are listed below. When adding one, embed it with `![[tour/media/first-vault.webm]]`, using the matching stop's filename. Add `content/tour/media/index.md` when creating that folder.
