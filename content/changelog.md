@@ -5,6 +5,23 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.6.1
+
+Tessera 0.6.1 fixes the order of results in the quick switcher and adds a neural read aloud voice that the desktop app downloads on request.
+
+The quick switcher lists every note on disk before a link to a note that does not exist. In 0.6.0 a query with a folder, such as `people/ada`, listed every matching "Not created yet" link above the real notes in that folder.
+
+Settings, Read aloud, Neural voices lists the Phonon voice. Choosing it opens a dialog that names the source, the size (72 MB) and the license, then downloads the files and reads with them inside the app. The system voices stay the default, and Tessera never downloads a voice unless you ask. Phonon is in the desktop app only.
+
+| Fix | Behavior |
+| --- | --- |
+| Folders moved into a vault | The notes inside a folder that is moved or renamed into a vault from outside Tessera show at once. Before, they appeared at the next launch. |
+| Database cell editors | A database keeps a cell editor open when it re-evaluates. Before, an editor opened just after another cell was edited could close and lose what was typed. |
+| Settings before a reload | In the web app, a setting changed less than a second before a reload or close is kept, for example a folder that was just expanded. |
+| Views that load on first use | The backlinks footer, date pickers, canvas, diagram, graph and diff views no longer stay empty when two open at once and one is closed. |
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.6.1.md)
+
 ## 0.6.0
 
 Tessera 0.6.0 adds five features: tasks with repeats and reminders, a PDF reader with annotations, a diagram editor, read aloud and encrypted notes.

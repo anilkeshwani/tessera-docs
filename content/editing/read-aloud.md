@@ -106,11 +106,15 @@ Settings, Read aloud has these options. Preferences are stored per vault.
 
 ## Privacy
 
-Everything runs on the device. Tessera sends no note text to the network, and the audio exists only in memory while reading. Tessera bundles no speech model. Read aloud only uses voices that your system already provides.
+Everything runs on the device. Tessera sends no note text to the network, and the audio exists only in memory while reading. Tessera bundles no speech model. Read aloud uses the voices that your system already provides unless you download a neural voice, and the only network request is that download, which starts when you ask for it.
 
 ## Neural voices on macOS
 
-Neural voices are a trial. On macOS you can add a voice lab folder of engines that you set up yourself in Settings, Read aloud. Each engine runs in a sandboxed helper process that has no network access. This needs manual setup, and the quality of these voices has not been rated.
+Neural voices are a trial, and their quality has not been rated. The system voices stay the default.
+
+Since 0.6.1 the macOS app can download the Phonon voice. Open Settings, Read aloud, Neural voices and choose Phonon. A dialog names the source on Hugging Face, the size (72 MB) and the license before anything is downloaded. Each file is checked against its SHA-256 checksum, and the voice then runs inside the app. Remove deletes the files again.
+
+The other engines in the list need a voice lab folder that you set up yourself and add in Settings, Read aloud. Each of them runs in a sandboxed helper process that has no network access.
 
 ## Limits
 
