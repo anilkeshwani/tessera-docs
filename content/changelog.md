@@ -5,6 +5,16 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.6.2
+
+Tessera 0.6.2 shows the selection inside code blocks and makes line start in a list item stop after the marker.
+
+Text selected inside a code block shows the selection color in live preview and source mode. In 0.6.1 selected code looked unselected, because the block's background covered the selection. Inside a code block the color covers the text only.
+
+<kbd>Home</kbd> and <kbd>Cmd+Left</kbd> in a list item go to the start of its text, after `- `, `1. ` or `- [ ] `. With <kbd>Shift</kbd> they select the text without the marker. A second press goes on to the start of the line, and <kbd>Ctrl+A</kbd> on a Mac goes straight there.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.6.2.md)
+
 ## 0.6.1
 
 Tessera 0.6.1 fixes the order of results in the quick switcher and adds a neural read aloud voice that the desktop app downloads on request.
