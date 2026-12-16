@@ -5,6 +5,14 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.6.3
+
+Tessera 0.6.3 shows the selection inside inline code.
+
+Text selected inside inline code shows the selection color in live preview. In 0.6.2 selected inline code looked unselected, because its background covered the selection. Source mode was already correct.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.6.3.md)
+
 ## 0.6.2
 
 Tessera 0.6.2 shows the selection inside code blocks and makes line start in a list item stop after the marker.
