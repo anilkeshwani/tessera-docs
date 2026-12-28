@@ -67,6 +67,7 @@ The Window block, then a read-only About block.
 | --- | --- | --- |
 | Auto-pair brackets | On | Typing `(` or `[` also inserts the closing character; `editor.autoPairBrackets` |
 | Auto-pair Markdown syntax | On | Typing `**` or `_` around a selection wraps it; `editor.autoPairMarkdown` |
+| Italic marker | Underscore | Choose whether Toggle italic writes `_text_` or `*text*`; inside a word it always writes asterisks; `editor.italicMarker` |
 | Smart lists | On | Continue and renumber lists on Enter; `editor.smartLists` |
 | Indent with tabs | On | Off indents with spaces; `editor.indentWithTabs` |
 | Tab size | 4 columns | Columns per indent level; slider range 2 to 8; `editor.tabSize` |
@@ -166,7 +167,7 @@ The tab has the headings Color, Theme, Layout, Text and Fonts.
 
 | Setting | Default | Purpose or stored value |
 | --- | --- | --- |
-| Font size | 16 pixels | Set note text size; the slider offers 12 to 24 pixels; `appearance.fontSize` |
+| Font size | 13 pixels | Set note text size; the default matches sidebar text, and phones and tablets use 16 pixels; the slider offers 12 to 24 pixels; `appearance.fontSize` |
 | Line height | `1.60` | Space between lines of note text; the slider offers 1.2 to 2 in steps of 0.05; `data.lineHeight` (`1.6`) |
 | Readable line length | On | Limit the width of note text; `appearance.readableLineLength` |
 | Show inline title | On | Show the file name as an editable heading at the top of a note; `appearance.showInlineTitle` |

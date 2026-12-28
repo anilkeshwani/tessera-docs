@@ -14,7 +14,7 @@ Markdown uses punctuation to mark structure and formatting. Tessera renders the 
 | --- | --- |
 | Heading | `# Roasting handbook`, with up to six `#` characters |
 | Bold | `**Record the batch**` |
-| Italic | `*Light roast*` |
+| Italic | `_Light roast_` |
 | Strikethrough | `~~Old recipe~~` |
 | Highlight | `==Check the grind==` |
 | Inline code | Use backticks around `batch_id` |

@@ -66,6 +66,9 @@ The two file explorer commands `file-explorer:move-item-up` and `file-explorer:m
 | `sync:file-history` | Sync: Show history of the current note |  |
 | `sync:now` | Sync: Sync now |  |
 | `sync:setup` | Sync: Set up or edit connection |  |
+| `terminal:clear` | Clear terminal | Desktop app only |
+| `terminal:kill` | Kill terminal | Desktop app only |
+| `terminal:toggle` | Toggle terminal | Desktop app only |
 | `theme:toggle` | Toggle light and dark theme |  |
 | `theme:use-system` | Use system theme |  |
 | `themes:open-folder` | Themes: open themes folder | Desktop app only |

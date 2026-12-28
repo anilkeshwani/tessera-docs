@@ -40,7 +40,7 @@ Font ligatures is on by default. It joins symbol pairs such as `=>` and `!=` in 
 
 ## Adjust note text
 
-Under Text, Font size is a slider from 12 to 24 pixels and defaults to 16 pixels. Line height is a slider from 1.2 to 2 and defaults to 1.6. Readable line length limits the width of note text. Show inline title displays the file name as an editable heading at the top of a note.
+Under Text, Font size is a slider from 12 to 24 pixels. It defaults to 13 pixels on desktop, the size of sidebar text, and to 16 pixels on phones and tablets. Line height is a slider from 1.2 to 2 and defaults to 1.6. Readable line length limits the width of note text. Show inline title displays the file name as an editable heading at the top of a note.
 
 ## Related
 

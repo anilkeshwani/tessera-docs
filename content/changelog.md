@@ -5,6 +5,22 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.7.0
+
+Tessera 0.7.0 adds an integrated terminal to the desktop app, sets note text to the sidebar text size and writes italics with underscores.
+
+<kbd>Ctrl+`</kbd> opens a terminal panel under the tabs in the desktop app. It runs your login shell in the vault folder, so your dotfiles and `PATH` load as they do in any other terminal. The shell keeps running while the panel is hidden. Colors and font follow the theme, and the panel height is saved with the vault.
+
+Note text in the reading view and the editor defaults to the sidebar text size, 13px on desktop, where it was 16px. Phones and tablets keep 16px. A vault opened in an earlier version keeps 16px until you reset "Font size" under Settings, Appearance.
+
+The italic command writes `_text_` where it wrote `*text*`. "Italic marker" under Settings, Editor switches back to asterisks. Inside a word the command uses asterisks whatever the setting, because Markdown ignores underscores next to a letter or digit.
+
+Settings opens on General on desktop.
+
+A plugin runs in the same page as the terminal, so an enabled plugin can start a shell and send it commands without asking. Enable only plugins you trust.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.7.0.md)
+
 ## 0.6.3
 
 Tessera 0.6.3 shows the selection inside inline code.
