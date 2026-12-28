@@ -5,6 +5,18 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.8.0
+
+Tessera 0.8.0 resolves links through a note's `aliases` property.
+
+A link can use any name listed under `aliases` in a note's properties. If `People/Lawrence R. Rabiner.md` has the alias `L. Rabiner`, then `[[L. Rabiner]]` and `[[People/L. Rabiner]]` both open it, and both count among its backlinks. In 0.7.0 such links were unresolved. A file with the linked name always wins over an alias, and a link with a folder matches only notes in that folder.
+
+Adding or removing an alias updates the links that use it without a restart. Renaming or moving a note leaves alias links as written. Obsidian does not resolve links through aliases, so these links show as unresolved there.
+
+Links in a note open in reading view update their unresolved styling when the vault's index changes.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.8.0.md)
+
 ## 0.7.0
 
 Tessera 0.7.0 adds an integrated terminal to the desktop app, sets note text to the sidebar text size and writes italics with underscores.

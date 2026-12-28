@@ -55,6 +55,7 @@ These features read or write ordinary files. Each row names what stays in the no
 | PDF | Annotations live in the Markdown note beside the PDF, so other PDF readers do not show them; freehand ink, text boxes and stamps are outside the release |
 | PDF export | Uses the system print dialog |
 | Plugins | Tessera API version 1; Obsidian plugins do not run |
+| Links through aliases | Tessera resolves a link such as `[[L. Rabiner]]` through a note's `aliases` property and Obsidian does not. In Obsidian the link stays unresolved, and clicking it creates a new note, which then takes over the link in Tessera too. For links that work in both apps, write `[[Lawrence R. Rabiner\|L. Rabiner]]`, which is what Tessera inserts when you pick an alias from the suggestions |
 | Diagram languages | Mermaid blocks render; other diagram languages in fenced blocks remain code. Diagrams drawn in the diagram editor are `.drawio` files |
 | Collaboration | No real-time collaboration feature |
 | Hosted services | No Tessera-hosted Sync or publishing service |

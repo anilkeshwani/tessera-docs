@@ -25,9 +25,13 @@ Internal links open another vault file or a heading or block inside it. Tessera 
 
 Add `aliases: [Harbor]` in the supplier note's frontmatter. Suggestions can match that alias while linking to the real note. Inside a wikilink, `#` offers headings and `^` after the heading separator offers blocks. `[[^^` searches blocks across notes.
 
+A link can also use an alias as its target. If `People/Lawrence R. Rabiner.md` has the alias `L. Rabiner`, then `[[L. Rabiner]]` and `[[People/L. Rabiner]]` both open it, and both count among its backlinks. A file with the linked name always wins over an alias. A link with a folder matches only notes in that folder. When two notes list the same alias, the link opens the one closest to the note that contains the link.
+
+Renaming a note leaves alias links as written. Moving it to another folder leaves links that name the old folder unresolved. An alias that contains a slash does not resolve, and aliases in encrypted notes do not resolve.
+
 ## Link to a folder
 
-A link that ends in a slash targets a folder, as in `[[Suppliers/]]`. When the folder has a folder note, the link opens that note. Otherwise it reveals and expands the folder in the file explorer. Without the trailing slash, `[[Suppliers]]` opens a note with that name first and considers a folder only when no note matches. A path that starts with `./` or `../` is relative to the current note and a path that starts with `/` starts at the vault root.
+A link that ends in a slash targets a folder, as in `[[Suppliers/]]`. When the folder has a folder note, the link opens that note. Otherwise it reveals and expands the folder in the file explorer. Without the trailing slash, `[[Suppliers]]` opens a note with that name first, then a note with that alias, and considers a folder only when neither matches. A path that starts with `./` or `../` is relative to the current note and a path that starts with `/` starts at the vault root.
 
 Link suggestions list matching folders after notes, marked with a folder icon and insert the trailing slash. Hovering a folder link previews its folder note or lists up to 12 items in the folder. See [[navigating/file-explorer|File explorer]] for folder notes.
 

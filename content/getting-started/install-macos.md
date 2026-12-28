@@ -24,9 +24,9 @@ The cask verifies the same checksum. Upgrade with `brew upgrade --cask tessera`.
 
 ## Install from a disk image
 
-1. Download the disk image for your Mac from the v0.7.0 release:
-   - Apple silicon: [Tessera-0.7.0-arm64.dmg](https://github.com/anilkeshwani/tessera/releases/download/v0.7.0/Tessera-0.7.0-arm64.dmg)
-   - Intel: [Tessera-0.7.0-x64.dmg](https://github.com/anilkeshwani/tessera/releases/download/v0.7.0/Tessera-0.7.0-x64.dmg)
+1. Download the disk image for your Mac from the v0.8.0 release:
+   - Apple silicon: [Tessera-0.8.0-arm64.dmg](https://github.com/anilkeshwani/tessera/releases/download/v0.8.0/Tessera-0.8.0-arm64.dmg)
+   - Intel: [Tessera-0.8.0-x64.dmg](https://github.com/anilkeshwani/tessera/releases/download/v0.8.0/Tessera-0.8.0-x64.dmg)
 2. Open the disk image and drag Tessera to Applications.
 3. Remove the quarantine flag once in Terminal:
 
