@@ -19,7 +19,7 @@ Notes stay in the selected vault storage until an action or embedded resource se
 | Opening an external link | Opens the permitted address through the browser or operating system |
 | Open remote vault | The host you name, over your own `ssh`; see Remote vaults below |
 | Opening a link inside a PDF | Only `http`, `https` and `mailto` addresses open, in the system browser |
-| Downloading a neural read aloud voice | Hugging Face, after you agree in a dialog that names the files, their size and the license; no note text is sent |
+| Downloading a neural read aloud voice | Hugging Face, and PyPI for NeuTTS Mini 1, after you agree in a dialog that names the sources, the size and the license; no note text is sent. NeuTTS Mini 1 is gated, so your Hugging Face token goes to huggingface.co |
 | Approved plugin execution | Plugin code can make network requests |
 
 Typing into the editor, local search and graph layout use vault data on the device. HTML export and Copy as rich text never download remote images: HTML export leaves their web addresses in the file, and rich text replaces them with their alt text. Task reminders, the PDF reader, diagrams, read aloud and encryption make no network request. Bundled fonts, KaTeX and Mermaid load from the app. Themes and snippets cannot load remote resources through their CSS.
@@ -38,7 +38,7 @@ With Settings, Files and links, "Open Obsidian links in Tessera" on, macOS hands
 
 - The PDF reader gets the file's bytes from the vault and makes no network request. JavaScript inside a PDF does not run. Annotations go into a Markdown note beside the PDF; the PDF file is never changed. The option to include PDFs in vault search is off by default and extracts text on the device.
 - Diagrams are drawn by an engine that ships inside the app. It runs in a sandboxed frame that has no network access and no access to the app's storage, and it never loads anything from the web. A link on a shape opens only after you act on it in the frame.
-- Read aloud speaks with voices on the device. No note text leaves the computer, audio is not written to disk and Tessera bundles no model. The macOS app downloads the Phonon voice only when you ask for it. The voice lab trial in the macOS app runs each engine in a helper process with networking denied.
+- Read aloud speaks with voices on the device. No note text leaves the computer, audio is not written to disk and Tessera bundles no model. The macOS app downloads the Phonon and NeuTTS Mini 1 voices only when you ask for them. NeuTTS Mini 1 runs in a helper process with networking denied. The voice lab trial in the macOS app runs each engine in a helper process with networking denied.
 - Encryption runs locally and sends nothing anywhere. Search does not index the content of encrypted notes, and the stores Tessera keeps hold only ciphertext. Encrypted files travel through Git and Sync as ciphertext. The password hint is stored unencrypted next to the note, and file names stay readable unless you choose Hide file names for a folder.
 
 ## Store Sync credentials

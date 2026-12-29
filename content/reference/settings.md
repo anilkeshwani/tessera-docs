@@ -377,7 +377,7 @@ The tab appears while the Read aloud feature is on. Settings are stored in `data
 | Voice | First voice of the engine | Switching voice while reading restarts the current sentence; `voices` |
 | Speed | 1x | Choices run from 0.75x to 3x; faster speeds keep the voice's pitch; `rate` |
 | Volume | 100% | Relative to the system volume, in steps of 5%; `volume` |
-| Expand numbers and abbreviations | On | Say `$4.2M` as 4.2 million dollars and `Q3` as Q three before the voice reads it; `normalize` |
+| Expand numbers and abbreviations | On | Say `$4.2M` as 4.2 million dollars and `Q3` as Q three before the voice reads it. Off for NeuTTS Mini 1, which reads numbers itself; `normalize` |
 | Highlight the sentence | On | Mark the sentence being read in reading view and in the editor; `highlight` |
 | Follow the reading position | On | Scroll the note along; scrolling by hand pauses this until you choose Back to reading position; `followScroll` |
 | Tables | Automatic | Automatic reads tables of up to 8 rows and 5 columns row by row and announces larger ones; also Read row by row and Skip; `prep.tables` |

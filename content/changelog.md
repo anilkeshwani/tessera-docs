@@ -5,6 +5,24 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.9.0
+
+Tessera 0.9.0 adds NeuTTS Mini 1, a neural voice in six languages, to read aloud on Apple silicon Macs.
+
+NeuTTS Mini 1 (Neuphonic) has 13 voices in English, German, Spanish, French, Italian and Portuguese, and each voice speaks its own language. Settings, Read aloud, Neural voices lists it, and it needs no voice lab folder and no Python. After one dialog that names both sources, it downloads 89 MB: the model from `neuphonic/neutts-mini-1` on Hugging Face and the maker's engine library from its `neutts` 2.1.0 package on PyPI. Every file is checked against a pinned size and SHA-256 checksum.
+
+The model is gated. Accept its terms on the [model page](https://huggingface.co/neuphonic/neutts-mini-1) and run `hf auth login` in a terminal before the download. Tessera reads the saved login or `HF_TOKEN`, sends it to huggingface.co only and does not store it.
+
+The voice runs in a sandboxed helper process that has no network access and cannot read a vault or the Hugging Face login. It reads numbers, dates and symbols itself in each language.
+
+The model and its library are under the NeuTTS Open License 1.1, which allows commercial use only by organizations with less than 1 million US dollars of annual revenue. Tessera ships neither of them.
+
+A sentence with many digits, such as a phone number or a large amount, is no longer replaced by the skip chime with an engine that reads numbers itself.
+
+Intel Macs list NeuTTS Mini 1 as "Not for this Mac". Nobody has judged how its voices sound, and its speed has been measured only in a virtual machine. A sentence the library refuses, such as one that would take more than 30 seconds to speak, is skipped without a sound.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.9.0.md)
+
 ## 0.8.0
 
 Tessera 0.8.0 resolves links through a note's `aliases` property.

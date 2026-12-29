@@ -77,7 +77,7 @@ Tessera prepares the text before a voice speaks it, so the voice hears sentences
 | Footnote markers | Never read. Footnote text is read when you turn that on. |
 | Share buttons, navigation lists and photo credits left by web clipping | Skipped |
 
-Numbers and abbreviations are expanded for English: `$4.2M` is spoken as "four point two million dollars" and `Q3` as "Q three". A voice that handles this itself can have the expansion turned off in settings. Sentence splitting does not break after common abbreviations, inside decimals or after initials.
+Numbers and abbreviations are expanded for English: `$4.2M` is spoken as "four point two million dollars" and `Q3` as "Q three". A voice that handles this itself can have the expansion turned off in settings. NeuTTS Mini 1 reads numbers, dates and symbols itself in each of its languages, so the expansion is off for it. Sentence splitting does not break after common abbreviations, inside decimals or after initials.
 
 ## Choose a voice
 
@@ -106,13 +106,23 @@ Settings, Read aloud has these options. Preferences are stored per vault.
 
 ## Privacy
 
-Everything runs on the device. Tessera sends no note text to the network, and the audio exists only in memory while reading. Tessera bundles no speech model. Read aloud uses the voices that your system already provides unless you download a neural voice, and the only network request is that download, which starts when you ask for it.
+Everything runs on the device. Tessera sends no note text to the network, and the audio exists only in memory while reading. Tessera bundles no speech model. Read aloud uses the voices that your system already provides unless you download a neural voice, and the only network requests are for that download, which starts when you ask for it.
 
 ## Neural voices on macOS
 
 Neural voices are a trial, and their quality has not been rated. The system voices stay the default.
 
 Since 0.6.1 the macOS app can download the Phonon voice. Open Settings, Read aloud, Neural voices and choose Phonon. A dialog names the source on Hugging Face, the size (72 MB) and the license before anything is downloaded. Each file is checked against its SHA-256 checksum, and the voice then runs inside the app. Remove deletes the files again.
+
+Since 0.9.0 the app can also download NeuTTS Mini 1 (Neuphonic) on Apple silicon Macs. It has 13 voices in English, German, Spanish, French, Italian and Portuguese, and each voice speaks its own language. Intel Macs list it as "Not for this Mac".
+
+The model is gated, so set up your Hugging Face login before the download:
+
+1. Accept the terms on the [model page](https://huggingface.co/neuphonic/neutts-mini-1).
+2. Run `hf auth login` in a terminal.
+3. Open Settings, Read aloud, Neural voices and choose NeuTTS Mini 1.
+
+A dialog names both sources before the 89 MB download: the model on Hugging Face and the maker's `neutts` package on PyPI. Tessera reads the saved login or `HF_TOKEN`, sends it to huggingface.co only and does not store it. The voice needs no voice lab folder and no Python, and it runs in a sandboxed helper process that has no network access. The model and its library are under the NeuTTS Open License 1.1, which allows commercial use only by organizations with less than 1 million US dollars of annual revenue.
 
 The other engines in the list need a voice lab folder that you set up yourself and add in Settings, Read aloud. Each of them runs in a sandboxed helper process that has no network access.
 

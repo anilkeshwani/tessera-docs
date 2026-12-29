@@ -21,7 +21,7 @@ Tessera 0.6.0 focuses on the macOS app. The source also contains Android, iOS an
 | Links from other apps (`obsidian://`) | Installed macOS app only; the setting is disabled elsewhere |
 | Source control with native Git | macOS app only |
 | Encryption | Local vaults in the macOS app and in the browser. In the mobile app and in remote vaults, locked notes and folders show as locked and cannot be unlocked or created. Marked experimental |
-| Read aloud | System voices where the platform offers them; the browser build hides engines that need the desktop app. The voice lab trial and the native text menu entries are macOS app only |
+| Read aloud | System voices where the platform offers them; the browser build hides engines that need the desktop app. The voice lab trial and the native text menu entries are macOS app only. The NeuTTS Mini 1 voice needs the macOS app on Apple silicon |
 | Task reminders | Fire only while Tessera is open. The macOS app shows system notifications with Done and Snooze buttons; a browser shows a browser notification; a device that cannot show notifications shows the reminder inside Tessera |
 | Diagrams | Draw and edit in the macOS app and the web build; printing is in the desktop app. The web build opens a diagram only online or from the browser cache in a new session |
 
