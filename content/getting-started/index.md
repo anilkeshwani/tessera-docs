@@ -11,6 +11,7 @@ The macOS app is the main platform for this manual. Android, iOS and web builds 
 ## Start here
 
 - [[getting-started/install-macos|Install on macOS]]: Install the Apple silicon or Intel build of Tessera on a Mac.
+- [[getting-started/install-linux|Install on Linux]]: Run the x86-64 AppImage or tar.gz build of Tessera on Linux.
 - [[getting-started/open-a-vault|Open a vault]]: Create a vault or open an existing folder of Markdown files.
 - [[getting-started/window-layout|Window layout]]: Find the ribbon, sidebars, tabs and status bar in the macOS window.
 - [[getting-started/first-note|Your first note]]: Create a Markdown note, rename it and connect it to another note.

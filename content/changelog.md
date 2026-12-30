@@ -5,6 +5,18 @@ description: "Release notes record the changes in each public Tessera release."
 
 The changelog records differences between public Tessera releases.
 
+## 0.10.0
+
+Tessera 0.10.0 adds a Linux desktop app for x86-64, as an AppImage and a tar.gz.
+
+Each release carries both files and `SHA256SUMS-linux.txt`. They are built on Ubuntu 22.04 and tested on Arch Linux before they are published. [[getting-started/install-linux|Install on Linux]] has the commands.
+
+The Linux app keeps the window manager's own title bar, with the menu behind `Alt`, and uses `Ctrl` where macOS uses `Cmd`. The integrated terminal runs your login shell: `Ctrl` keys go to the shell, and `Ctrl+Shift+C` and `Ctrl+Shift+V` copy and paste. Sync tokens are encrypted with the desktop's keyring. When no keyring is running, the sync setup dialog says so and offers to store the token unencrypted.
+
+The neural read aloud voices that run in a helper process, the translucent sidebar, buttons on notifications and following `obsidian://` links stay macOS only. There is no ARM build, install script or distribution package. System voices, spellcheck and Wayland without XWayland have not been checked on Linux.
+
+[Release notes source](https://github.com/anilkeshwani/tessera/blob/main/docs/RELEASE_NOTES_0.10.0.md)
+
 ## 0.9.0
 
 Tessera 0.9.0 adds NeuTTS Mini 1, a neural voice in six languages, to read aloud on Apple silicon Macs.

@@ -1,6 +1,6 @@
 ---
 title: "Platform notes"
-description: "Read the release status and storage limits for macOS, Android, iOS and web."
+description: "Read the release status and storage limits for macOS, Linux, Android, iOS and web."
 order: 8
 ---
 
@@ -9,6 +9,7 @@ Tessera 0.6.0 focuses on the macOS app. The source also contains Android, iOS an
 | Platform | Release status | Vault storage |
 | --- | --- | --- |
 | macOS | Built for Apple silicon and Intel; ad-hoc signed, without notarization | Normal folders selected on the Mac |
+| Linux | Built for x86-64 as an AppImage and a tar.gz; tested on Arch Linux | Normal folders selected on the computer |
 | Android | Partial; development paused | App-created Documents folders or a shared folder with permission |
 | iOS | Partial; development paused and build unverified | App Documents, visible through Files under On My iPhone, Tessera |
 | Web/PWA | Built; development paused | Browser origin-private file system |
@@ -17,11 +18,12 @@ Tessera 0.6.0 focuses on the macOS app. The source also contains Android, iOS an
 
 | Feature | Where it is available |
 | --- | --- |
-| Remote vaults | macOS app only |
+| Remote vaults | macOS and Linux apps |
 | Links from other apps (`obsidian://`) | Installed macOS app only; the setting is disabled elsewhere |
-| Source control with native Git | macOS app only |
-| Encryption | Local vaults in the macOS app and in the browser. In the mobile app and in remote vaults, locked notes and folders show as locked and cannot be unlocked or created. Marked experimental |
-| Read aloud | System voices where the platform offers them; the browser build hides engines that need the desktop app. The voice lab trial and the native text menu entries are macOS app only. The NeuTTS Mini 1 voice needs the macOS app on Apple silicon |
+| Source control with native Git | macOS and Linux apps |
+| Integrated terminal | macOS and Linux apps |
+| Encryption | Local vaults in the desktop app and in the browser. In the mobile app and in remote vaults, locked notes and folders show as locked and cannot be unlocked or created. Marked experimental |
+| Read aloud | System voices where the platform offers them; the browser build hides engines that need the desktop app. The voice lab trial and the native text menu entries are macOS app only. The NeuTTS Mini 1 voice needs the macOS app on Apple silicon. The Linux app has none of the neural voices that run in a helper process |
 | Task reminders | Fire only while Tessera is open. The macOS app shows system notifications with Done and Snooze buttons; a browser shows a browser notification; a device that cannot show notifications shows the reminder inside Tessera |
 | Diagrams | Draw and edit in the macOS app and the web build; printing is in the desktop app. The web build opens a diagram only online or from the browser cache in a new session |
 
@@ -52,6 +54,7 @@ The phone layout uses drawers and a mobile editing toolbar. It does not display 
 ## Related
 
 - [[getting-started/install-macos|Install on macOS]]
+- [[getting-started/install-linux|Install on Linux]]
 - [[git-and-sync/sync|Sync]]
 - [[getting-started/import-and-export|Import and export]]
 - [[getting-started/remote-vaults|Remote vaults]]

@@ -3,9 +3,9 @@ title: "Tessera"
 description: "A notes app for folders of Markdown files, with links, a graph, databases and Git."
 ---
 
-Tessera 0.9.0 is a notes app for folders of Markdown files you own.
+Tessera 0.10.0 is a notes app for folders of Markdown files you own.
 
-[[download|Download for macOS]] · [[getting-started/index|Read the manual]] · [[tour/index|Take the tour]]
+[[download|Download for macOS or Linux]] · [[getting-started/index|Read the manual]] · [[tour/index|Take the tour]]
 
 ## Browse the documentation
 
